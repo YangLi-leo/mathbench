@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.yaml
+*.yml
+runs/
+output/
+tmp/
+lean/
+data/baseline.json
+*reference*.md
+solution.md
+*.log

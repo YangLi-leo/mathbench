@@ -1,0 +1,4 @@
+PyYAML
+sympy
+numpy
+mpmath
