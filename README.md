@@ -1,6 +1,6 @@
-# MathBench Harness
+# MathBench
 
-本地题库包含 450 道短答题和 250 道 Lean 形式化证明题。通用入口为 `mb.py`，短答题的 A/B 对照实验使用 `scripts/ab`。
+本地题库包含 450 道短答题和 250 道 Lean 形式化证明题。通用入口为 `mb.py`，短答题证明流程使用 `scripts/proof/harness.py`。
 
 ## 安装与查题
 
@@ -16,37 +16,39 @@ python -m venv .venv
 
 题库已随仓库提供。通用 CLI 支持 agent 交接、API 解题、判分、证明复核与修订。仅在需要本地 Lean 编译时运行 `powershell -File scripts/setup_lean.ps1`，安装 elan 和固定版本的 mathlib。通用 CLI 的 sync 命令会联网更新题库并可能下载官方基线，基线仅供本地使用。
 
-## 短答题对照实验
+## 每次运行选择模型
 
-| 入口 | 解题员 | 提示员 | 独立复核员 |
-| --- | --- | --- | --- |
-| scripts/ab/A.py | Step-5 | Codex | Codex |
-| scripts/ab/B.py | Step-5 | Step-5 | Step-5 |
+每次用 `--model`（或 `--solver`）指定解题模型。`--coach` 指定提示模型，`--reviewer` 指定复核模型。省略的角色沿用本次解题模型。三个角色始终使用独立会话。模型 ID 原样发送给对应 API，包括 ID 中的斜杠。
 
-B 组三个角色使用独立会话，全程自动进行。A 组需要支持 Chat Completions 和工具调用的 Codex 兼容服务。桌面应用登录不会自动提供该服务。
+先在本地环境设置 `MB_BASE_URL` 和 `MB_API_KEY`。地址包含服务所需的版本前缀，例如 /v1。默认协议为 chat-completions，可通过 `MB_PROTOCOL` 改为 anthropic。解题和复核服务需要支持工具调用。
 
-在启动前通过本地密钥管理器或当前进程环境配置下表变量。仓库没有内置密钥。地址应包含服务所需的版本前缀，例如 /v1。模型名使用实际部署 ID，若填 provider/model，客户端会去掉第一个 provider/ 前缀。
-
-| 两组必填 | 仅 A 组必填 | 含义 |
-| --- | --- | --- |
-| MB_BASE_URL | MB_CODEX_BASE_URL | API 根地址 |
-| MB_API_KEY | MB_CODEX_API_KEY | API 密钥 |
-| MB_MODEL | MB_CODEX_MODEL | 分别指定 Step-5 和 Codex |
-
-默认协议为 chat-completions，可用相应前缀的 PROTOCOL 设置为 anthropic。请核对服务端实际模型映射。调用会产生费用，程序没有金额上限。
-
-第三个参数是自行准备的完整参考解析，UTF-8 Markdown，放在仓库外。两组对照请使用同一解析和同一题号。每次运行选择组内唯一的实验名。
+下例中的模型名请替换成服务端实际 ID。第三个参数为仓库外的 UTF-8 Markdown 完整参考解析，每次使用新的实验名。
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/ab/A.py MB15-OWN-P011 trial01 ..\reference.md
-.\.venv\Scripts\python.exe scripts/ab/B.py MB15-OWN-P011 trial01 ..\reference.md
+# 三个角色使用同一个模型
+.\.venv\Scripts\python.exe scripts/proof/harness.py MB15-OWN-P011 trial01 ..\reference.md --model model-x
+
+# 分别选择模型
+.\.venv\Scripts\python.exe scripts/proof/harness.py MB15-OWN-P011 trial02 ..\reference.md --model model-x --coach model-y --reviewer model-z
 ```
+
+如需跨服务运行，为相应角色成对设置地址和密钥。未单独配置的角色使用公共服务。单独配置服务时，协议默认 chat-completions，可用对应的协议变量调整。
+
+| 角色 | 地址 | 密钥 | 协议 |
+| --- | --- | --- | --- |
+| 解题 | MB_SOLVER_BASE_URL | MB_SOLVER_API_KEY | MB_SOLVER_PROTOCOL |
+| 提示 | MB_COACH_BASE_URL | MB_COACH_API_KEY | MB_COACH_PROTOCOL |
+| 复核 | MB_REVIEWER_BASE_URL | MB_REVIEWER_API_KEY | MB_REVIEWER_PROTOCOL |
+
+运行目录的 `case.json` 记录题号和三个模型 ID。API 调用可能产生费用，程序没有金额上限。
+
+## 证明与复核流程
 
 1. 解题员只看到题面、通用规则、证明要求和工具说明。提示员和复核员能读到参考解析。
 2. 每份草稿开始后每 600 秒，提示员检查最近 10 分钟最多 8 个已完成的模型回复，结合服务返回的推理片段（如有）、工具输入及结果。没有返回的内部推理无法观察。
 3. 至少 3 个不同回合重复同一路径和结果，且没有新验证、纠错或证明进展，才可判为 loop。只有通过校验的 loop 提示会在下一次模型请求前加入当前对话。进展、证据不足、等待请求或提示服务失败均不触发提示。
 4. 独立复核员收到题目、参考解析和提交稿。GAP 携带修订建议，解题员据此重写完整证明，重新独立复核。仅接受明确的 ACCEPT 和规定的证明、答案格式。模型认可不等同于形式化验证。
-5. 每次运行共享 7200 秒和 300 次解题及复核请求，提示检查单独计次。单次输出上限为 64000 tokens，提示检查为 8192。网络请求与工具退出可能延迟实际结束。状态保存在 `runs/<组>/<实验名>/status.json`。
+5. 每次运行共享 7200 秒和 300 次解题及复核请求，提示检查单独计次。单次输出上限为 64000 tokens，提示检查为 8192。网络请求与工具退出可能延迟实际结束。状态保存在 `runs/proof/<实验名>/status.json`。
 
 ## 隔离与数据
 

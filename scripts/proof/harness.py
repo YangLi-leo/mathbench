@@ -25,11 +25,19 @@ Return exactly ACCEPT for a complete proof. Otherwise begin with GAP and give pr
 issues and repair guidance without disclosing the reference or final answer."""
 
 
-def client(prefix, coach=False):
-    for key in ("BASE_URL", "API_KEY", "MODEL"):
+def client(role, model):
+    prefix = f"MB_{role.upper()}_"
+    if not any(os.getenv(prefix + key) for key in ("BASE_URL", "API_KEY")):
+        prefix = "MB_"
+    # Never reuse the default credential with a different service.
+    for key in ("BASE_URL", "API_KEY"):
         if not os.getenv(prefix + key):
             raise ValueError("Missing " + prefix + key)
-    return Client(env_prefix=prefix, config_path=ROOT / ".no-config",
+    if not model.strip() or model != model.strip():
+        raise ValueError("Invalid model ID for " + role)
+    coach = role == "coach"
+    # Client splits the first slash. Preserve the entire user-supplied model ID.
+    return Client("custom/" + model, env_prefix=prefix, config_path=ROOT / ".no-config",
                   timeout=90 if coach else 950, max_retries=0,
                   max_tokens=8192 if coach else 64000)
 
@@ -155,11 +163,14 @@ class Run:
             self.worker.wait(timeout=315)
 
 
-def main(group, prefix):
+def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("item")
     parser.add_argument("run_id")
     parser.add_argument("reference", type=Path)
+    parser.add_argument("--model", "--solver", required=True, help="Solver model ID")
+    parser.add_argument("--coach", help="Coach model ID (defaults to solver)")
+    parser.add_argument("--reviewer", help="Reviewer model ID (defaults to solver)")
     args = parser.parse_args()
     if not re.fullmatch("[A-Za-z0-9][A-Za-z0-9_-]*", args.run_id):
         parser.error("Invalid run ID")
@@ -171,14 +182,14 @@ def main(group, prefix):
         parser.error("Empty reference")
     question = problem_text(item)
     task = "\n\n".join((instruction_for(item, load_common()), question, SHORT_PROOF_INSTRUCTIONS))
-    solver, coach, referee = client("MB_"), client(prefix, True), client(prefix)
-    if group == "A" and solver.model_id == coach.model_id:
-        parser.error("Configure a separate Codex model for group A")
-    d = ROOT / "runs" / group / args.run_id
+    solver = client("solver", args.model)
+    coach = client("coach", args.coach or args.model)
+    referee = client("reviewer", args.reviewer or args.model)
+    d = ROOT / "runs" / "proof" / args.run_id
     d.mkdir(parents=True, exist_ok=False)
     write(d / "solution.md", reference)
-    write(d / "case.json", json.dumps(dict(item=args.item, group=group, solver=solver.model_id,
-                                           coach=coach.model_id, referee=referee.model_id)))
+    write(d / "case.json", json.dumps(dict(item=args.item, solver=solver.model_id,
+                                           coach=coach.model_id, reviewer=referee.model_id)))
     try:
         result = Run(d, question, solver, coach, referee).evaluate(task, reference)
     except BaseException as exc:
@@ -187,3 +198,7 @@ def main(group, prefix):
     write(d / "status.json", json.dumps(result))
     print(d, result)
 
+
+
+if __name__ == "__main__":
+    main()
