@@ -20,7 +20,7 @@ from pathlib import Path
 from .store import ROOT, kind_of
 
 LEAN_DIR = ROOT / "lean"
-MATHLIB_DIR = LEAN_DIR / "mathlib4"
+MATHLIB_DIR = Path(os.environ.get("MB_MATHLIB_DIR") or LEAN_DIR / "mathlib4").resolve()
 ELAN_BIN = Path.home() / ".elan" / "bin"
 LEAN_TIMEOUT = 300
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -44,7 +44,7 @@ FORBIDDEN_WORDS = [
 ALLOWED_SET_OPTIONS = {"maxHeartbeats", "maxRecDepth", "synthInstance.maxHeartbeats"}
 
 MSG_RE = re.compile(
-    r"^(?P<file>.+?):(?P<line>\d+):(?P<col>\d+): (?P<sev>error|warning|info): (?P<msg>.*)$"
+    r"^(?P<file>.+?):(?P<line>\d+):(?P<col>\d+): (?P<sev>error|warning|info)(?:\([^)]*\))?: (?P<msg>.*)$"
 )
 DECL_RE = re.compile(
     r"(?m)^[ \t]*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s|partial\s)*"
@@ -67,7 +67,7 @@ def available() -> tuple[bool, str]:
 
 
 def lean_env() -> dict:
-    env = dict(os.environ)
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("MB_")}
     if ELAN_BIN.exists():
         env["PATH"] = f"{ELAN_BIN}{os.pathsep}{env.get('PATH', '')}"
     return env
