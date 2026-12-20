@@ -1,5 +1,177 @@
 # MathBench
 
+[English](#overview) · [中文说明](#中文说明) · [Question Lab](question_lab/README.md) · [Acknowledgments](#acknowledgments)
+
+## Overview
+
+This independent project provides two tools for working with mathematical problems. The **proof harness** runs a solver, checks each draft and routes formal proofs through Lean 4. **Question Lab** helps authors design and review new problems, including questions whose answers are unknown.
+
+The initial collection contains **450 short-answer problems and 250 formal proof problems** from [MathBench](https://mathbench.ai/). You can inspect the collection offline, run an evaluation against a model API, or use the authoring tools separately.
+
+| Goal | Entry point | Output |
+| --- | --- | --- |
+| Browse problems, prepare agent handoffs, grade or revise submissions | [General CLI](mb.py) | Item prompts and local run records |
+| Solve and review a single problem | [Proof harness](scripts/proof/harness.py) | Drafts, review checklists and a verdict |
+| Evaluate an ordered list of problems | [Batch runner](scripts/proof/batch.py) | Per-item directories and a JSONL summary |
+| Design and review new questions | [Question Lab](question_lab/README.md) | Public questions and private design records |
+
+## Installation and offline examples
+
+Use Python 3.10 or later. Run the PowerShell examples from the repository root. On Linux, use the virtual environment's `bin/python` executable in place of `.venv/Scripts/python.exe`.
+
+```powershell
+python -m venv .venv
+./.venv/Scripts/python.exe -m pip install -r requirements.txt
+./.venv/Scripts/python.exe mb.py list --limit 5
+./.venv/Scripts/python.exe mb.py show MB15-OWN-P011 --prompt
+./.venv/Scripts/python.exe mb.py --help
+```
+
+The collection is included. The optional `sync` command contacts the upstream site and may download baseline results for local use. Lean is only required for local formal verification.
+
+## Author a problem
+
+[Question Lab](question_lab/README.md) runs independently with the Python standard library. Try the recorded example first. It makes no model requests.
+
+```powershell
+Push-Location question_lab
+python examples/replay.py runs/grid
+Get-Content runs/grid/batch/public/questions.md -Encoding utf8
+Pop-Location
+```
+
+In the object workflow, a designer chooses an object, an operation, one or more observables and a target. A critic checks that the design is meaningful and nondegenerate. An author then writes a self-contained question and a separate reviewer checks the statement. Other workflows cover transformations, experiments, constructions, counterexamples, literature, open problems, interdisciplinary questions and tests based on published results.
+
+To start a new file-based task, choose a fresh work directory.
+
+```powershell
+Push-Location question_lab
+python -m qlab run --work runs/new --config configs/file.json --workflow object --subjects convex_geometry --strategies random_geometry --language English
+# Save the agent's JSON reply at the path printed by the CLI before resuming.
+python -m qlab resume --work runs/new --config configs/file.json
+Pop-Location
+```
+
+Repeat the exchange at each pause or configure a trusted [command or HTTP adapter](question_lab/docs/protocol.md). Distribute only `batch/public/` for blind evaluation. Acceptance here means that the question passed editorial review. Solvability, originality and difficulty need separate checks.
+
+## Configure model access
+
+The proof harness reads environment variables from the current process. Set `MB_BASE_URL` to a trusted endpoint including its version prefix, inject `MB_API_KEY` through your secret manager, and set `MB_MODEL` to the model ID used in the examples. The default protocol is `chat-completions`. Set `MB_PROTOCOL` to `anthropic` for the Messages API. Choose endpoints that support tool calls. The general CLI also accepts `--config` and defaults to `~/.mathbench/config.yaml`.
+
+Each role has its own conversation. Omitted model flags inherit the solver's model. A role can use the shared service or a separate endpoint. When overriding an endpoint, set both the URL and key for that role. Each override defaults to Chat Completions.
+
+| Role | Model option | Environment variable prefix |
+| --- | --- | --- |
+| Solver | `--model` or `--solver` | `MB_SOLVER_` |
+| Coach | `--coach` | `MB_COACH_` |
+| Reviewer | `--reviewer` | `MB_REVIEWER_` |
+| Lean formalizer | `--formalizer` | `MB_FORMALIZER_` |
+
+Append `BASE_URL`, `API_KEY` and optionally `PROTOCOL` to the prefix. For example, set `MB_REVIEWER_BASE_URL` and `MB_REVIEWER_API_KEY` together. Model IDs retain any slashes. Use `--effort` only with a Chat Completions service that supports `reasoning_effort`.
+
+## Run an evaluation
+
+Choose a new run name each time. Supply either `--no-reference` or a path to a nonempty UTF-8 reference solution. Only the coach and reviewer receive the reference. A run may send mathematical work and tool outputs to the selected services and incur API charges. There is no monetary cap.
+
+```powershell
+$python = "./.venv/Scripts/python.exe"
+& $python scripts/proof/harness.py MB15-OWN-P011 trial01 --no-reference --model $env:MB_MODEL
+& $python scripts/proof/harness.py MB15-OWN-P011 trial02 ../reference.md --model $env:MB_MODEL
+```
+
+For a sequential batch, use the no-reference mode. The runner gives each item a separate directory and budget, writes `runs/proof/<batch>/batch.jsonl` and stops on API errors.
+
+```powershell
+& $python scripts/proof/batch.py batch01 MB13-OWN-P071 MB15-OWN-P015 --model $env:MB_MODEL --no-reference
+```
+
+### Review and revision
+
+A short answer starts with `PROOF:` followed by a nonempty argument and ends with `FINAL ANSWER:` and the answer on a separate final line. Each draft goes to a fresh reviewer. Short-answer reviews cover each blank-line-separated paragraph. Formal reviews cover each lemma, its dependencies and the final node. Both also check computations, completeness and the conclusion, including answer format.
+
+For each key inference the reviewer records `claim`, `status`, `evidence` and `issue`. A `GAP` returns the affected IDs and repair requests to the solver for a complete revision. Missing checks, empty evidence, inconsistent statuses and bare verdicts trigger one retry. A second invalid report stops the run. The harness derives `ACCEPT` only when every required check passes. The software validates coverage and structure. The reviewer remains responsible for the mathematical judgment.
+
+### Formal proofs in Lean 4
+
+Run `powershell -File scripts/setup_lean.ps1` to install the pinned environment, or set `MB_MATHLIB_DIR` to an existing Mathlib checkout built at `9b397f5`.
+
+```powershell
+& $python scripts/proof/harness.py MB14-T4S-P034 proof01 --no-reference --model $env:MB_MODEL
+```
+
+1. The solver writes a natural-language proof beginning with `PROOF:` on its own line, followed by one fenced JSON [blueprint](scripts/proof/blueprint.py). The following example illustrates the schema for a simple identity.
+
+```json
+{
+  "protocol": "mathbench-proof-blueprint-v1",
+  "final": "L1",
+  "lemmas": [
+    {
+      "id": "L1",
+      "statement": "For every natural number n, n + 0 = n.",
+      "proof": "Addition on natural numbers reduces to its first argument when its second argument is zero.",
+      "deps": [],
+      "search_terms": ["Nat.add_zero"]
+    }
+  ]
+}
+```
+
+2. The validator requires 1–64 lemmas, unique IDs, nonempty statements and proofs, and 1–8 search terms per lemma. Dependencies must exist and form an acyclic graph without repeated edges. Every lemma must be reachable from the final node. Invalid drafts return to the solver.
+3. After review, local Mathlib retrieval visits dependencies first. It uses up to two terms per lemma, 12 queries in total and 24 unverified candidates. The independent formalizer receives the original statement, reviewed proof, blueprint and search index. It can call `lean_search` and `lean_check`.
+4. Compiler diagnostics go back to the formalizer. Unknown identifiers or `MISSING_LEMMA` can trigger additional local searches. A `MATH_GAP` returns the mathematical issue to the solver and requires a new review. Only successful grading against the original Lean declaration yields `PASS`.
+
+## Coaching, limits and computation
+
+The solver starts without hints. Every 600 seconds the coach examines up to eight recent turns from the same draft and role. A hint requires fresh evidence and three distinct eligible turns in a row with little progress. A candidate answer may guide a hint. Finding one, waiting on a tool or approaching a deadline cannot trigger a hint by itself. The next turn in the same session receives an approved hint.
+
+The default proof run shares 7,200 seconds and 300 model turns across solving, review and formalization. Coaching calls are counted separately. Output limits are 64,000 tokens per request and 8,192 for coaching. Network and worker shutdown can extend elapsed time.
+
+The solver and reviewer can call Python and C++20. Python runs in a fresh interpreter with libraries including NumPy, SymPy, NetworkX and SciPy. Run untrusted work in a restricted environment. Python import checks alone do not provide OS isolation.
+
+C++ requires Linux or the default WSL2 distribution with Python 3, g++, Bubblewrap, `prlimit`, `timeout` and unprivileged user namespaces. Compilation and execution use an isolated temporary directory with resource limits. If isolation is unavailable the call fails. Disable the tool with `$env:MB_ENABLE_CPP='0'`.
+
+Computations default to 300 seconds. A call can request 1–1,800 seconds within the remaining run budget. For longer computations, use a named job and save progress explicitly.
+
+```json
+{"job":"squares","seconds":900,"code":"i,s=resume_state or [0,0]\nwhile i<10000000:\n j=min(i+100000,10000000)\n s+=sum(n*n for n in range(i,j))\n i=j\n checkpoint([i,s])\nprint(s)"}
+```
+
+Resume with `{"job":"squares","resume":true,"seconds":900}` in the same run, role and language. Python reads `resume_state`. C++ reads a JSON line from stdin, initially `null`, and flushes a line beginning with `MB_STATE ` followed by compact JSON to stdout. Keep the entire line within 64 KiB. A resumed job restarts the program using the last saved state. Change the job name when changing algorithms.
+
+## Inspect results and run tests
+
+Look under `runs/proof/<run>/`. Keep this directory private because it can contain reference solutions, model responses and tool records.
+
+| File | Contents |
+| --- | --- |
+| `case.json` and `status.json` | Item, model choices, reference mode and outcome |
+| `draft<n>.md` and `check<n>.json` | Submission, its SHA-256 digest, checks, evidence and verdict |
+| `reviewed/` and `search_index_v<n>.json` | Versioned proof artifacts and local retrieval candidates for Lean |
+| `loop_reviews.jsonl` and `events.jsonl` | Coaching decisions, tool outcomes and run events |
+| `stats.json` | Time, calls, token and cache accounting, errors, grading and revision history |
+
+The offline tests use local fixtures and mock services. Enable the optional C++ tests with `$env:MB_TEST_CPP='1'` when isolation is available.
+
+```powershell
+./.venv/Scripts/python.exe -m unittest discover -s tests
+Push-Location question_lab
+python -m unittest
+Pop-Location
+```
+
+## Acknowledgments
+
+We thank the [MathBench](https://mathbench.ai/) team and problem authors for the ideas behind the benchmark and for making the initial problem collection available. Their use of exact-answer questions alongside formal proof tasks inspired the two evaluation paths in this project.
+
+The [initial problem bank](data/items.json), shared instructions and answer commitment hashes come from MathBench under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We converted the material to JSON, retained individual source links and restored some LaTeX expressions from the original pages. This repository provides the independent solving, review and authoring workflows. It does not include official solutions, baseline scores or experiment results.
+
+---
+
+## 中文说明
+
+[English](#overview) · [命题系统](question_lab/README.zh.md) · [致谢](#致谢)
+
 本地题库包含 450 道短答题和 250 道 Lean 形式化证明题。通用入口为 `mb.py`，短答和 Lean 题的分阶段证明流程使用 `scripts/proof/harness.py`。
 
 ## 独立命题系统
@@ -80,7 +252,7 @@ python -m venv .venv
 
 ### 1. 自然语言证明与结构化蓝图协议
 
-仅 `formal_proof` 题启用。自然语言解题员从原题声明出发，不接收开局提示或参考解析。最终稿必须以单独一行 `PROOF:` 开头，给出完整自然语言证明，并包含恰好一个 ```json` 代码块，内容遵循稳定协议 `mathbench-proof-blueprint-v1`：
+仅 `formal_proof` 题启用。自然语言解题员从原题声明出发，不接收开局提示或参考解析。最终稿必须以单独一行 `PROOF:` 开头，给出完整自然语言证明，并包含恰好一个标记为 `json` 的代码块，内容遵循稳定协议 `mathbench-proof-blueprint-v1`：
 
 ```json
 {
@@ -179,7 +351,7 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 每次运行在 `runs/proof/<实验名>/stats.json` 写入统一统计（原子写入，启动即创建，成功、异常、超时均可查）：
 
 - `roles`、`models`、`by_role_model`：每个角色（solver/reviewer/formalizer/coach/harness）及每个模型的调用次数、错误数、耗时与 tokens 汇总；
-- tokens 同时兼容现有 API 的 `input_tokens`/`output_tokens`/`cache_read_tokens`/`cache_write_tokens` 和 MCode 风格别名（`prompt_tokens`/`completion_tokens`、`cache_read_input_tokens`/`cache_creation_input_tokens`、嵌套 `prompt_tokens_details.cached_tokens` 等）；`cache_accounting` 明确区分缓存口径：
+- tokens 同时兼容现有 API 的 `input_tokens`/`output_tokens`/`cache_read_tokens`/`cache_write_tokens` 和其他常见字段名（`prompt_tokens`/`completion_tokens`、`cache_read_input_tokens`/`cache_creation_input_tokens`、嵌套 `prompt_tokens_details.cached_tokens` 等）；`cache_accounting` 明确区分缓存口径：
   - `included_in_input`：缓存读取已包含在输入 tokens 中（如 chat-completions/OpenAI 口径），不再重复计入；
   - `separate_from_input`：缓存读写与输入 tokens 分开统计（如 anthropic 口径）；
   - `unspecified`：无口径元数据时保留原始输入并单独统计缓存字段；
@@ -191,7 +363,7 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 
 ## 离线 mock 回归测试
 
-所有回归测试均为离线 mock，不访问网络、不调用真实模型、不需要 Lean 安装或安装依赖：
+安装项目依赖后，可离线运行以下流程测试，无需调用模型或安装 Lean。
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_proof_flow.py" -v
@@ -237,4 +409,8 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 
 部分解题过程和提交稿会发送到配置的服务。有解析组还会向提示与复核服务发送解析。请先确认服务可信。运行目录包含解析、回复、工具记录等敏感材料，默认被 Git 忽略。发布时只选源码和题库。
 
-题目、通用指令和答案承诺哈希来自 [MathBench](https://mathbench.ai/)，依照 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 整理为 JSON，保留逐题来源链接并从页面恢复部分 LaTeX 公式。哈希用于后续核验，仓库不附答案、参考解析、基线分数或实验结果。
+## 致谢
+
+感谢 [MathBench](https://mathbench.ai/) 团队和命题者提供最初的题库。MathBench 将精确求值与形式化证明结合的评测思路，启发了本项目的两条解题流程。本仓库独立实现了解题、复核与命题工具。
+
+[初始题库](data/items.json)、通用指令和答案承诺哈希来自 [MathBench](https://mathbench.ai/)，依照 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 整理为 JSON，保留逐题来源链接并从页面恢复部分 LaTeX 公式。哈希用于后续核验，仓库不附答案、参考解析、基线分数或实验结果。

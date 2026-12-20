@@ -2,7 +2,7 @@
 
 A standalone harness for mathematical problem design, authoring and independent review. Bring a JSON-speaking agent, a local executable, an HTTP model endpoint, or a person coordinating file exchanges. No solver, account or third-party runtime packages are required.
 
-[中文使用说明](README.zh.md) · [Agent protocol](docs/protocol.md) · [Research sources](SOURCES.md) · [Strategies](STRATEGIES.md)
+[Project overview](../README.md) · [中文使用说明](README.zh.md) · [Agent protocol](docs/protocol.md) · [Research sources](SOURCES.md) · [Strategies](STRATEGIES.md)
 
 ## Try a recorded example
 

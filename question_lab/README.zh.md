@@ -1,5 +1,7 @@
 # Question Lab 数学命题工作流
 
+[English guide](README.md) · [项目首页](../README.md#中文说明)
+
 按数学领域选择题材，按策略决定如何出题。先修知识、难度和是否有参考解彼此独立。命题系统只输出候选题，不启动解题。
 
 ## 从一个对象出发
@@ -35,7 +37,7 @@ python -m qlab resume --work runs/new --config configs/file.json
 
 - [代数拓扑高难题](examples/topology/public/questions.md)　用杯积环与系数变换辨认射影丛。
 - [代数拓扑与线性代数交叉题](examples/persistence/public/questions.md)　从参数化关系矩阵计算持续条形码，直接证明交错距离。
-- [组合数学与博弈题](examples/elementary/public/questions.md)　拨灯、窗口逆向计数、排班构造。小学可读仅是题面要求。
+- [组合数学与博弈题](examples/elementary/public/questions.md)　拨灯博弈、滑动窗口逆向计数与排班构造。
 - [研究题](examples/research/public/questions.md)　平面曲线奇点、三正则图与合并随机过程。
 
 上述题目为 Agent 候选稿，未进行完整证明、文献查重或难度实测。仅将 public 目录交给解题员。
@@ -47,7 +49,7 @@ python -m qlab resume --work runs/new --config configs/file.json
 python -m qlab list workflows
 python -m qlab list strategies --subject algebraic_topology
 python -m qlab run --work runs/top --config configs/file.json --workflow cross --subjects algebraic_topology linear --combine --strategies cup_product --profile graduate-hard
-python -m qlab run --work runs/play --config configs/file.json --subjects combinatorics --strategies elementary_count lower_bound --level "小学可读" --profile hard
+python -m qlab run --work runs/play --config configs/file.json --subjects combinatorics --strategies elementary_count lower_bound --level "初等组合数学" --profile hard
 python -m qlab --pack configs/extension.json run --config configs/file.json --work runs/custom --subjects tomography --strategies ambiguity --workflow inverse
 ```
 
