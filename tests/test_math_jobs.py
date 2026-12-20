@@ -6,6 +6,7 @@ import sys
 import tempfile
 import time
 import unittest
+from test_review_checklist import report
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -195,7 +196,7 @@ class Tools(unittest.TestCase):
             ]
             solver.tool_result_messages.return_value = []
             reviewer = Mock(model_id="test")
-            reviewer.complete.return_value = dict(text="ACCEPT")
+            reviewer.complete.return_value = dict(text=report())
             run = harness.Run(self.d, "?", solver, Mock(model_id="test"), reviewer)
             result = run.evaluate("?", None)
             self.assertEqual(result["verdict"], "ACCEPT")
@@ -220,7 +221,7 @@ class Tools(unittest.TestCase):
         ]
         solver.tool_result_messages.return_value = []
         reviewer = Mock(model_id="test")
-        reviewer.complete.return_value = dict(text="ACCEPT")
+        reviewer.complete.return_value = dict(text=report())
         runner = harness.Run(self.d, "?", solver, Mock(model_id="test"), reviewer)
         result = runner.evaluate("?", None)
         self.assertEqual(result["verdict"], "ACCEPT")

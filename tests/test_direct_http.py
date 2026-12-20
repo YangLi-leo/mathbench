@@ -5,6 +5,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from test_review_checklist import report
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from unittest.mock import patch
@@ -24,7 +25,7 @@ class DirectTest(unittest.TestCase):
                 if len(calls)==1:
                     msg.update(reasoning_content="offline-test",tool_calls=[dict(id="one",type="function",function=dict(name="python",arguments=json.dumps({"code":"print(6*7)"})))])
                 else:
-                    msg["content"]="PROOF:\nBy multiplication.\nFINAL ANSWER: 42" if len(calls)==2 else "ACCEPT"
+                    msg["content"]="PROOF:\nBy multiplication.\nFINAL ANSWER: 42" if len(calls)==2 else report()
                 data=json.dumps(dict(choices=[dict(message=msg,finish_reason="tool_calls" if len(calls)==1 else "stop")],usage=dict(prompt_tokens=50,completion_tokens=10))).encode()
                 self.send_response(200)
                 self.send_header("Content-Type","application/json")
@@ -59,7 +60,7 @@ class DirectTest(unittest.TestCase):
             self.assertEqual(body["reasoning_effort"], "max")
             self.assertEqual(body["thinking"], {"type":"enabled"})
             seen.append(body["messages"][1]["content"])
-            msg = "ACCEPT" if len(seen) % 2 == 0 else "PROOF:\nExample.\nFINAL ANSWER: 42"
+            msg = report() if len(seen) % 2 == 0 else "PROOF:\nExample.\nFINAL ANSWER: 42"
             return dict(choices=[dict(message=dict(role="assistant", content=msg), finish_reason="stop")])
         ids = ["MB13-OWN-P071", "MB15-OWN-P015"]
         env = {k:v for k,v in os.environ.items() if not k.upper().startswith("MB_")}

@@ -6,6 +6,7 @@ import tempfile
 import threading
 import time
 import unittest
+from test_review_checklist import report
 from pathlib import Path
 from unittest import mock
 
@@ -88,6 +89,14 @@ def api_response(text="", *, tool_calls=None, usage=None, reasoning=None, stop_r
         },
         "model": "mock-model",
     }
+
+
+def approved(client, messages):
+    return report(messages[0]["content"])
+
+
+def rejected(issue):
+    return lambda client, messages: report(messages[0]["content"], issue)
 
 
 class FakeClient:
@@ -582,6 +591,19 @@ class HarnessFlowTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_bare_accept_requires_review_retry(self):
+        run, solver, referee, _, _ = make_run(
+            self.tmp.name, solver_replies=["PROOF: Multiplication.\nFINAL ANSWER: 42"],
+            referee_replies=["ACCEPT", approved],
+        )
+        result = evaluate_mocked(run, "Compute it.", None, None, None)
+        self.assertEqual(result["verdict"], "ACCEPT")
+        self.assertEqual(len(referee.calls), 2)
+        self.assertEqual(len(solver.calls), 1)
+        audit = json.loads((run.d / "check1.json").read_text(encoding="utf8"))
+        self.assertEqual(audit["source"], "check1_retry.md")
+        self.assertEqual(audit["checks"]["P1"][0]["status"], "PASS")
+
     def test_short_answer_accept_gap_and_failure_stats(self):
         run, solver, referee, coach, _ = make_run(
             self.tmp.name,
@@ -589,7 +611,7 @@ class HarnessFlowTests(unittest.TestCase):
                 "PROOF:\nFirst try.\nFINAL ANSWER: 42",
                 "PROOF:\nCorrected proof.\nFINAL ANSWER: 42",
             ],
-            referee_replies=["GAP justify the final line", "ACCEPT"],
+            referee_replies=[rejected("justify the final line"), approved],
         )
         result = evaluate_mocked(run, "Compute it.", None, None, None)
         self.assertEqual(result, {"verdict": "ACCEPT", "draft": 2, "turns": 4})
@@ -597,7 +619,7 @@ class HarnessFlowTests(unittest.TestCase):
         self.assertEqual(len(referee.calls), 2)
         self.assertTrue(solver.calls[0]["messages"][0]["content"].startswith("Compute it."))
         self.assertEqual(len(solver.calls[0]["messages"]), 1)
-        self.assertIn("GAP justify the final line", solver.calls[1]["messages"][0]["content"])
+        self.assertIn("GAP completeness: justify the final line", solver.calls[1]["messages"][0]["content"])
         self.assertEqual(len(referee.calls[0]["messages"]), 1)
         self.assertFalse((run.d / "solution.md").exists())
         self.assertTrue((run.d / "draft1.md").exists() and (run.d / "check2.md").exists())
@@ -613,7 +635,7 @@ class HarnessFlowTests(unittest.TestCase):
         run2, solver2, referee2, coach2, _ = make_run(
             Path(self.tmp.name) / "second",
             solver_replies=["PROOF:\nok\nFINAL ANSWER:"],
-            referee_replies=["ACCEPT"],
+            referee_replies=[approved],
         )
         with self.assertRaises(ValueError):
             evaluate_mocked(run2, "Compute it.", None, None, None)
@@ -631,7 +653,7 @@ class HarnessFlowTests(unittest.TestCase):
         run, solver, referee, coach, formalizer = make_run(
             self.tmp.name,
             solver_replies=[bad, good],
-            referee_replies=["ACCEPT"],
+            referee_replies=[approved],
             formalizer_replies=[FENCE + "lean\ntheorem mock_theorem (n : Nat) : n = n := by rfl\n" + FENCE],
             problem="Original Lean problem.",
             item=LEAN_ITEM,
@@ -716,7 +738,7 @@ class HarnessFlowTests(unittest.TestCase):
             run, solver, referee, coach, formalizer = make_run(
                 tmp2,
                 solver_replies=[proof_response(body="first draft"), proof_response(body="second draft")],
-                referee_replies=["GAP lemma L1 needs proof", "ACCEPT"],
+                referee_replies=[rejected("lemma L1 needs proof"), approved],
                 formalizer_replies=[FENCE + "lean\nproof\n" + FENCE],
                 problem="Original problem.",
                 item=LEAN_ITEM,
@@ -738,7 +760,7 @@ class HarnessFlowTests(unittest.TestCase):
             self.assertIn("Candidate proof version: 1", referee.calls[0]["messages"][0]["content"])
             self.assertEqual(referee.calls[0]["messages"][0]["content"].count('"search_terms"'), 2)
             self.assertIn("first draft", referee.calls[0]["messages"][0]["content"])
-            self.assertIn("GAP lemma L1 needs proof", solver.calls[1]["messages"][0]["content"])
+            self.assertIn("GAP completeness: lemma L1 needs proof", solver.calls[1]["messages"][0]["content"])
             for call in formalizer.calls:
                 content = call["messages"][0]["content"]
                 self.assertNotIn("SECRET_REFERENCE_CONTENT", content)
@@ -753,7 +775,7 @@ class HarnessFlowTests(unittest.TestCase):
         # Strict ACCEPT: "ACCEPT with caveat" is invalid and never saves a version.
         with tempfile.TemporaryDirectory() as tmp3:
             run2, solver2, referee2, coach2, formalizer2 = make_run(
-                tmp3, solver_replies=[proof_response()], referee_replies=["ACCEPT with caveat"],
+                tmp3, solver_replies=[proof_response()], referee_replies=["ACCEPT with caveat", "ACCEPT with caveat"],
                 formalizer_replies=[], problem="P", item=LEAN_ITEM, reference=None,
             )
             with self.assertRaises(ValueError):
@@ -766,7 +788,7 @@ class HarnessFlowTests(unittest.TestCase):
         run, solver, referee, coach, formalizer = make_run(
             self.tmp.name,
             solver_replies=[proof_response()],
-            referee_replies=["ACCEPT"],
+            referee_replies=[approved],
             formalizer_replies=[FENCE + "lean\nbad\n" + FENCE, FENCE + "lean\ngood\n" + FENCE],
             problem="P", item=LEAN_ITEM, reference=None,
         )
@@ -806,7 +828,7 @@ class HarnessFlowTests(unittest.TestCase):
         run, solver, referee, coach, formalizer = make_run(
             self.tmp.name,
             solver_replies=[proof_response()],
-            referee_replies=["ACCEPT"],
+            referee_replies=[approved],
             formalizer_replies=[
                 'MISSING_LEMMA: {"queries": ["Foo.bar"], "reason": "need declaration"}',
                 FENCE + "lean\nunknown attempt\n" + FENCE,
@@ -873,7 +895,7 @@ class HarnessFlowTests(unittest.TestCase):
         run, solver, referee, coach, formalizer = make_run(
             self.tmp.name,
             solver_replies=[proof_response(bp1, "first reviewed proof"), proof_response(bp2, "revised complete proof")],
-            referee_replies=["ACCEPT", "ACCEPT"],
+            referee_replies=[approved, approved],
             formalizer_replies=[
                 'MATH_GAP: {"node": "L2", "reason": "L2 has a missing convergence argument"}',
                 FENCE + "lean\nfinal proof\n" + FENCE,
@@ -932,7 +954,7 @@ class HarnessFlowTests(unittest.TestCase):
         run, solver, referee, coach, formalizer = make_run(
             self.tmp.name,
             solver_replies=[proof_response()],
-            referee_replies=["ACCEPT"],
+            referee_replies=[approved],
             formalizer_replies=[
                 {
                     "text": "",
@@ -990,7 +1012,7 @@ class HarnessFlowTests(unittest.TestCase):
                                       usage={"prompt_tokens": 10, "completion_tokens": 4,
                                              "prompt_tokens_details": {"cached_tokens": 2}})
                 if role == "reviewer":
-                    return FakeClient(role, model, ["ACCEPT"])
+                    return FakeClient(role, model, [approved])
                 return FakeClient(role, model, [])
 
             with mock.patch.object(harness, "ROOT", root), \
@@ -1027,7 +1049,7 @@ class HarnessFlowTests(unittest.TestCase):
         run, solver, referee, coach, formalizer = make_run(
             self.tmp.name,
             solver_replies=[proof_response()],
-            referee_replies=["ACCEPT"],
+            referee_replies=[approved],
             formalizer_replies=[
                 'MISSING_LEMMA: {"queries": []}',
                 'MATH_GAP: {"node": "NOPE", "reason": "x"}',
@@ -1059,7 +1081,7 @@ class HarnessFlowTests(unittest.TestCase):
         run, solver, referee, coach, formalizer = make_run(
             self.tmp.name,
             solver_replies=[proof_response()],
-            referee_replies=["ACCEPT"],
+            referee_replies=[approved],
             formalizer_replies=[FENCE + "lean\\nfinal\\n" + FENCE],
             problem="P", item=LEAN_ITEM, reference=None,
         )
