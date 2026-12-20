@@ -30,13 +30,15 @@ python -m venv .venv
 
 ## 直接调用 API 批量测试
 
-在当前进程中配置可信服务的 `MB_BASE_URL` 和 `MB_API_KEY`。使用 MiniMax 中国区时，Chat Completions 地址前缀为 `https://api.minimax.cn/v1`。密钥通过环境注入，请勿写入脚本、命令行参数或仓库。以下命令直接请求 API，无需客户端登录。
+在当前进程中设置 `MB_BASE_URL`、`MB_API_KEY` 和 `MB_MODEL`，分别填写可信服务的 API 地址、密钥和模型 ID。地址应包含服务要求的版本前缀（如 `/v1`）。请通过环境注入密钥，避免写入脚本、命令行参数或仓库。
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/proof/batch.py trial01 MB13-OWN-P071 MB15-OWN-P015 MB14-OWN-P050 MB14-T4S-P042 --model DeepSeek-Flash --effort max --no-reference
+.\.venv\Scripts\python.exe scripts/proof/batch.py trial01 MB13-OWN-P071 MB15-OWN-P015 MB14-OWN-P050 MB14-T4S-P042 --model $env:MB_MODEL --no-reference
 ```
 
-批量入口按给定顺序逐题运行，每题使用独立目录和计时，汇总在 `runs/proof/<批次名>/batch.jsonl`。API 错误会停止队列。单题和批量入口均可按需设置 `--effort`，仅在支持 reasoning_effort 的 Chat Completions 接口使用。DeepSeek 同时发送 `thinking.type=enabled`，档位是请求值。批量入口仅支持无解析，有解析请逐题提供对应文件。
+批量入口按给定顺序逐题运行，每题使用独立目录和计时，汇总在 `runs/proof/<批次名>/batch.jsonl`。API 错误会停止队列。单题和批量入口均可按需设置 `--effort`，仅在支持 `reasoning_effort` 的 Chat Completions 接口使用。批量入口仅支持无解析，有解析请逐题提供对应文件。
+
+通用 CLI（`mb.py`）还支持通过 `--config` 指定配置文件，默认路径为 `~/.mathbench/config.yaml`。上述批量入口直接使用环境变量。
 
 ## 每次运行选择模型
 

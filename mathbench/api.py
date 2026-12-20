@@ -34,9 +34,7 @@ class ApiError(RuntimeError):
 
 
 def default_config_path() -> Path:
-    base = os.environ.get("MINIMAX_DATA_DIR") or os.environ.get("__MAVIS_PARENT_DATA_DIR")
-    root = Path(base) if base else Path.home() / ".minimax"
-    return root / "config.yaml"
+    return Path.home() / ".mathbench" / "config.yaml"
 
 
 class Client:
