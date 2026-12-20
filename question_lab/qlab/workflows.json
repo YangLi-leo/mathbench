@@ -1,0 +1,98 @@
+{
+  "object": {
+    "guidance": "组合数学对象、作用或约束、一个或多个观测量和求值目标，可自由扩展。随机问题写明分布、依赖性和例外。明确目标的定义域、极限存在性以及无闭式时可接受的输出。只给设计，不猜答案。",
+    "fields": [
+      "object",
+      "action",
+      "observables",
+      "target",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "transform": {
+    "guidance": "从给定母题抽出核心结构，只更改一个实质条件。比较原结论适用范围，排除换符号和只换数字的重复题。",
+    "fields": [
+      "original",
+      "invariant",
+      "change",
+      "comparison",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "experiment": {
+    "guidance": "从给定实验中找候选规律。区分数据与推断，提出未参与拟合的检验和可反驳的数学命题。",
+    "fields": [
+      "data",
+      "pattern",
+      "holdout",
+      "falsifier",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "construction": {
+    "guidance": "设计满足约束的对象与可机械检查的提交协议。把可达性和全局最优分开验收。",
+    "fields": [
+      "object",
+      "constraints",
+      "objective",
+      "certificate",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "counterexample": {
+    "guidance": "选一个可能失败的全称断言。若没有可验证的反例则允许证明或反驳。区分发现、最小性和分类完备性。",
+    "fields": [
+      "claim",
+      "domain",
+      "equivalence",
+      "search",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "literature": {
+    "guidance": "从有引文依据的材料提取一个定义或结论，明确适用假设。独立衍生新目标，确保无需原始资料即可读题。",
+    "fields": [
+      "source_claim",
+      "assumptions",
+      "change",
+      "new_question",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "open": {
+    "guidance": "命题真值未知。明确量词、正向证明任务和反例证书。不能以排中律本身作为答案。",
+    "fields": [
+      "statement",
+      "quantifiers",
+      "proof_goal",
+      "refutation",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "cross": {
+    "guidance": "使每个选定的学科都贡献不可省略的数学步骤。写清接口和 A 到 B 的联系，不能只替换术语。",
+    "fields": [
+      "objects",
+      "bridge",
+      "contributions",
+      "target",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  }
+}

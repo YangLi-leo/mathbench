@@ -331,15 +331,21 @@ class RunStats:
                 self.data["tokens"]["cache_accounting"].append(normalized["cache_accounting"])
             self._write_locked()
 
-    def record_tool(self, role, model, name, failed=False, seconds=0.0):
+    def record_tool(self, role, model, name, failed=False, seconds=0.0, *, outcome=None):
         name = name or "unknown"
         failed = bool(failed)
         with self.lock:
             tools = self.data["tools"]
+            outcome=outcome or ("other_error" if failed else "ok")
+            by_outcome=tools.setdefault("by_outcome",{}).setdefault(outcome,{"calls":0,"seconds":0.0})
+            by_outcome["calls"]+=1
+            by_outcome["seconds"]=round(by_outcome["seconds"]+seconds,3)
             tools["calls"] += 1
             if failed:
                 tools["failures"] += 1
             by_name = tools["by_name"].setdefault(name, {"calls": 0, "failures": 0})
+            grouped=by_name.setdefault("by_outcome",{})
+            grouped[outcome]=grouped.get(outcome,0)+1
             by_name["calls"] += 1
             if failed:
                 by_name["failures"] += 1

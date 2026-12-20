@@ -2,3 +2,5 @@ PyYAML
 sympy
 numpy
 mpmath
+networkx>=3.2
+scipy>=1.11

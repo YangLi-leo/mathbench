@@ -1,0 +1,26 @@
+{
+  "subjects": {
+    "tomography": {
+      "name": "离散层析",
+      "scope": "有限格点集的投影与重建",
+      "recommend": [
+        "ambiguity"
+      ]
+    }
+  },
+  "strategies": {
+    "ambiguity": "从一组投影中判断原格点集是否唯一；若不唯一，找最少需要增加的观测。"
+  },
+  "workflows": {
+    "inverse": {
+      "guidance": "先给出观测模型，再构造混淆实例，最后设计可辨识性问题。",
+      "fields": [
+        "object",
+        "measurements",
+        "ambiguity",
+        "target",
+        "verification"
+      ]
+    }
+  }
+}

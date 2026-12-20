@@ -1,0 +1,26 @@
+[
+  {
+    "id": "QA-fe58c355e738bfd6",
+    "provenance": {
+      "source": "https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Paired-states-and-Hamiltonian-cycles-in-cubic-bipartite-planar-graphs-September-24-2026/build/paper.tex",
+      "label": "thm:main",
+      "lines": [
+        79,
+        82
+      ],
+      "sha256": "b88a2cda190cf65bc8b9eb874a742ef88a41993bb5f244aaefaa6472d8c721c7"
+    }
+  },
+  {
+    "id": "QA-ff0a10bf6bbf26ca",
+    "provenance": {
+      "source": "https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Infinitely-many-closed-geodesic-images-on-every-Riemannian-sphere-September-24-2026/build/sections/introduction.tex",
+      "label": "thm:spheres",
+      "lines": [
+        11,
+        15
+      ],
+      "sha256": "b6135e14874834b890904b4dbb3842b46ba240b68a1957783aa9d021f22440ba"
+    }
+  }
+]

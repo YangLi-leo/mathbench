@@ -2,6 +2,18 @@
 
 本地题库包含 450 道短答题和 250 道 Lean 形式化证明题。通用入口为 `mb.py`，短答和 Lean 题的分阶段证明流程使用 `scripts/proof/harness.py`。
 
+## 独立命题系统
+
+[Question Lab 中文指南](question_lab/README.zh.md) · [English guide](question_lab/README.md)
+
+命题与审题使用独立的 Agent 接口，可组合数学对象与观测量、从文献衍生问题，或将已有定理改写成盲测题。命题无需预先提供解析。以下示例用 Python 3.10+ 标准库离线回放，不调用模型。
+
+```powershell
+Push-Location question_lab
+python examples/replay.py runs/grid
+Pop-Location
+```
+
 ## 安装与查题
 
 使用 Python 3.10 或更新版本。以下示例在仓库根目录的 PowerShell 中运行。
@@ -140,13 +152,11 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 
 ## 监控与提示（自然语言与 Lean 阶段共用）
 
-自然语言求解员和 Lean formalizer 的每次会话都使用原有 `scripts/proof/checkpoints.py` 的 `Monitor`：
-
-1. 首轮无提示：第一次模型请求前不会注入任何提示，只在同一对话已有后续消息时注入。
-2. 每 600 秒定时观察一次，取最近 10 分钟内最多 8 个已完成模型回复；提取 reasoning 字段，没有 reasoning 时使用可见输出文本和工具输入/结果作为证据。
-3. 至少 3 个不同回合重复同一路径或实验且无新引理、纠错、反例或验证进展时，才允许 coach 判定 loop；提示经结构校验后写入当前对话（`coach feedback:` 用户消息），保持同一对话上下文。
-4. 工具失败、无效工具参数、离线策略拒绝、超时和修复工具故障的过程属于工具问题，不视为数学循环；即使 coach 输出 loop，只基于失败/待定工具结果的判定也会被抑制为 insufficient-evidence。
-5. 有解析组中解析只提供给提示员和复核员；无解析组完全不读取、不保存解析，提示员只看到题面和近期活动。solver、formalizer 及其工具始终不接收参考解析或 API 密钥。
+1. 开局不提示。每 600 秒检查一次。跨观察窗口保留最近 8 个回合的证据，不跨草稿或角色。工具在下一窗口才完成时，补入结果。
+2. 提示员对最近三个不同的有效回合逐一标注 low 或 substantial。只有三轮全部为 low，且有新的有效证据时才允许提示。验证引理、排除情形、实质纠错等进展会中断连续计数。换路线但无实质推进也可判定为低进展。
+3. 候选答案只影响提示内容。确认连续低进展后，提示员可以针对候选指出尚缺的证明、极小性或独立检验。发现候选、剩余时间少、单次长考都不触发提示。
+4. 超时、环境拦截、无效调用及待返回的工具本身不算有效进展证据。普通 Lean 编译诊断可以用于判断。服务没有返回的内容无法观察。过期提示丢弃，已使用的回合不能重复触发。
+5. 有解析时仅提示员和复核员读取解析。提示送入同一会话，不能包含最终答案。loop_reviews.jsonl 记录观察和逐轮判定。为兼容历史统计，通过检查的 low-progress 仍记为 loop。仅有旧 loop 标签而无逐轮判定不会触发正式流程的提示。
 
 客户端接口保持兼容：`client(role, model)` 工厂、`complete(system=..., messages=..., tools=...)`、`tool_result_messages(results)`，每次新会话首次请求的 `messages` 长度为 1（系统提示单独传递）。
 
@@ -180,15 +190,37 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 ## 证明与复核流程（短答）
 
 1. 解题员只看到题面、通用规则、证明要求和工具说明。有解析组向提示员和复核员提供解析。无解析组不读取、不保存解析，提示员只依据题面和近期解题记录判断。
-2. 每份草稿开始后每 600 秒，提示员检查最近 10 分钟最多 8 个已完成的模型回复，结合服务返回的推理片段（如有）、工具输入及结果；没有返回的内部推理时使用可见输出。没有返回的内部推理无法观察。
-3. 至少 3 个不同回合重复同一路径和结果，且没有新验证、纠错或证明进展，才可判为 loop。只有通过校验的 loop 提示会在下一次模型请求前加入当前对话。进展、证据不足、等待请求、工具故障或提示服务失败均不触发提示。
+2. 短答与形式化题共用以上提示判定。每份草稿单独累积证据。
+3. PROOF: 后可用空格或换行连接非空证明。最后一行仍须单独写 FINAL ANSWER: 和答案。
 4. 独立复核员依据题目和提交稿检查证明，有解析组额外提供参考解析。GAP 携带修订建议，解题员据此重写完整证明，重新独立复核。仅接受明确的 ACCEPT 和规定的证明、答案格式。模型认可不等同于形式化验证。
 5. 每次运行共享 7200 秒和 300 次解题、复核及形式化请求，提示检查单独计次。单次输出上限为 64000 tokens，提示检查为 8192。网络请求与工具退出可能延迟实际结束。状态保存在 `runs/proof/<实验名>/status.json`，统计保存在同目录 `stats.json`。
+
+## 计算工具与断点
+
+适用于 scripts/proof/harness.py 及其批量入口。每轮可调用 Python，数学库包括 NumPy、SymPy、NetworkX 和 SciPy（integrate、special、optimize、linalg、sparse、spatial、stats、signal、interpolate 等子模块）。执行前检查导入和受限操作。允许 vars、dir 等作为本地变量名，禁止直接调用同名受限内置函数。Python 每次使用新的解释器。导入限制和网络防护不能代替操作系统级隔离，应在受限环境运行。
+
+分阶段 Harness 默认向解题员和复核员提供 Python 与 C++20。模型自主选择工具。若要关闭 C++，请在启动前设置 `$env:MB_ENABLE_CPP='0'`。C++ 在 Linux 或 Windows 的默认 WSL2 分发版中运行，需要 Python 3、g++、Bubblewrap、prlimit、timeout 和可用的非特权用户命名空间。工具使用 Bubblewrap 的独立命名空间，限制地址空间、进程数、文件大小与时长。编译和执行使用同一临时目录，只读挂载系统工具和库目录，不挂载项目、用户目录和宿主磁盘。隔离不可用时返回工具错误。适用于专用计算环境，不能保证抵抗所有恶意程序或资源耗尽。
+
+默认每次计算 300 秒。参数 seconds 可取 1 至 1800，同时受本题剩余时间限制。需要续算时，给任务起一个名字，程序应定期保存可序列化的最小状态。下面的示例分块累计平方和。
+
+```json
+{"job":"squares","seconds":900,"code":"i,s=resume_state or [0,0]\nwhile i<10000000:\n j=min(i+100000,10000000)\n s+=sum(n*n for n in range(i,j))\n i=j\n checkpoint([i,s])\nprint(s)"}
+```
+
+同一实验、角色和语言中，下次调用同一工具时使用以下参数。
+
+```json
+{"job":"squares","resume":true,"seconds":900}
+```
+
+程序从头执行，读取上次写入的 JSON 状态。Python 用 checkpoint(value) 和 resume_state。C++ 从标准输入读取一行 JSON，首次为 null，向标准输出写一行 `MB_STATE ` 后接紧凑 JSON 并刷新输出。每条记录含前缀最多 64 KiB。每次成功保存都会原子替换 jobs/snapshots 下的状态，超时后保留。工具不恢复进程栈，也不会自动重启整场实验。修改算法请更换任务名。不同角色间不共享断点。
+
+工具明细见 events.jsonl 的 tool_result，统计见 stats.json 的 tools.by_outcome 和 tools.by_name。ok 为正常完成，lean_feedback 为 Lean 编译诊断，cpp_compile_error 为 C++ 编译错误，timeout 为超时，code_error 为运行错误，environment_limit 为环境限制，其余按参数、检索与基础设施分别记录。旧版 failures 保留原口径，包含编译未通过。
+
+在安装 requirements.txt 后运行 `python -m unittest discover -s tests`。设置 `$env:MB_TEST_CPP='1'` 可一并执行隔离编译和断点测试。
 
 ## 隔离与数据
 
 部分解题过程和提交稿会发送到配置的服务。有解析组还会向提示与复核服务发送解析。请先确认服务可信。运行目录包含解析、回复、工具记录等敏感材料，默认被 Git 忽略。发布时只选源码和题库。
-
-Python 工具每次启动独立解释器，限制导入，清理子进程环境，并对常见网络操作设防。支持纯 Python 和简单的 python heredoc 包装，始终只执行 Python。**这些措施无法提供系统级安全隔离。** 请在一次性隔离环境运行，限制网络出口，避免挂载个人文件。若实验要求严格防止工具读取解析，应另行使用独立文件系统隔离工具进程。
 
 题目、通用指令和答案承诺哈希来自 [MathBench](https://mathbench.ai/)，依照 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 整理为 JSON，保留逐题来源链接并从页面恢复部分 LaTeX 公式。哈希用于后续核验，仓库不附答案、参考解析、基线分数或实验结果。

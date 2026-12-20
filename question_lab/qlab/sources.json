@@ -1,0 +1,161 @@
+[
+  {
+    "id": "oa-math",
+    "provider": "OpenAI",
+    "date": "2026-12-15",
+    "title": "Mathematics manuscript collection",
+    "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/CONTENTS.md",
+    "subjects": [
+      "algebra",
+      "combinatorics",
+      "functional"
+    ],
+    "kind": "GitHub 仓库索引",
+    "summary": "选题目录，手稿验证进度不一。具体命题请引用分篇摘要和作者列出的材料。",
+    "repository": "openai/math",
+    "commit": "d8a83e95f2784780115951f4e26343f0de305676"
+  },
+  {
+    "id": "oa-ten",
+    "provider": "OpenAI",
+    "date": "2026-08-02",
+    "title": "Ten Advances in Mathematics and Theoretical Computer Science",
+    "url": "https://github.com/openai/ten-proofs/blob/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6/README.md",
+    "subjects": [
+      "convex_geometry",
+      "combinatorics",
+      "algebra",
+      "functional"
+    ],
+    "kind": "GitHub 仓库索引",
+    "summary": "以球堆积、算子代数刚性或组合数学的目录条目为动机，具体定理须提供对应材料。",
+    "repository": "openai/ten-proofs",
+    "commit": "94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6"
+  },
+  {
+    "id": "oa-fluid",
+    "provider": "OpenAI",
+    "date": "2026-09-10",
+    "title": "Finite time blowup for Navier–Stokes and Euler equations",
+    "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/README.md",
+    "subjects": [
+      "equations",
+      "functional",
+      "math_physics"
+    ],
+    "kind": "GitHub 仓库索引",
+    "summary": "仓库收录 Navier–Stokes 和 Euler 的 Lean 材料。区别外力、能量条件、全空间与周期区域。",
+    "repository": "openai/NavierStokesAndEuler",
+    "commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+  },
+  {
+    "id": "ant-flt",
+    "provider": "Anthropic",
+    "date": "2026-09-04",
+    "title": "Formalizing Fermat's Last Theorem",
+    "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+    "subjects": [
+      "number_theory",
+      "logic",
+      "algebra"
+    ],
+    "kind": "机构报告与形式化仓库",
+    "summary": "报告讨论费马大定理的 Lean 形式化及证明核对。可独立考察从一般指数到素指数与四次情形的归约，检查非零、符号与整除条件。",
+    "artifact": "https://github.com/anthropics/fermats-last-theorem"
+  },
+  {
+    "id": "ant-formal",
+    "provider": "Anthropic",
+    "date": "2026-11-09",
+    "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "subjects": [
+      "logic",
+      "number_theory"
+    ],
+    "kind": "实验报告",
+    "summary": "数学形式化章节及脚注描述提供定义和部分已证引理后的协作实验。适合抽取条件定理、依赖最小化任务，不作为一条新的费马定理结论。"
+  },
+  {
+    "id": "ant-spectrum",
+    "provider": "Anthropic",
+    "date": "2026-11-17",
+    "title": "Claude solves two open problems in the physics of black holes",
+    "url": "https://www.anthropic.com/research/claude-black-hole-physics",
+    "subjects": [
+      "math_physics",
+      "complex_analysis",
+      "algebraic_geometry"
+    ],
+    "kind": "机构研究报告",
+    "summary": "Hawking–Page 相变与模自举为两个不同问题。模自举部分提及谱曲线。可由有限代数曲线模型研究分支点、退化和局部渐近，标明简化对象由命题者另设。"
+  },
+  {
+    "id": "ax-persistence",
+    "provider": "arXiv",
+    "date": "2012-07-16",
+    "title": "The structure and stability of persistence modules",
+    "url": "https://arxiv.org/abs/1207.3674",
+    "subjects": [
+      "algebraic_topology",
+      "algebra",
+      "computing"
+    ],
+    "kind": "预印本摘要",
+    "summary": "Chazal 等研究持续模的结构和稳定性。可在有限过滤复形上计算条形码，再扰动过滤值，比较交错距离与瓶颈距离。"
+  },
+  {
+    "id": "ax-real",
+    "provider": "arXiv",
+    "date": "2008-10-13",
+    "title": "Integral Deligne Cohomology for Real Varieties",
+    "url": "https://arxiv.org/abs/0810.2058",
+    "subjects": [
+      "algebraic_geometry",
+      "algebraic_topology"
+    ],
+    "kind": "预印本摘要",
+    "summary": "dos Santos 与 Lima-Filho 用等变上同调研究实代数簇。可从带复共轭作用的简单空间入手，比较不动点与整体的上同调。"
+  },
+  {
+    "id": "ax-wall",
+    "provider": "arXiv",
+    "date": "2013-03-13",
+    "title": "Wall-crossing structures in Donaldson-Thomas invariants, integrable systems and Mirror Symmetry",
+    "url": "https://arxiv.org/abs/1303.3253",
+    "subjects": [
+      "algebraic_geometry",
+      "category",
+      "math_physics"
+    ],
+    "kind": "预印本摘要",
+    "summary": "Kontsevich 与 Soibelman 研究跨墙结构。可选有限维变换，要求不同穿墙路径下的复合一致性。"
+  },
+  {
+    "id": "ax-bootstrap",
+    "provider": "arXiv",
+    "date": "2019-03-14",
+    "title": "Fast Conformal Bootstrap and Constraints on 3d Gravity",
+    "url": "https://arxiv.org/abs/1903.06272",
+    "subjects": [
+      "math_physics",
+      "optimization",
+      "numerics"
+    ],
+    "kind": "预印本摘要",
+    "summary": "共形自举算法与三维引力的约束。可围绕有限截断、误差界和约束可行性建立可核验的有限问题。"
+  },
+  {
+    "id": "ax-rep",
+    "provider": "arXiv",
+    "date": "2003-08-05",
+    "title": "Determining a semisimple group from its representation degrees",
+    "url": "https://arxiv.org/abs/math/0308033",
+    "subjects": [
+      "category",
+      "algebra"
+    ],
+    "kind": "预印本摘要",
+    "summary": "Larsen 研究用不可约表示维数辨认紧半单李群的李代数。可问只给截断维数信息时能否区别指定的对象。"
+  }
+]

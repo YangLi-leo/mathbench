@@ -1,0 +1,13 @@
+{
+  "default": {
+    "type": "command",
+    "argv": [
+      "python",
+      "my_agent.py"
+    ],
+    "pass_env": [
+      "MY_AGENT_TOKEN"
+    ],
+    "timeout": 900
+  }
+}

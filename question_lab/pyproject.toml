@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "question-lab-harness"
+version = "0.1.0"
+description = "Provider-neutral authoring and review workflows for mathematical questions"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+question-lab = "qlab.cli:main"
+
+[tool.setuptools]
+packages = ["qlab"]
+
+[tool.setuptools.package-data]
+qlab = ["*.json", "strategies/*.json"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

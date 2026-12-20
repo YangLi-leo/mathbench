@@ -1,0 +1,28 @@
+{
+  "default": {
+    "type": "file"
+  },
+  "designer": {
+    "type": "chat-completions",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "your-local-model"
+  },
+  "author": {
+    "type": "responses",
+    "base_url": "https://api.example.org/v1",
+    "key_env": "AUTHOR_KEY",
+    "model": "your-author-model"
+  },
+  "reviewer": {
+    "type": "anthropic",
+    "base_url": "https://review.example.org/v1",
+    "key_env": "REVIEW_KEY",
+    "model": "your-review-model",
+    "options": {
+      "max_tokens": 4096
+    }
+  },
+  "critic": {
+    "type": "file"
+  }
+}
