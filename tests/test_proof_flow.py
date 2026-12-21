@@ -158,7 +158,7 @@ def make_run(tmp, *, solver_replies, referee_replies, coach_replies=None,
     referee = FakeClient("reviewer", "reviewer-model", referee_replies)
     coach = FakeClient("coach", "coach-model", coach_replies or [])
     formalizer = FakeClient("formalizer", "formalizer-model", formalizer_replies or []) if formalizer_replies is not None else None
-    run = harness.Run(d, problem, solver, coach, referee)
+    run = harness.Run(d, problem, solver, coach, referee, FakeClient("checker", "check-model", [approved]))
     return run, solver, referee, coach, formalizer
 
 
@@ -604,6 +604,54 @@ class HarnessFlowTests(unittest.TestCase):
         self.assertEqual(audit["source"], "check1_retry.md")
         self.assertEqual(audit["checks"]["P1"][0]["status"], "PASS")
 
+    def test_final_checker_blind_revision(self):
+        run, solver, reviewer, _, _ = make_run(
+            self.tmp.name, problem="Compute six times seven.",
+            solver_replies=["PROOF: First attempt.\nFINAL ANSWER: 41",
+                            "PROOF: Corrected.\nFINAL ANSWER: 42"],
+            referee_replies=[approved, approved])
+        run.checker = FakeClient("checker", "separate", [rejected("recompute product"), approved])
+        result = evaluate_mocked(run, "Compute six times seven.", "PRIVATE_REFERENCE")
+        self.assertEqual((result["verdict"], result["draft"]), ("ACCEPT", 2))
+        self.assertEqual(len(reviewer.calls), 2)
+        self.assertEqual(len(run.checker.calls), 2)
+        self.assertIn("recompute product", solver.calls[1]["messages"][0]["content"])
+        for call in run.checker.calls:
+            self.assertEqual(len(call["messages"]), 1)
+            self.assertNotIn("PRIVATE_REFERENCE", str(call))
+        self.assertNotIn("First attempt", str(run.checker.calls[1]))
+        for n, verdict in [(1,"GAP"), (2,"ACCEPT")]:
+            rec = json.loads((run.d / f"final{n}.json").read_bytes())
+            self.assertEqual(rec["verdict"], verdict)
+            self.assertIn("question_grounding", rec)
+            self.assertIn("verification", rec["checks"])
+
+    def test_bare_checker_accept_cannot_pass(self):
+        run, *_ = make_run(self.tmp.name, solver_replies=["PROOF: Compute.\nFINAL ANSWER: 42"],
+                           referee_replies=[approved])
+        run.checker = FakeClient("checker", "separate", ["ACCEPT", "ACCEPT"])
+        with self.assertRaisesRegex(ValueError, "Invalid review checklist"):
+            evaluate_mocked(run, "Compute.", None)
+        self.assertFalse((run.d / "final1.json").exists())
+
+    def test_lean_checker_gap_repeats_formalization(self):
+        run, _, reviewer, _, formalizer = make_run(
+            self.tmp.name, problem="Original theorem.",
+            solver_replies=[proof_response(), proof_response(body="Corrected proof.")],
+            referee_replies=[approved, approved],
+            formalizer_replies=[FENCE+"lean\nfirst\n"+FENCE, FENCE+"lean\nsecond\n"+FENCE])
+        run.checker = FakeClient("checker", "separate", [rejected("check assumptions"), approved])
+        result = evaluate_mocked(run, "Original theorem.", None, item=LEAN_ITEM, formalizer=formalizer,
+            grade_side_effect=lambda *a, **k: dict(score=1,verdict="pass",checks={},errors=[],notes=[]),
+            search_func=lambda *a, **k: dict(ok=True,text="local"))
+        self.assertEqual(result["verdict"], "PASS")
+        self.assertEqual(len(reviewer.calls), 2)
+        self.assertEqual(len(formalizer.calls), 2)
+        self.assertIn("second", str(run.checker.calls[1]))
+        audit = json.loads((run.d/"final2.json").read_bytes())
+        self.assertIn("lean_sha256", audit)
+        self.assertIn("alignment", audit["checks"])
+
     def test_short_answer_accept_gap_and_failure_stats(self):
         run, solver, referee, coach, _ = make_run(
             self.tmp.name,
@@ -614,7 +662,7 @@ class HarnessFlowTests(unittest.TestCase):
             referee_replies=[rejected("justify the final line"), approved],
         )
         result = evaluate_mocked(run, "Compute it.", None, None, None)
-        self.assertEqual(result, {"verdict": "ACCEPT", "draft": 2, "turns": 4})
+        self.assertEqual(result, {"verdict": "ACCEPT", "draft": 2, "turns": 5})
         self.assertEqual(len(solver.calls), 2)
         self.assertEqual(len(referee.calls), 2)
         self.assertTrue(solver.calls[0]["messages"][0]["content"].startswith("Compute it."))
@@ -629,7 +677,7 @@ class HarnessFlowTests(unittest.TestCase):
         self.assertEqual(stats["roles"]["solver"]["calls"], 2)
         self.assertEqual(stats["roles"]["reviewer"]["calls"], 2)
         self.assertGreater(stats["roles"]["solver"]["tokens"]["total_tokens"], 0)
-        self.assertEqual([r["reason"] for r in stats["routing"]], ["GAP", "ACCEPT"])
+        self.assertEqual([r["reason"] for r in stats["routing"]], ["GAP", "ACCEPT", "ACCEPT"])
 
         # Failure path still writes queryable stats.
         run2, solver2, referee2, coach2, _ = make_run(
@@ -1011,7 +1059,7 @@ class HarnessFlowTests(unittest.TestCase):
                                       protocol="chat-completions",
                                       usage={"prompt_tokens": 10, "completion_tokens": 4,
                                              "prompt_tokens_details": {"cached_tokens": 2}})
-                if role == "reviewer":
+                if role in ("reviewer", "checker"):
                     return FakeClient(role, model, [approved])
                 return FakeClient(role, model, [])
 
@@ -1043,6 +1091,7 @@ class HarnessFlowTests(unittest.TestCase):
                 ("solver", "m-solver"),
                 ("coach", "m-coach"),
                 ("reviewer", "m-reviewer"),
+                ("checker", "m-solver"),
             ])
 
     def test_malformed_control_requests_feedback_to_formalizer_without_resolve(self):

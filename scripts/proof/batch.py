@@ -13,6 +13,7 @@ def main(argv=None):
     parser.add_argument("items", nargs="+")
     parser.add_argument("--no-reference", required=True, action="store_true")
     parser.add_argument("--model", required=True)
+    parser.add_argument("--checker", help="Independent final checker model")
     parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
     args = parser.parse_args(argv)
     if not re.fullmatch("[A-Za-z0-9][A-Za-z0-9_-]*", args.batch):
@@ -29,6 +30,8 @@ def main(argv=None):
     for index, item in enumerate(args.items, 1):
         name = f"{args.batch}_{index}_{item}"
         options = [item, name, "--no-reference", "--model", args.model]
+        if args.checker:
+            options.extend(["--checker", args.checker])
         if args.effort:
             options.extend(["--effort", args.effort])
         record = dict(item=item, run=name, started=time.time(), verdict="INTERRUPTED")

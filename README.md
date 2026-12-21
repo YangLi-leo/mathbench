@@ -65,6 +65,7 @@ Each role has its own conversation. Omitted model flags inherit the solver's mod
 | Solver | `--model` or `--solver` | `MB_SOLVER_` |
 | Coach | `--coach` | `MB_COACH_` |
 | Reviewer | `--reviewer` | `MB_REVIEWER_` |
+| Final checker | `--checker` | `MB_CHECKER_` |
 | Lean formalizer | `--formalizer` | `MB_FORMALIZER_` |
 
 Append `BASE_URL`, `API_KEY` and optionally `PROTOCOL` to the prefix. For example, set `MB_REVIEWER_BASE_URL` and `MB_REVIEWER_API_KEY` together. Model IDs retain any slashes. Use `--effort` only with a Chat Completions service that supports `reasoning_effort`.
@@ -90,6 +91,12 @@ For a sequential batch, use the no-reference mode. The runner gives each item a 
 A short answer starts with `PROOF:` followed by a nonempty argument and ends with `FINAL ANSWER:` and the answer on a separate final line. Each draft goes to a fresh reviewer. Short-answer reviews cover each blank-line-separated paragraph. Formal reviews cover each lemma, its dependencies and the final node. Both also check computations, completeness and the conclusion, including answer format.
 
 For each key inference the reviewer records `claim`, `status`, `evidence` and `issue`. A `GAP` returns the affected IDs and repair requests to the solver for a complete revision. Missing checks, empty evidence, inconsistent statuses and bare verdicts trigger one retry. A second invalid report stops the run. The harness derives `ACCEPT` only when every required check passes. The software validates coverage and structure. The reviewer remains responsible for the mathematical judgment.
+
+### Independent final check
+
+Every new proof harness run uses a fresh checker session after short-answer review or successful Lean grading. Set `--checker` on a single run or batch to use a different model. The default is the solver model. The checker receives the original problem and final submission, including the Lean output when applicable. It sees no reference, hints, reviewer verdict or previous drafts.
+
+The checker quotes the requested task, compares it with the submission, independently tests the decisive argument and checks coverage. The harness verifies that the quotation occurs in the statement. A mismatch or gap returns the draft for revision and all checks repeat. An incomplete statement yields `INVALID_PROBLEM`. An invalid report gets one retry and cannot authorize acceptance. `final<n>.json` records the audit, source hashes and verdict. Mathematical judgment remains model-based. Lean problems also require compiler acceptance.
 
 ### Formal proofs in Lean 4
 
@@ -119,7 +126,7 @@ Run `powershell -File scripts/setup_lean.ps1` to install the pinned environment,
 
 2. The validator requires 1–64 lemmas, unique IDs, nonempty statements and proofs, and 1–8 search terms per lemma. Dependencies must exist and form an acyclic graph without repeated edges. Every lemma must be reachable from the final node. Invalid drafts return to the solver.
 3. After review, local Mathlib retrieval visits dependencies first. It uses up to two terms per lemma, 12 queries in total and 24 unverified candidates. The independent formalizer receives the original statement, reviewed proof, blueprint and search index. It can call `lean_search` and `lean_check`.
-4. Compiler diagnostics go back to the formalizer. Unknown identifiers or `MISSING_LEMMA` can trigger additional local searches. A `MATH_GAP` returns the mathematical issue to the solver and requires a new review. Only successful grading against the original Lean declaration yields `PASS`.
+4. Compiler diagnostics go back to the formalizer. Unknown identifiers or `MISSING_LEMMA` can trigger additional local searches. A `MATH_GAP` returns the mathematical issue to the solver and requires a new review. A successful grade against the original Lean declaration goes to the independent checker. Both must pass before the run reports `PASS`.
 
 ## Coaching, limits and computation
 
@@ -127,7 +134,7 @@ The solver starts without hints. Every 600 seconds the coach examines up to eigh
 
 The default proof run shares 7,200 seconds and 300 model turns across solving, review and formalization. Coaching calls are counted separately. Output limits are 64,000 tokens per request and 8,192 for coaching. Network and worker shutdown can extend elapsed time.
 
-The solver and reviewer can call Python and C++20. Python runs in a fresh interpreter with libraries including NumPy, SymPy, NetworkX and SciPy. Run untrusted work in a restricted environment. Python import checks alone do not provide OS isolation.
+The solver, reviewer and final checker can call Python and C++20. Python runs in a fresh interpreter with libraries including NumPy, SymPy, NetworkX and SciPy. Run untrusted work in a restricted environment. Python import checks alone do not provide OS isolation.
 
 C++ requires Linux or the default WSL2 distribution with Python 3, g++, Bubblewrap, `prlimit`, `timeout` and unprivileged user namespaces. Compilation and execution use an isolated temporary directory with resource limits. If isolation is unavailable the call fails. Disable the tool with `$env:MB_ENABLE_CPP='0'`.
 
@@ -214,7 +221,7 @@ python -m venv .venv
 
 ## 每次运行选择模型
 
-每次用 `--model`（或 `--solver`）指定解题模型。`--coach` 指定提示模型，`--reviewer` 指定复核模型。省略的角色沿用本次解题模型。各角色始终使用独立会话。模型 ID 原样发送给对应 API，包括 ID 中的斜杠。
+每次用 `--model`（或 `--solver`）指定解题模型。`--coach` 指定提示模型，`--reviewer` 指定复核模型，`--checker` 指定独立终审模型。省略的角色沿用本次解题模型。各角色始终使用独立会话。模型 ID 原样发送给对应 API，包括 ID 中的斜杠。
 
 先在本地环境设置 `MB_BASE_URL` 和 `MB_API_KEY`。地址包含服务所需的版本前缀，例如 /v1。默认协议为 chat-completions，可通过 `MB_PROTOCOL` 改为 anthropic。解题和复核服务需要支持工具调用。
 
@@ -222,7 +229,7 @@ python -m venv .venv
 
 ```powershell
 # 无解析组，提示员和复核员独立判断
-.\.venv\Scripts\python.exe scripts/proof/harness.py MB15-OWN-P011 trial03 --no-reference --model model-x --coach model-y --reviewer model-z
+.\.venv\Scripts\python.exe scripts/proof/harness.py MB15-OWN-P011 trial03 --no-reference --model model-x --coach model-y --reviewer model-z --checker model-w
 
 # 有解析组，三个角色使用同一个模型
 .\.venv\Scripts\python.exe scripts/proof/harness.py MB15-OWN-P011 trial01 ..\reference.md --model model-x
@@ -293,6 +300,12 @@ python -m venv .venv
 - `final` 必须存在；从最终节点沿 `deps` 能到达所有引理（依赖闭包覆盖全部引理）。
 - `INCOMPLETE PROOF:` 不被接受；`PROOF:` 正文和蓝图代码块缺一不可。
 
+### 独立终审
+
+短答题逐项复核通过后、证明题通过 Lean 验收后，系统调用独立检查员。单题与批量运行均可用 `--checker` 选择模型，用 `MB_CHECKER_BASE_URL` 和 `MB_CHECKER_API_KEY` 配置服务。默认沿用解题模型，另开会话，仅提供原题、终稿和适用的 Lean 提交。终审不读取参考解析、提示、旧稿和复核结论。
+
+检查员须引用原题要求，比较实际求解目标，独立核算关键步骤，检查遗漏和结论。程序核对引文是否出自题面，语义判断由模型完成。目标不符或证明有漏洞时，解题员修订后重新走完整验收。题面缺失时记录 `INVALID_PROBLEM`。终审记录保存在 `final<n>.json`，包含题面与提交内容的摘要。新增调用计入原有时间、轮次和用量统计。
+
 ### 逐项复核（短答题与 Lean 证明题共用）
 
 `scripts/proof/harness.py` 为每稿启动独立复核会话。复核员读取原题和完整提交稿。有解析时先读参考解析，无解析时独立核查。
@@ -350,7 +363,7 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 
 每次运行在 `runs/proof/<实验名>/stats.json` 写入统一统计（原子写入，启动即创建，成功、异常、超时均可查）：
 
-- `roles`、`models`、`by_role_model`：每个角色（solver/reviewer/formalizer/coach/harness）及每个模型的调用次数、错误数、耗时与 tokens 汇总；
+- `roles`、`models`、`by_role_model`：每个角色（solver/reviewer/checker/formalizer/coach/harness）及每个模型的调用次数、错误数、耗时与 tokens 汇总；
 - tokens 同时兼容现有 API 的 `input_tokens`/`output_tokens`/`cache_read_tokens`/`cache_write_tokens` 和其他常见字段名（`prompt_tokens`/`completion_tokens`、`cache_read_input_tokens`/`cache_creation_input_tokens`、嵌套 `prompt_tokens_details.cached_tokens` 等）；`cache_accounting` 明确区分缓存口径：
   - `included_in_input`：缓存读取已包含在输入 tokens 中（如 chat-completions/OpenAI 口径），不再重复计入；
   - `separate_from_input`：缓存读写与输入 tokens 分开统计（如 anthropic 口径）；
@@ -358,7 +371,7 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 - `tools`：总工具次数与失败次数、按工具名和角色分布（包括模型主动调用和 harness 预检索）；
 - `monitor`：定时观察次数、loop 判定次数、排队与注入提示次数、不可用/错误次数及按会话统计；
 - `grading`：grade_lean 调用次数、耗时与通过/失败/不可用计数；
-- `routing`：按时间记录路由（validator->solver、reviewer->solver、reviewer->formalizer、formalizer->solver MATH_GAP、formalizer->formalizer MISSING_LEMMA/unknown-lemma-search/compile-feedback、grader->complete PASS 等）；
+- `routing`：按时间记录路由（validator->solver、reviewer->solver、reviewer->formalizer、formalizer->solver MATH_GAP、formalizer->formalizer MISSING_LEMMA/unknown-lemma-search/compile-feedback、grader->checker PASS、checker->complete ACCEPT 等）；
 - `status` / `final_status` / `verdict` / `error` / `elapsed_seconds` / `budget.turns_used`：最终状态，失败时含错误类型与信息。
 
 ## 离线 mock 回归测试
@@ -378,14 +391,14 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 1. 解题员只看到题面、通用规则、证明要求和工具说明。有解析组向提示员和复核员提供解析。无解析组不读取、不保存解析，提示员只依据题面和近期解题记录判断。
 2. 短答与形式化题共用以上提示判定。每份草稿单独累积证据。
 3. PROOF: 后可用空格或换行连接非空证明。最后一行仍须单独写 FINAL ANSWER: 和答案。
-4. 独立复核员依据题目和提交稿检查证明，有解析组额外提供参考解析。GAP 携带修订建议，解题员据此重写完整证明，重新独立复核。仅在逐项复核通过且证明、答案格式合规时接受。模型认可不等同于形式化验证。
+4. 独立复核员依据题目和提交稿检查证明，有解析组额外提供参考解析。GAP 携带修订建议，解题员据此重写完整证明，重新独立复核。仅在逐项复核、格式检查和独立终审全部通过时接受。模型认可不等同于形式化验证。
 5. 每次运行共享 7200 秒和 300 次解题、复核及形式化请求，提示检查单独计次。单次输出上限为 64000 tokens，提示检查为 8192。网络请求与工具退出可能延迟实际结束。状态保存在 `runs/proof/<实验名>/status.json`，统计保存在同目录 `stats.json`。
 
 ## 计算工具与断点
 
 适用于 scripts/proof/harness.py 及其批量入口。每轮可调用 Python，数学库包括 NumPy、SymPy、NetworkX 和 SciPy（integrate、special、optimize、linalg、sparse、spatial、stats、signal、interpolate 等子模块）。执行前检查导入和受限操作。允许 vars、dir 等作为本地变量名，禁止直接调用同名受限内置函数。Python 每次使用新的解释器。导入限制和网络防护不能代替操作系统级隔离，应在受限环境运行。
 
-分阶段 Harness 默认向解题员和复核员提供 Python 与 C++20。模型自主选择工具。若要关闭 C++，请在启动前设置 `$env:MB_ENABLE_CPP='0'`。C++ 在 Linux 或 Windows 的默认 WSL2 分发版中运行，需要 Python 3、g++、Bubblewrap、prlimit、timeout 和可用的非特权用户命名空间。工具使用 Bubblewrap 的独立命名空间，限制地址空间、进程数、文件大小与时长。编译和执行使用同一临时目录，只读挂载系统工具和库目录，不挂载项目、用户目录和宿主磁盘。隔离不可用时返回工具错误。适用于专用计算环境，不能保证抵抗所有恶意程序或资源耗尽。
+分阶段 Harness 默认向解题员、复核员和终审员提供 Python 与 C++20。模型自主选择工具。若要关闭 C++，请在启动前设置 `$env:MB_ENABLE_CPP='0'`。C++ 在 Linux 或 Windows 的默认 WSL2 分发版中运行，需要 Python 3、g++、Bubblewrap、prlimit、timeout 和可用的非特权用户命名空间。工具使用 Bubblewrap 的独立命名空间，限制地址空间、进程数、文件大小与时长。编译和执行使用同一临时目录，只读挂载系统工具和库目录，不挂载项目、用户目录和宿主磁盘。隔离不可用时返回工具错误。适用于专用计算环境，不能保证抵抗所有恶意程序或资源耗尽。
 
 默认每次计算 300 秒。参数 seconds 可取 1 至 1800，同时受本题剩余时间限制。需要续算时，给任务起一个名字，程序应定期保存可序列化的最小状态。下面的示例分块累计平方和。
 

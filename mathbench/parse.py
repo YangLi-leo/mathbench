@@ -68,19 +68,21 @@ def stmt_parts(block: str) -> list[dict]:
         part = balanced(block, match.start())
         label_match = re.search(r'<div class="stmt-lbl">(.*?)</div>', part, re.S)
         label = text_of(label_match.group(1)) if label_match else ""
-        code_match = re.search(
-            r'<pre class="stmt-code"[^>]*>\s*<code[^>]*>(.*?)</code>\s*</pre>', part, re.S
-        )
-        if code_match:
-            parts.append(
-                {"label": label, "kind": "code", "text": unescape(code_match.group(1)).strip("\n")}
-            )
-            continue
-        text_match = re.search(r'<div class="stmt-text"\s*>', part)
-        if not text_match:
-            continue
-        body = math_text(inner_html(balanced(part, text_match.start())))
-        parts.append({"label": label, "kind": "text", "text": body})
+        # A single labelled question can interleave prose and several diagrams.
+        nodes = re.finditer(r'<div class="stmt-text"\s*>|<pre class="stmt-code"[^>]*>', part)
+        for node in nodes:
+            if node.group().startswith("<pre"):
+                pre = balanced(part, node.start(), "pre")
+                code = re.search(r"<code\b[^>]*>(.*?)</code>", pre, re.S)
+                if not code:
+                    raise ValueError("Malformed statement code block")
+                kind, body = "code", unescape(code.group(1)).strip("\n")
+            else:
+                kind = "text"
+                body = math_text(inner_html(balanced(part, node.start())))
+            if body.strip():
+                parts.append({"label": label, "kind": kind, "text": body})
+                label = ""
     return parts
 
 

@@ -1441,8 +1441,18 @@
   "statement": [
    {
     "label": "Question",
+    "kind": "text",
+    "text": "The numbers 1 to 54 were written on a Rubik's Cube (3×3×3) die by the following method. On graph paper, one net of a cube was drawn along the grid lines so that each face is 3×3 cells. It is not known which of the 11 net shapes it is, nor whether it was drawn rotated or flipped on the paper. In the 54 drawn cells, the numbers 1, 2, …, 54 were written row by row starting from the top row, each row from left to right (in the order of the paper's horizontal rows, not face by face). Then, folding it with the numbers facing outward, the numbers were copied as they are onto the 54 stickers of the Rubik's Cube. For example, if the net had been drawn in the shape below, the numbers would be written like this (this does not mean the actual shape is this one)."
+   },
+   {
+    "label": "",
     "kind": "code",
     "text": "          1  2  3\n          4  5  6\n          7  8  9\n10 11 12 13 14 15 16 17 18 19 20 21\n22 23 24 25 26 27 28 29 30 31 32 33\n34 35 36 37 38 39 40 41 42 43 44 45\n         46 47 48\n         49 50 51\n         52 53 54"
+   },
+   {
+    "label": "",
+    "kind": "text",
+    "text": "In each round, I and then my opponent each throw the cube once like a die. When thrown, it comes to rest with one face up, and the number in the center cell of that face is noted. When the sums are counted after both have thrown, the sum of the 9 cells, at that moment, of the face bearing each noted center number is fixed as that player's score for the round. The layers do not turn while being thrown. The player with the larger total of round scores wins; if equal, it is a draw.\n\nTwo rounds have been played. When thrown, the 9-cell sums of the faces that came up were: round 1, me 153 and opponent 450; round 2, me 99 and opponent 288. The round 1 scores are fixed; in round 2 the opponent has just thrown, so the sums have not been counted yet.\n\nBefore the round 2 sums are counted, I secretly turn the cube without my opponent noticing.\n\n* Turning one of the six outer layers by 90° counts as 1 turn (the direction is clockwise or counterclockwise as seen when facing that layer). 180° counts as 2 turns.\n* The middle layers are not turned.\n* Picking up or reorienting the whole cube is free (faces are identified by their center cells).\n* At most 13 turns may be made.\n\nRegard a turning method as the sequence (of 1 to 13 turns) of \"at which step, which layer was turned 90° in which direction\"; different orders count as different methods (even if undoing moves are mixed in, each counts as a different method). How many methods make me win?"
    }
   ],
   "why_hard": "One must start without knowing the net's shape or orientation, and there are over $10^{14}$ turn sequences of up to 13 moves. The rules are long and detailed (what counts as one turn, when a score becomes fixed), so misreading any single one changes the answer.",
@@ -11148,7 +11158,7 @@
    }
   ],
   "why_hard": "Each circle is easy to generate, but as the number of circles grows, the probability that none of them meet shrinks faster than any exponential. The limit is therefore decided by which global arrangements of many circles dominate that probability, and those have to be identified exactly. Computation and simulation reach only a handful of circles, and extrapolating from those values is pulled toward numbers far from the true limit.",
-  "commitment": "62221c45ab58c66db1e33e07906d1873c211663a25483bb3931f3a72f0458930",
+  "commitment": null,
   "check_supported": true,
   "version": "1.5",
   "source": "own",
@@ -11566,8 +11576,18 @@
   "statement": [
    {
     "label": "Question",
+    "kind": "text",
+    "text": "# Forty-two changed positions\n\nWork in $\\mathbb F_2[X]$ and put\n$$\ng(X)=\\gcd\\left(X^{7079}+1,\\ \\sum_{a=1}^{3539}X^{a^2\\bmod 7079}\\right).\n$$\nLet $R(X)$ have coefficient of $X^i$ equal to bit $i$ of the following hexadecimal integer (bit $0$ is the least significant bit; concatenate the lines):"
+   },
+   {
+    "label": "",
     "kind": "code",
     "text": "4448fcd608f36aafba9b7e9c63a7033cebb14362e711216bcfbe65beef856868\nced0e5ce0fd0892c29782f68d889852ac704dd69222da6bd0ee3333be298efc7\ne1cbbf0f9acadc2c94a36130f2bf67288d8a4279a7621fc1228e2e300c3cd044\n58bdef1d6714429f73227f7fae19d4b7ff36cf20e02d1e197ba8ba5726f046d5\n45a0a2f641bac7cda4ac7fa5edb49e05c85acdc3de48290171d30955bf509123\n3e6db9f482672f250d31c78788e8901a408bbe79331a890d6742944495793d47\n3dc6faae2925dc0437d561a8db6a99aa92a7732932cd30c8931f3a1c68c39b27\n64b4272bbc315bde3af82712c7def341146a7fef5995eb28e8060aad84ad96c2\nba11fa6b6b042a71f199fb535d7f9a2a17b33dd66a7d5164996e410341ab74ad\n67ea20c1c1724d46fd599c7063a9a1cf506d6fe35d4920f662655f3bb4c57c92\n74e66640f87437c58c2b4d5e3fa3e2c978b6a74e257c176d8b7cc22dedee2a81\n785f01cb4850fb6efb493facab0fbdd9995cf8ae7dee247e342a9d10c41e4655\nb97bc90b3860b704e3efad3821eb77cd60d83c25a245fd70125921b2427a37ab\n8fb00602f1038da691afd4328c157801e54f1305418a928313cbe"
+   },
+   {
+    "label": "",
+    "kind": "text",
+    "text": "Let $E(X)$ be the polynomial of degree less than $7079$ with at most $42$ nonzero coefficients satisfying $E(X)\\equiv R(X)\\pmod{g(X)}$. Find the product of the $(i+1)$-st primes over all indices $i$ for which the coefficient of $X^i$ in $E(X)$ is $1$."
    }
   ],
   "why_hard": "Many polynomials leave the same remainder as $R(X)$ on division by $g(X)$, starting with $R(X)$ itself, but finding the one with very few terms among them is a different matter entirely. There are far too many possibilities to check one by one, so finding that one polynomial exactly takes a large computation carried through to the end.",
@@ -14957,6 +14977,11 @@
   "statement": [
    {
     "label": "Question",
+    "kind": "text",
+    "text": "Start with a regular tetrahedron of volume 1. At each step, choose a point uniformly from the interior of the current tetrahedron. Among the regular tetrahedra contained in the current tetrahedron and having the chosen point as a vertex, take one of maximum volume as the next tetrahedron. Use a fresh uniform draw, independent of the previous draws, at every step, and repeat indefinitely. Let \\(S\\) be the expected sum of the volumes of all these tetrahedra, including the initial tetrahedron. Determine \\(S\\) in exact closed form.\n\nIn addition to the usual v1.6 answer grammar, answers may use the following function. For integer matrices \\(U\\in\\mathbb Z^{p\\times d}\\) and \\(V\\in\\mathbb Z^{q\\times d}\\),\n\n\\[\n\\operatorname{horn}(\\mathbf a,U,\\mathbf b,V,\\mathbf z)\n=\\sum_{\\mathbf n\\in\\mathbb Z_{\\geq0}^{d}}\n\\prod_{i=1}^{p}\\frac{\\Gamma\\bigl(a_i+(U\\mathbf n)_i\\bigr)}{\\Gamma(a_i)}\n\\prod_{j=1}^{q}\\frac{\\Gamma(b_j)}{\\Gamma\\bigl(b_j+(V\\mathbf n)_j\\bigr)}\n\\prod_{\\ell=1}^{d}\\frac{z_\\ell^{\\,n_\\ell}}{n_\\ell!}.\n\\]\n\nHere \\(1/\\Gamma\\) is taken to be \\(0\\) at the non-positive integers, and the function is defined when \\(\\Gamma(a_i)\\), \\(\\Gamma(b_j)\\) and all numerator Gamma factors are finite and the series converges near the origin. Where the series does not converge, its value is the limit, as \\(\\lambda\\) increases from \\(0\\) to \\(1\\), of the analytic continuation obtained by replacing every argument by \\(\\lambda\\mathbf z\\). Write it as below; each matrix is a list of rows, the rows correspond to the parameters and the columns to the summation indices, and an empty list is written []."
+   },
+   {
+    "label": "",
     "kind": "code",
     "text": "horn(a_list, U_matrix, b_list, V_matrix, z_list)"
    }

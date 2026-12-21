@@ -9,7 +9,7 @@
   "concatenation": "the raw salt bytes immediately followed by the key bytes",
   "verify_python": "hashlib.sha256(bytes.fromhex(salt_hex) + key.encode('utf-8')).hexdigest() == commitment"
  },
- "policy": "Answers and model-submitted answers are not published. For every problem with an answer key this file carries a salted SHA-256 commitment; the key and its salt will be revealed when the problem retires or a season ends, so anyone can check that the key was never changed. Problems without an answer key carry no commitment (commitment null): formal-proof (Lean) problems, and verifier-graded problems, where the submitted construction or solution is checked by a program against the conditions stated in the problem. For a problem whose stored answer string is not yet finalized, the commitment is published once the string is finalized; until then its commitment is null.",
+ "policy": "Answers and model-submitted answers are not published. For every problem with an answer key this file carries a salted SHA-256 commitment; the key and its salt will be revealed when the problem retires or a season ends, so anyone can check that the key was never changed. Problems without an answer key carry no commitment (commitment null): formal-proof (Lean) problems, and verifier-graded problems, where the submitted construction or solution is checked by a program against the conditions stated in the problem. Reference-graded problems carry no commitment either: the submitted closed form is compared numerically, to high precision, with a privately held reference value, and no key string is stored for them. For a problem whose stored answer string is not yet finalized, the commitment is published once the string is finalized; until then its commitment is null.",
  "site": "https://mathbench.ai/",
  "items": [
   {
@@ -4000,7 +4000,7 @@
    "id": "MB15-OWN-P087",
    "board": "v1.5",
    "type": "short_answer",
-   "commitment": "62221c45ab58c66db1e33e07906d1873c211663a25483bb3931f3a72f0458930"
+   "commitment": null
   },
   {
    "id": "MB15-OWN-P088",

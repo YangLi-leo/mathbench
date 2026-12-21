@@ -196,8 +196,8 @@ class Tools(unittest.TestCase):
             ]
             solver.tool_result_messages.return_value = []
             reviewer = Mock(model_id="test")
-            reviewer.complete.return_value = dict(text=report())
-            run = harness.Run(self.d, "?", solver, Mock(model_id="test"), reviewer)
+            reviewer.complete.side_effect = lambda **kw: dict(text=report(kw["messages"][0]["content"]))
+            run = harness.Run(self.d, "Compute 6 times 7", solver, Mock(model_id="test"), reviewer)
             result = run.evaluate("?", None)
             self.assertEqual(result["verdict"], "ACCEPT")
             for agent in (solver, reviewer):
@@ -221,8 +221,8 @@ class Tools(unittest.TestCase):
         ]
         solver.tool_result_messages.return_value = []
         reviewer = Mock(model_id="test")
-        reviewer.complete.return_value = dict(text=report())
-        runner = harness.Run(self.d, "?", solver, Mock(model_id="test"), reviewer)
+        reviewer.complete.side_effect = lambda **kw: dict(text=report(kw["messages"][0]["content"]))
+        runner = harness.Run(self.d, "Compute 6 times 7", solver, Mock(model_id="test"), reviewer)
         result = runner.evaluate("?", None)
         self.assertEqual(result["verdict"], "ACCEPT")
         self.assertIn("42", (self.d / "draft1-1-0.result").read_text())
