@@ -1,0 +1,87 @@
+{
+  "closed_form": {
+    "guidance": "选择积分、谱量、几何量、概率或函数，给出域、收敛依据和允许表达式范围。检查资料中已有结果。资料不足时列出待检索项，禁止断言首创。数值吻合只提供候选。",
+    "fields": [
+      "object",
+      "action",
+      "observables",
+      "target",
+      "domain",
+      "admissible",
+      "literature",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "improvement": {
+    "guidance": "从材料中逐字摘录含基准值的 quote，source_id 用材料编号或 local。baseline 是原文中的整数、分数或有限小数字符串。明确假设、度量、严格改进方向 minimize 或 maximize 和验证程序，不声称全局最优。",
+    "fields": [
+      "source_id",
+      "quote",
+      "baseline",
+      "metric",
+      "direction",
+      "assumptions",
+      "target",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "unknown_construction": {
+    "guidance": "定义对象、全部约束、提交格式和独立检查算法。区分一个可行见证与不存在性的证明。未找到不是反证。",
+    "fields": [
+      "object",
+      "constraints",
+      "target",
+      "submission",
+      "verifier",
+      "nonexistence",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "certificate": {
+    "guidance": "指定数学命题和证书格式，列出严格验证步骤、充分性原理与结论边界。可选多项式恒等式、链与上链配对、优化对偶等。",
+    "fields": [
+      "statement",
+      "assumptions",
+      "witness",
+      "identity",
+      "verification",
+      "scope",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "exact_value": {
+    "guidance": "定义精确量、定义域和可独立交叉核算的两种方法。优先可用有理数表示的有限问题。",
+    "fields": [
+      "object",
+      "action",
+      "observables",
+      "target",
+      "domain",
+      "method",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  },
+  "proof": {
+    "guidance": "提出可证明或可反驳的命题，列明量词、依赖、证明义务及 Lean 或自然语言验收要求。",
+    "fields": [
+      "statement",
+      "assumptions",
+      "target",
+      "proof_obligations",
+      "formalization",
+      "well_posed",
+      "nontrivial",
+      "extension"
+    ]
+  }
+}

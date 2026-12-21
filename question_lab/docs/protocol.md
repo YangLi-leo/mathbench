@@ -1,5 +1,15 @@
 # Agent protocol
 
+The default exchange is **designer → author → reviewer**. A revision returns only the affected questions to the author. Strategy guidance travels with each task.
+
+## Optional verification roles
+
+[Explicit verification](research.md) with `--verifier` can add `verifier`, `calculator` and `crosschecker`. Use the same adapters or environment prefixes `QL_VERIFIER_`, `QL_CALCULATOR_` and `QL_CROSSCHECKER_`. Each role receives a new request. Separate credentials or processes can be configured for independence.
+
+- The verification stage returns one object per design with `id`, `params`, `scope` and `negative_control`. Select the verifier through `params.kind` from the request's `supported` map. Only declared parameter schemas are accepted.
+- Each calculation stage returns `id`, `method`, `value` and `evidence`, all strings. The two requests contain the same designs with different method instructions. Neither receives the other response.
+- Research reviews add a `checks` object with nonempty `alignment`, `soundness` and `limits` notes to the standard `id`, `verdict`, `note` fields. Existing direct and benchmark contracts are unchanged.
+
 ## Transport
 
 Every step receives a UTF-8 JSON object with protocol `question-lab/v1`, a role, instructions and task data. Return one JSON array. Preserve array order. The harness rejects a wrong count or field set. Do not include private reasoning. The named request in the work directory contains the exact instructions.
@@ -36,13 +46,13 @@ sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode("utf-8"))
 |---|---|
 | reader | id, quote, objects, definitions, operations, claims, dependencies, questions. The last six are arrays of strings. Quote must be a literal excerpt. |
 | designer | Exact fields in workflow.fields. Each is a nonempty string except observables, a nonempty string array. |
-| critic | Object workflow only. Copy id and give verdict (PASS, REDESIGN or DEEPEN) and a short note. |
+| critic | Legacy plans only. Copy id and give verdict (PASS, REDESIGN or DEEPEN) and a short note. |
 | author | strategy, title, question, family, verification, pitfall and a nonempty tags array. Only title and question are displayed alongside the generated ID. |
 | reviewer | id copied from the candidate, verdict (ACCEPT, REVISE or REJECT), and a brief note. |
 
-In object mode a critic sees the design before authoring. The designer gets only the returned tasks, their earlier designs and feedback. Each screening pass preserves accepted designs and locked axes. Exhausted items stay in the work directory. Use separate sessions for design, critique, authoring and review even if they share a model. The benchmark workflow uses [extra review checks](benchmark.md).
+Locked axes are checked directly against the design. Only saved legacy plans may request a separate design critique. The [benchmark workflow](benchmark.md) starts from an existing statement and skips design.
 
-The literature workflow runs the reader first. Add --extract to other workflows for the same behavior. Supply UTF-8 text with --source or select named cards with --refs. A compact card is not a full paper. Quotation matching establishes text presence only. Keep untrusted material separate from instructions.
+The designer reads supplied material directly. Use `--extract` for a separate reader. Supply UTF-8 text with --source or select named cards with --refs. A compact card is not a full paper. Quotation matching establishes text presence only. Keep untrusted material separate from instructions.
 
 The run plan freezes the input and selected definitions. Each completed stage leaves a request and a validated reply. After interruption, reuse the same work folder with resume. A changed upstream payload invalidates a later stored request. Correct a malformed manual reply before resuming. Start a new run for changed instructions or after publication. Run one writer per directory. A completed external request can be billed again if interrupted before its reply was saved.
 

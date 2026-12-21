@@ -40,13 +40,13 @@ Get-Content runs/grid/batch/public/questions.md -Encoding utf8
 Pop-Location
 ```
 
-In the object workflow, a designer chooses an object, an operation, one or more observables and a target. A critic checks that the design is meaningful and nondegenerate. An author then writes a self-contained question and a separate reviewer checks the statement. Other workflows cover transformations, experiments, constructions, counterexamples, literature, open problems, interdisciplinary questions and tests based on published results.
+Choose a subject and a strategy. The designer reads the material and proposes a task. The author writes a self-contained question and an independent reviewer checks it. Object design and literature reading are part of the selected strategy.
 
 To start a new file-based task, choose a fresh work directory.
 
 ```powershell
 Push-Location question_lab
-python -m qlab run --work runs/new --config configs/file.json --workflow object --subjects convex_geometry --strategies random_geometry --language English
+python -m qlab run --work runs/new --config configs/file.json --subjects convex_geometry --strategies object --language English
 # Save the agent's JSON reply at the path printed by the CLI before resuming.
 python -m qlab resume --work runs/new --config configs/file.json
 Pop-Location
@@ -178,7 +178,7 @@ The [initial problem bank](data/items.json), shared instructions and answer comm
 
 [Question Lab 中文指南](question_lab/README.zh.md) · [English guide](question_lab/README.md)
 
-命题与审题使用独立的 Agent 接口，可组合数学对象与观测量、从文献衍生问题，或将已有定理改写成盲测题。命题无需预先提供解析。以下示例用 Python 3.10+ 标准库离线回放，不调用模型。
+设计、命题与审题使用独立的 Agent 接口，可组合数学对象与观测量、从文献衍生问题，或将已有定理改写成盲测题。命题无需预先提供解析。以下示例用 Python 3.10+ 标准库离线回放，不调用模型。
 
 ```powershell
 Push-Location question_lab

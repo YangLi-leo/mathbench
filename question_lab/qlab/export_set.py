@@ -26,6 +26,19 @@ def write_set(out, pairs):
             file = tmp / folder / (name + ".json")
             file.parent.mkdir()
             file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+        formats = [
+            {
+                "id": row["id"],
+                "workflow": row["workflow"],
+                "params": {k: v for k, v in row["contract"]["params"].items() if k != "protocol"},
+            }
+            for row in private
+            if "contract" in row
+        ]
+        if formats:
+            (tmp / "public" / "formats.json").write_text(
+                json.dumps(formats, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
+            )
         (tmp / "public" / "questions.md").write_text(
             "\n\n".join(f"## {p['id']}　{p['title']}\n\n{p['question']}" for p in public) + "\n",
             encoding="utf8",

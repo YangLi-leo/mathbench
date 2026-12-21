@@ -36,15 +36,12 @@ def submit(stage, value):
 
 execute(
     "run",
-    "--workflow",
-    "object",
     "--subjects",
     "convex_geometry",
     "--strategies",
-    "random_geometry",
+    "object",
 )
 submit("design", case["design"])
-submit("critic-0", case["critic"])
-submit("author-0", case["draft"])
+submit("author-0", dict(case["draft"], strategy="object"))
 review = json.loads((folder / "review-0.request.json").read_text(encoding="utf8"))
 submit("review-0", dict(id=review["candidates"][0]["id"], verdict="ACCEPT", note=case["review"]))

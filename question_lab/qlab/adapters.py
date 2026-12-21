@@ -161,7 +161,16 @@ def env_config():
     """Do not inherit a shared key when a role points to a different endpoint."""
     shared = os.getenv("QL_BASE_URL")
     result = {}
-    for role in ("reader", "designer", "critic", "author", "reviewer"):
+    for role in (
+        "reader",
+        "designer",
+        "critic",
+        "author",
+        "reviewer",
+        "verifier",
+        "calculator",
+        "crosschecker",
+    ):
         prefix = "QL_" + role.upper() + "_"
         base = os.getenv(prefix + "BASE_URL", shared)
         model = os.getenv(prefix + "MODEL", os.getenv("QL_MODEL"))

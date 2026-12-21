@@ -193,6 +193,7 @@ class TestBench(unittest.TestCase):
         job = core.brief(["random_geometry"], "any", "hard")
         job["tasks"] = [dict(job["tasks"][0]) for _ in range(count)]
         workflow.configure(job, "object", {"action": SAMPLE["design"]["action"]})
+        job.pop("design_first", None)  # Resume a legacy plan with design screening.
         core.save(self.work / "plan.json", dict(job=job, revisions=revisions))
 
     def test_deepen_only_pending(self):

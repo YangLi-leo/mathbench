@@ -157,5 +157,71 @@
     ],
     "kind": "预印本摘要",
     "summary": "Larsen 研究用不可约表示维数辨认紧半单李群的李代数。可问只给截断维数信息时能否区别指定的对象。"
+  },
+  {
+    "id": "horizonmath",
+    "provider": "HorizonMath",
+    "date": "2026-12-21",
+    "kind": "方法索引（日期为收录日）",
+    "title": "HorizonMath",
+    "url": "https://github.com/ewang26/HorizonMath",
+    "subjects": [
+      "real_analysis",
+      "math_physics",
+      "convex_geometry"
+    ],
+    "summary": "研究型闭式发现、基准改进与构造验收。具体基准值需另附出处与假设。"
+  },
+  {
+    "id": "mathconstruct",
+    "provider": "ETH SRI",
+    "date": "2026-12-21",
+    "kind": "方法索引（日期为收录日）",
+    "title": "MathConstruct",
+    "url": "https://github.com/eth-sri/mathconstruct",
+    "subjects": [
+      "combinatorics",
+      "games"
+    ],
+    "summary": "参数化构造题与独立检查器。"
+  },
+  {
+    "id": "imo-grading",
+    "provider": "Google DeepMind",
+    "date": "2026-12-21",
+    "kind": "方法索引（日期为收录日）",
+    "title": "IMO-GradingBench",
+    "url": "https://imobench.github.io/",
+    "subjects": [
+      "logic",
+      "combinatorics"
+    ],
+    "summary": "证明评分与复核校准。"
+  },
+  {
+    "id": "formal-conjectures",
+    "provider": "Google DeepMind",
+    "date": "2026-12-21",
+    "kind": "方法索引（日期为收录日）",
+    "title": "Formal Conjectures",
+    "url": "https://github.com/google-deepmind/formal-conjectures",
+    "subjects": [
+      "logic",
+      "algebra"
+    ],
+    "summary": "Lean 命题与开放猜想，收录不等于已经证明。"
+  },
+  {
+    "id": "mathbench",
+    "provider": "MathBench",
+    "date": "2026-12-21",
+    "kind": "方法索引（日期为收录日）",
+    "title": "MathBench",
+    "url": "https://mathbench.ai/",
+    "subjects": [
+      "combinatorics",
+      "real_analysis"
+    ],
+    "summary": "精确答案和形式化证明的任务设计。"
   }
 ]

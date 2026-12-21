@@ -43,16 +43,11 @@ class Workflow(unittest.TestCase):
         self.assertEqual(result.returncode == 0, ok, result.stderr)
 
     def test_resume_and_isolation(self):
-        self.run_command(
-            "run",
-            "--workflow",
-            "object",
-            "--subjects",
-            "convex_geometry",
-            "--strategies",
-            "random_geometry",
-        )
         d = self.w / "job"
+        d.mkdir()
+        self.job.update(workflow=dict(name="object", **workflow.WORKFLOWS["object"]), extract=False)
+        core.save(d / "plan.json", dict(job=self.job, revisions=1))
+        self.run_command("resume")
         core.save(d / "design.reply.json", [SAMPLE["design"]])
         self.run_command("resume")
         core.save(d / "critic-0.reply.json", [SAMPLE["critic"]])
@@ -70,6 +65,61 @@ class Workflow(unittest.TestCase):
             set(core.read(d / "batch/public/questions.json")[0]), {"id", "title", "question"}
         )
         self.run_command("resume", ok=False)
+
+    def test_shortcuts(self):
+        for name, method in workflow.SHORTCUTS.items():
+            job = core.brief(
+                ["random_geometry"],
+                "any",
+                "hard",
+                "excerpt",
+                subjects=["convex_geometry", "real_analysis"],
+                combine=True,
+            )
+            workflow.configure(job, name)
+            self.assertTrue(job["design_first"])
+            self.assertFalse(job["extract"])
+            self.assertEqual(len(job["tasks"]), 1)
+            if name != "cross":
+                self.assertIn(core.CARDS[method][1], job["tasks"][0]["advice"])
+
+    def test_literature(self):
+        source = self.w / "source.txt"
+        source.write_text("Source material", encoding="utf8")
+        self.run_command("run", "--workflow", "literature", "--source", str(source))
+        d = self.w / "job"
+        req = core.read(d / "design.request.json")
+        self.assertEqual(req["tasks"][0]["strategy"], "literature")
+        self.assertEqual(req["source_data"], "Source material")
+        self.assertEqual(len(list(d.glob("*.request.json"))), 1)
+
+    def test_locked_design_goes_straight_to_author_and_survives_revision(self):
+        axis = self.w / "axis.json"
+        core.save(axis, {"action": SAMPLE["design"]["action"]})
+        self.run_command("run", "--strategies", "random_geometry", "--axes", str(axis))
+        d = self.w / "job"
+        core.save(d / "design.reply.json", [SAMPLE["design"]])
+        self.run_command("resume")
+        core.save(d / "author-0.reply.json", [self.row])
+        self.run_command("resume")
+        candidate = core.read(d / "review-0.request.json")["candidates"][0]
+        core.save(
+            d / "review-0.reply.json",
+            [dict(id=candidate["id"], verdict="REVISE", note="Clarify the boundary.")],
+        )
+        self.run_command("resume")
+        self.assertEqual(
+            core.read(d / "author-1.request.json")["tasks"][0]["design"], SAMPLE["design"]
+        )
+        self.assertEqual(
+            {p.name for p in d.glob("*.request.json")},
+            {
+                "design.request.json",
+                "author-0.request.json",
+                "review-0.request.json",
+                "author-1.request.json",
+            },
+        )
 
     def test_locked_axis(self):
         workflow.configure(self.job, "object", {"action": "specified action"})
@@ -105,7 +155,7 @@ class Workflow(unittest.TestCase):
         self.assertEqual(req["tasks"][0]["subjects"][0]["id"], "tomography")
 
     def test_bad_design(self):
-        workflow.configure(self.job, "object")
+        workflow.configure(self.job, "object", {"action": SAMPLE["design"]["action"]})
         for value in ("not an array", []):
             with self.assertRaises(ValueError):
                 workflow.check_design(self.job, [SAMPLE["design"] | {"observables": value}])

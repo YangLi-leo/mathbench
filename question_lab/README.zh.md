@@ -1,67 +1,37 @@
-# Question Lab 数学命题工作流
+# Question Lab 数学命题
 
-[English guide](README.md) · [项目首页](../README.md#中文说明)
+[English guide](README.md) · [项目首页](../README.md#中文说明) · [策略索引](STRATEGIES.md) · [来源库](SOURCES.md)
 
-按数学领域选择题材，按策略决定如何出题。先修知识、难度和是否有参考解彼此独立。命题系统只输出候选题，不启动解题。
+**学科 × 策略 → 设计员 → 命题员 → 独立审题员 → 候选题库**
 
-## 从一个对象出发
+设计员阅读材料，选定结构、目标和验收办法，无需事先知道答案。命题员依此写成自含题面。审题员检查定义、退化情形、数学价值和验收办法。退修时只重写有问题的题目。
 
-在源码目录运行以下命令。Python 3.10 及以上版本可直接运行。
+## 快速上手
 
-```shell
-python examples/replay.py runs/grid
-python -m qlab run --work runs/new --config configs/file.json --workflow object --subjects convex_geometry --strategies random_geometry --axes configs/axes.json
-python -m qlab resume --work runs/new --config configs/file.json
-```
-
-第一条用存档演示，不调用模型。第二条建立新任务。每次暂停时让对应 Agent 读取屏幕提示的 request.json 文件，将返回的 JSON 数组写入同名 reply.json，再执行第三条继续。不同轮次使用独立文件。自动化接入见 [协议](docs/protocol.md)。
-
-在 object 流程中，设计员选择对象、作用方式、观测量和求解目标，检查定义与退化，再提出可选深化。可通过 [axes.json](configs/axes.json) 只锁定部分字段，删掉 --axes 则全部由 Agent 决定。独立设计复核员检查对象是否存在、观测是否平凡、目标是否明确且有数学价值。可通过、退回重设或要求深化。仅退回有问题的方案，重设时仍要遵守锁定条件。通过后由命题员撰写自含题面，另一位审题员核对设计与可验收性。设计和题面各有一次额外修订机会，可用 --revisions 调整。允许未知答案，不能将数值拟合写成定理。
-
-## 可选流程
-
-- `object`　组合数学对象、作用或约束、一个或多个观测量和求值目标，可自由扩展。随机问题写明分布、依赖性和例外。明确目标的定义域、极限存在性以及无闭式时可接受的输出。只给设计，不猜答案。
-- `transform`　从给定母题抽出核心结构，只更改一个实质条件。比较原结论适用范围，排除换符号和只换数字的重复题。
-- `experiment`　从给定实验中找候选规律。区分数据与推断，提出未参与拟合的检验和可反驳的数学命题。
-- `construction`　设计满足约束的对象与可机械检查的提交协议。把可达性和全局最优分开验收。
-- `counterexample`　选一个可能失败的全称断言。若没有可验证的反例则允许证明或反驳。区分发现、最小性和分类完备性。
-- `literature`　从有引文依据的材料提取一个定义或结论，明确适用假设。独立衍生新目标，确保无需原始资料即可读题。
-- `open`　命题真值未知。明确量词、正向证明任务和反例证书。不能以排中律本身作为答案。
-- `cross`　使每个选定的学科都贡献不可省略的数学步骤。写清接口和 A 到 B 的联系，不能只替换术语。
-- `benchmark`　用已有论文的原结论做先验题，可直接证明、判断真伪或遮住结果求值。[导入与审核](docs/benchmark.md) · [两道直测题](examples/benchmark/public/questions.md)
-- `direct`　直接按策略命题，不单设设计轮。
-
-在 transform 和 experiment 中用 --source 提供母题或实验数据。cross 配合 --combine 使用。设计、命题、审题和文献阅读均可选择不同的服务、外部命令或文件交接。没有指定服务时用文件模式。不同服务的密钥通过环境变量注入。配置中的命令在本机执行，请只用可信配置。
-
-## 命题实例
-
-- [代数拓扑高难题](examples/topology/public/questions.md)　用杯积环与系数变换辨认射影丛。
-- [代数拓扑与线性代数交叉题](examples/persistence/public/questions.md)　从参数化关系矩阵计算持续条形码，直接证明交错距离。
-- [组合数学与博弈题](examples/elementary/public/questions.md)　拨灯博弈、滑动窗口逆向计数与排班构造。
-- [研究题](examples/research/public/questions.md)　平面曲线奇点、三正则图与合并随机过程。
-
-上述题目为 Agent 候选稿，未进行完整证明、文献查重或难度实测。仅将 public 目录交给解题员。
-
-
-## 选择主题和难度
+在本目录用 Python 3.10+ 运行 `python examples/replay.py runs/demo` 即可离线回放。新任务使用新目录。每次执行 resume 前，把 Agent 的 JSON 回复保存到命令行指定的文件。审题用独立会话。
 
 ```shell
-python -m qlab list workflows
-python -m qlab list strategies --subject algebraic_topology
-python -m qlab run --work runs/top --config configs/file.json --workflow cross --subjects algebraic_topology linear --combine --strategies cup_product --profile graduate-hard
-python -m qlab run --work runs/play --config configs/file.json --subjects combinatorics --strategies elementary_count lower_bound --level "初等组合数学" --profile hard
-python -m qlab --pack configs/extension.json run --config configs/file.json --work runs/custom --subjects tomography --strategies ambiguity --workflow inverse
+python -m qlab list subjects
+python -m qlab list strategies
+python -m qlab run --work runs/shape --subjects convex_geometry --strategies object --config configs/file.json
+python -m qlab resume --work runs/shape --config configs/file.json
 ```
 
-多个领域与策略默认两两组合，--combine 表示同题交叉。--count 控制每个组合的重复数。--profile 可用 hard、graduate-hard、research，也可用 --difficulty 自行描述要求。--language 控制输出语言。[外部扩展示例](configs/extension.json) 展示如何增加新的数学领域、方法和设计字段。资源包只含数据，不执行脚本。
+## 选择策略
 
-## 发布与复核
+- `object` 由设计员组合对象、作用或约束、一个或多个观测量与求解目标，审题员检查是否平凡或退化。
+- `literature` 配合 `--source paper.txt`，由设计员阅读材料，标明原结论与新增问题，审题员核对依据。
+- `transfer` 和 `experimental` 分别从母题和实验数据出发。未知真假的命题可用 `open_proof`。
+- 闭式发现、纪录改进、未知构造、数学证书、精确求值与证明也沿用这三步。
 
-每轮只重写 REVISE 项，默认最多追加一轮。ACCEPT 项进入 batch/public，REJECT 项及未通过的修订留在工作目录。审题通过不代表已经证明。公开部分只有题号、题名与题面。工作记录及 batch/private 含来源、设计和核验说明，盲测时应隔离整个工作区。请按题族划分数据，避免同一母题的变式泄漏。
+多个策略分别出题。跨学科合出一道题可选多个学科并加 `--combine`，用 `--focus` 补充具体要求。
 
-[来源库与 GitHub 同步](SOURCES.md) · [策略索引](STRATEGIES.md)
+仅将 `batch/public/` 交给解题员。审题通过表示题面入选，正确性、原创性和实际难度仍需另行验证。
+
+[接入 Agent](docs/protocol.md) 支持文件、命令和 API。需要时可用 `--extract` 单独摘录文献、`--axes` 锁定并复核设计参数、`--verifier` 启用[提交验收](docs/research.md)。已有定理可用于[盲测](docs/benchmark.md)。
 
 ## 数学领域索引
+
 
 
 

@@ -7,7 +7,7 @@ The built-in [source cards](qlab/sources.json) identify the origin of a topic. O
 ```shell
 python sync_openai.py --out catalogs/math.json
 python -m qlab list sources --catalog catalogs/math.json --subject algebraic_topology
-python -m qlab run --config configs/file.json --work runs/paper --workflow literature --catalog catalogs/math.json --refs oa-064-01 --subjects algebraic_geometry algebraic_topology --combine --strategies degeneration --profile research
+python -m qlab run --config configs/file.json --work runs/paper --strategies literature --catalog catalogs/math.json --refs oa-064-01 --subjects algebraic_geometry algebraic_topology --combine --focus degeneration --profile research
 ```
 
 The importer reads [CONTENTS.md](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/CONTENTS.md) at a fixed commit. It validates the document totals before selecting families through the explicit subject routing table in sync_openai.py. The snapshot has 752 manuscripts across 380 families. The selected subset has 243 manuscripts across 134 families. Date denotes snapshot date. A family Lean index only means the family has a link to Lean documentation. Check proof coverage for the specific manuscript.
@@ -20,13 +20,13 @@ Use [statement import](docs/benchmark.md) to select one theorem and its definiti
 
 ## Reference handling
 
-Use --catalog for a local array of cards, --refs to select IDs and --source to supply UTF-8 text such as a paper excerpt with its bibliographic details. A file path or URL in a card does not load the paper. The reader extracts objects, definitions, operations, claims, dependencies and potential questions from supplied text only. The harness checks for a literal excerpt and stores the selected references with accepted items. The reviewer must check that each claimed dependency is justified. Do not send materials to a service unless permitted.
+Use --catalog for a local array of cards, --refs to select IDs and --source to supply UTF-8 text such as a paper excerpt with its bibliographic details. A file path or URL in a card does not load the paper. By default the designer reads the material. With `--extract`, a separate reader extracts objects, definitions, operations, claims, dependencies and potential questions from supplied text only. In that mode the harness checks for a literal excerpt and stores the selected references with accepted items. The reviewer must check that each claimed dependency is justified. Do not send materials to a service unless permitted.
 
 The source utilities lines.py, graphs.py and hulls.py output evidence.json. These are optional experiments for the author, not answer keys. For example:
 
 ```shell
 python graphs.py --limit 6 --count 4 --out runs/graphs
-python -m qlab run --config configs/file.json --work runs/conjectures --workflow counterexample --subjects graphs --source runs/graphs/evidence.json
+python -m qlab run --config configs/file.json --work runs/conjectures --strategies counterexample --subjects graphs --source runs/graphs/evidence.json
 ```
 
 ## Built-in references
@@ -42,3 +42,7 @@ python -m qlab run --config configs/file.json --work runs/conjectures --workflow
 - `ax-wall` [Wall-crossing structures in Donaldson-Thomas invariants, integrable systems and Mirror Symmetry](https://arxiv.org/abs/1303.3253) · arXiv · 2013-03-13
 - `ax-bootstrap` [Fast Conformal Bootstrap and Constraints on 3d Gravity](https://arxiv.org/abs/1903.06272) · arXiv · 2019-03-14
 - `ax-rep` [Determining a semisimple group from its representation degrees](https://arxiv.org/abs/math/0308033) · arXiv · 2003-08-05
+
+## 研究评测方法
+
+来源索引收录 [HorizonMath](https://github.com/ewang26/HorizonMath)、[MathConstruct](https://github.com/eth-sri/mathconstruct)、[IMO-GradingBench](https://imobench.github.io/)、[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) 和 [MathBench](https://mathbench.ai/)。这些条目提供方法线索，具体命题应附原始文献与可核对的基准。

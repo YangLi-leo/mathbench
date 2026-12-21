@@ -3,17 +3,28 @@
 import argparse
 from pathlib import Path
 
-from . import benchmark, core, statements
+from . import benchmark, core, research, statements
 from .adapters import env_config
 from .core import CARDS, PROFILES, SUBJECTS, brief, check, export, read, review_job, save
-from .workflow import WORKFLOWS, Run, configure
+from .workflow import SHORTCUTS, WORKFLOWS, Run, configure
 
 
 def agents(args):
     config = read(args.config) if args.config else env_config()
     check(
         isinstance(config, dict)
-        and config.keys() <= {"default", "reader", "designer", "critic", "author", "reviewer"},
+        and config.keys()
+        <= {
+            "default",
+            "reader",
+            "designer",
+            "critic",
+            "author",
+            "reviewer",
+            "verifier",
+            "calculator",
+            "crosschecker",
+        },
         "Expected a mapping from roles to agent configurations",
     )
     for settings in config.values():
@@ -59,6 +70,7 @@ def load_pack(pack):
     for key, row in pack.get("workflows", {}).items():
         check(
             key not in {"direct", "benchmark"}
+            and key not in SHORTCUTS
             and key not in WORKFLOWS
             and isinstance(row, dict)
             and set(row) == {"guidance", "fields"}
@@ -86,6 +98,9 @@ def cli():
         load_pack(read(path))
     sub = parser.add_subparsers(dest="action", required=True)
     statements.add_parser(sub)
+    assess = sub.add_parser("assess", help="Record evidence for a research submission")
+    for flag in ("batch", "submission", "out"):
+        assess.add_argument("--" + flag, type=Path, required=True)
     ls = sub.add_parser("list")
     ls.add_argument("--catalog", action="append", type=Path, default=[])
     ls.add_argument(
@@ -116,7 +131,11 @@ def cli():
             p.add_argument("--config", type=Path, help="Trusted local configuration")
         if action == "run":
             p.add_argument(
-                "--workflow", choices=["direct", "benchmark", *WORKFLOWS], default="direct"
+                "--workflow",
+                choices=["direct", "benchmark", *SHORTCUTS, *(WORKFLOWS.keys() - SHORTCUTS.keys())],
+                metavar="NAME",
+                help="Default: direct. See list workflows.",
+                default="direct",
             )
             p.add_argument(
                 "--statement",
@@ -127,6 +146,11 @@ def cli():
             )
             p.add_argument("--mode", choices=sorted(benchmark.MODES))
             p.add_argument("--hide", help="Exact answer span for recover mode")
+            p.add_argument(
+                "--verifier",
+                choices=sorted(research.SPECS),
+                help="Opt in to a separate verification plan",
+            )
             p.add_argument("--axes", type=Path, help="JSON constraints for object design")
             p.add_argument("--extract", action="store_true")
             p.add_argument("--revisions", type=int, default=1)
@@ -134,6 +158,11 @@ def cli():
             p.add_argument("--author", required=True)
             p.add_argument("--reviewer", required=True)
     a = parser.parse_args()
+    if a.action == "assess":
+        from .research import assess as evaluate
+
+        evaluate(a.batch, a.submission, a.out)
+        return
     if a.action == "import-tex":
         statements.import_tex(a)
         return
@@ -153,7 +182,8 @@ def cli():
             print("direct", "按策略直接命题")
             print("benchmark", "依据有正文定位的原结论命制盲测题")
             for k, v in WORKFLOWS.items():
-                print(k, v["guidance"])
+                if k not in SHORTCUTS:
+                    print(k, v["guidance"])
         elif a.section == "profiles":
             for k, pair in PROFILES.items():
                 print(k, *pair)
@@ -181,6 +211,7 @@ def cli():
                     a.source,
                     a.catalog,
                     a.axes,
+                    a.verifier,
                     a.extract,
                 ]
             )
@@ -204,7 +235,7 @@ def cli():
         check(a.count > 0, "count 必须为正")
         level, difficulty = PROFILES.get(a.profile, ("不限", "有实质推理难度"))
         if a.action == "run" and not a.strategies and a.workflow != "direct":
-            a.strategies = ["design"]
+            a.strategies = [SHORTCUTS.get(a.workflow, "design")]
         job = brief(
             a.strategies,
             a.level or level,
@@ -226,7 +257,7 @@ def cli():
             print(w / "brief.json")
         else:
             check(a.revisions >= 0, "revisions must be non-negative")
-            configure(job, a.workflow, read(a.axes) if a.axes else None, a.extract)
+            configure(job, a.workflow, read(a.axes) if a.axes else None, a.extract, a.verifier)
             config = agents(a)
             w.mkdir(parents=True)
             save(w / "plan.json", dict(job=job, revisions=a.revisions))

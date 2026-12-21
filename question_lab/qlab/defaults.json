@@ -40,5 +40,9 @@
   "lean": "logic",
   "scaling": "equations",
   "stability": "numerics",
-  "identifiability": "statistics"
+  "identifiability": "statistics",
+  "adjacent_parameter": "real_analysis",
+  "record_challenge": "optimization",
+  "witness_pair": "linear",
+  "finite_witness": "combinatorics"
 }
