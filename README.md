@@ -92,7 +92,7 @@ A short answer starts with `PROOF:` followed by a nonempty argument and ends wit
 
 For each key inference the reviewer records `claim`, `status`, `evidence` and `issue`. A `GAP` returns the affected IDs and repair requests to the solver for a complete revision. Missing checks, empty evidence, inconsistent statuses and bare verdicts trigger one retry. A second invalid report stops the run. The harness derives `ACCEPT` only when every required check passes. The software validates coverage and structure. The reviewer remains responsible for the mathematical judgment.
 
-### Independent final check
+Open issues from a review or final check are assigned separate IDs. To close each issue, the next reviewer must quote the revised proof and explain the repair. The checker never receives this ledger.\n\n### Independent final check
 
 Every new proof harness run uses a fresh checker session after short-answer review or successful Lean grading. Set `--checker` on a single run or batch to use a different model. The default is the solver model. The checker receives the original problem and final submission, including the Lean output when applicable. It sees no reference, hints, reviewer verdict or previous drafts.
 
@@ -300,7 +300,7 @@ python -m venv .venv
 - `final` 必须存在；从最终节点沿 `deps` 能到达所有引理（依赖闭包覆盖全部引理）。
 - `INCOMPLETE PROOF:` 不被接受；`PROOF:` 正文和蓝图代码块缺一不可。
 
-### 独立终审
+复核和终审发现的每个漏洞单独编号。下一稿复核员须逐条引用新稿原文，说明如何修复或绕开该问题。未解决的条目继续保留。独立终审员不接收这份记录。\n\n### 独立终审
 
 短答题逐项复核通过后、证明题通过 Lean 验收后，系统调用独立检查员。单题与批量运行均可用 `--checker` 选择模型，用 `MB_CHECKER_BASE_URL` 和 `MB_CHECKER_API_KEY` 配置服务。默认沿用解题模型，另开会话，仅提供原题、终稿和适用的 Lean 提交。终审不读取参考解析、提示、旧稿和复核结论。
 

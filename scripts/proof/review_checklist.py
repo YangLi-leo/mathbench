@@ -97,6 +97,10 @@ def validate(raw, items, draft, problem=None):
                     or not all(isinstance(x, str) for x in row.values())
                     or not row["claim"].strip() or not row["evidence"].strip()):
                 raise ValueError(f"invalid claim or evidence for {key}")
+            if key.startswith("prior:") and row["status"] == "PASS":
+                quote = " ".join(row["claim"].split())
+                if len(quote) < min(10, len(draft.strip())) or quote not in " ".join(draft.split()):
+                    raise ValueError("prior GAP closure requires a quotation from this draft")
             if row["status"] == "GAP" and row["issue"].strip():
                 gaps.append(f"{key}: {row['issue'].strip()}")
             elif row["status"] != "PASS" or row["issue"] != "":
@@ -109,3 +113,18 @@ def validate(raw, items, draft, problem=None):
         report.update(protocol="review-v2", question_grounding=grounding,
                       problem_sha256=digest(problem))
     return report, "GAP " + "\n".join(gaps) if gaps else "ACCEPT"
+
+def pending_gaps(report, origin):
+    """Keep each unresolved claim separate, retaining its ID across revisions."""
+    pending = {}
+    for key, rows in report["checks"].items():
+        for index, row in enumerate(rows, 1):
+            if row["status"] != "GAP":
+                continue
+            if key.startswith("prior:"):
+                pending[key] = report["targets"][key]
+                break
+            pending[f"prior:{origin}:{key}:{index}"] = row["issue"]
+    if report.get("question_grounding", {}).get("status") == "MISMATCH":
+        pending[f"prior:{origin}:target"] = "Align the submission with the original task."
+    return pending
