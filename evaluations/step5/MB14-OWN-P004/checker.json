@@ -1,0 +1,138 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "c33d737bd417eef7d1ba7c3d5ea64472eb2c17c3e486b9e342d44f6ea9ac1a9d",
+  "problem_sha256": "da265c456b926ad15faf330318248c89c6382a6c3fc71dee621094e46e4d28f7",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity is the expectation limit of the pre-enlargement cut-face radius R_n.",
+        "status": "PASS",
+        "evidence": "The original quote explicitly defines R_n before step (3) and asks for lim_{n→∞} E[R_n]. It does not ask for an almost-sure limit, a limiting distribution, or the post-enlargement radius.",
+        "issue": ""
+      },
+      {
+        "claim": "The submission uses the original stochastic rules and initial condition.",
+        "status": "PASS",
+        "evidence": "It starts with ball radius 1, samples the spherical boundary with density sin(theta)/q, uses V = rho/rho_max uniform after the first cut, and separately uses rho_1 uniform on [0, sqrt(2)] as required.",
+        "issue": ""
+      },
+      {
+        "claim": "The sixfold similarity is applied at the correct time.",
+        "status": "PASS",
+        "evidence": "Before cut n the ball radius is 6^{n-1}, so R_n = 6^{n-1} sin(alpha_n). The proof does not insert an additional factor of 6 for the enlargement occurring after R_n is measured.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The geometric formula for rho_max and containment of the new cap are correct.",
+        "status": "PASS",
+        "evidence": "For Q in the old flat disk, max P·Q = r^2 cos(alpha-theta). Comparing this with the cutting plane P·Y = r^2-rho^2/2 shows that a positive-area remnant of the old disk occurs exactly when rho > 2r sin((alpha-theta)/2). At equality the contact is tangential. The corresponding new angular radius beta satisfies beta <= alpha-theta, so the new cap lies inside the old cap.",
+        "issue": ""
+      },
+      {
+        "claim": "The one-step transition q' = qYV^2 and the density of Y are correct.",
+        "status": "PASS",
+        "evidence": "With delta = alpha-theta and x = (1-cos(delta))/q, dx/ddelta = sin(delta)/q, giving p(x|q) = sin(alpha-delta)/sin(delta). Algebra yields exactly p(x|q) = (1-qx)sqrt((2-q)/(x(2-qx)))-(1-q), and direct integration gives integral_0^1 p(x|q) dx = 1. Since sin(beta/2) = V sin(delta/2), q' = qxV^2.",
+        "issue": ""
+      },
+      {
+        "claim": "The hypergeometric function satisfies the differential equation used in the eigenfunction proof.",
+        "status": "PASS",
+        "evidence": "For z=q/2 and D=q d/dq, the standard 3F2 theta-operator equation with parameters (1/2,5/2,1;b_+,b_-) reduces exactly to -q/8 times equation (10). The coefficient of q^n in (10) is (n+1)(2n+1)(2n+5)c_n - 4(n+1)(2n^2+11n+17)c_{n+1}, which vanishes by the verified recurrence c_{n+1}/c_n = (2n+1)(2n+5)/(4(2n^2+11n+17)).",
+        "issue": ""
+      },
+      {
+        "claim": "The decisive eigenrelation 6Th = h is independently verified.",
+        "status": "PASS",
+        "evidence": "Symbolic differentiation verifies S'+S/q = -sqrt(q)/2 times the residual in (10), and D' = (1-q)D/(q(2-q)) + S/(2(2-q)). The small-q bounds force both integration constants to vanish, proving 6Th=h. Separately, direct quadrature of the original transition integral (2), without using the S/D argument, gave 6Th(q)/h(q) = 1 to more than 30 digits at q = 0.001, 0.1, 0.5, and 1.",
+        "issue": ""
+      },
+      {
+        "claim": "The martingale and tail-contraction argument correctly establishes convergence of the expectations.",
+        "status": "PASS",
+        "evidence": "The eigenrelation gives E[M_{n+1}|q_n] = M_n for M_n = 6^{n-1}h(q_n). For q>epsilon, the event V<sqrt(epsilon/q) implies q'<epsilon and carries positive h-mass, so r_epsilon(q)<1; also r_epsilon(epsilon)=0. Continuity and compactness give theta_epsilon<1, hence U_{n+1}(epsilon) <= theta_epsilon U_n(epsilon) and U_n(epsilon)->0.",
+        "issue": ""
+      },
+      {
+        "claim": "The final evaluation of the limit is correct.",
+        "status": "PASS",
+        "evidence": "Since g(q)/h(q) = sqrt(1-q/2)/H(q) -> 1 as q->0, splitting at epsilon gives |E[R_n]-E[h(q_1)]| <= delta E[M_n] + C_epsilon U_n(epsilon), which tends to zero. The initial law then gives E[h(q_1)] = (1/sqrt(2)) integral_0^1 H(q)dq = G(1)/sqrt(2) = F(1)/sqrt(2).",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "The cap state space is invariant and no earlier flat faces are omitted.",
+        "status": "PASS",
+        "evidence": "The first cut gives alpha_1 <= pi/2. Inductively, beta <= alpha-theta <= alpha, so the kept piece is again a cap, and the old flat disk has no positive-area remnant. Thus each current piece has exactly one old flat face, which is the only earlier face relevant to the rho_max calculation.",
+        "issue": ""
+      },
+      {
+        "claim": "Degenerate endpoint cases do not leave a probabilistic gap.",
+        "status": "PASS",
+        "evidence": "theta=0, theta=alpha, rho=0, rho=rho_max, and q=0 or q=1 at initialization have probability zero. Tangency or coincident-plane endpoint behavior may be assigned arbitrarily without changing the kernel. Also q_n>0 almost surely for every finite n, and g/h extends continuously by 1 at q=0.",
+        "issue": ""
+      },
+      {
+        "claim": "The special first-cut distribution is handled separately and correctly.",
+        "status": "PASS",
+        "evidence": "For the first cut q_1 = rho_1^2/2. If rho_1 is uniform on [0,sqrt(2)], then Pr(q_1<=q)=sqrt(q) and f_{q_1}(q)=1/(2sqrt(q)) on (0,1), exactly as used in equation (4).",
+        "issue": ""
+      },
+      {
+        "claim": "The eigenfunction has all positivity, regularity, and boundedness properties required later.",
+        "status": "PASS",
+        "evidence": "All coefficients c_n are positive, and c_{n+1}/c_n -> 1/2, so F is analytic on |q|<2. Consequently H(q)=F(q)+qF'(q) >= 1 and is bounded on [0,1]. Thus h(q)=sqrt(2q)H(q) is positive for q>0, bounded on [0,1], and h(q)~sqrt(2q) as q->0.",
+        "issue": ""
+      },
+      {
+        "claim": "The integrations defining A and B and both auxiliary identities are justified near q=0.",
+        "status": "PASS",
+        "evidence": "Since G(q)=q+O(q^2), the integrands G(y)/sqrt(y) and (1-y)G(y)/(y sqrt(2-y)) are locally integrable at 0. The resulting bounds A=O(q^{3/2}), B=O(q), S=O(sqrt(q)), and D=O(q^{3/2}) force qS->0 and D/sqrt(q(2-q))->0, eliminating both constants.",
+        "issue": ""
+      },
+      {
+        "claim": "The martingale has finite expectation without relying on an unproved uniform-integrability claim.",
+        "status": "PASS",
+        "evidence": "E[M_n] = E[h(q_1)] is finite because h is bounded and q_1 has an integrable density. The proof instead controls the complement q_n>epsilon through the geometric decay of U_n(epsilon), so it does not silently assume that M_n is uniformly integrable.",
+        "issue": ""
+      },
+      {
+        "claim": "The continuity and compactness step for r_epsilon has all its hypotheses checked.",
+        "status": "PASS",
+        "evidence": "On q in [epsilon,1], the kernel p(x|q) has only an integrable x^{-1/2} singularity, and h is bounded. Dominated convergence therefore gives continuity of r_epsilon. The strict bound r_epsilon(q)<1 for q>epsilon, together with r_epsilon(epsilon)=0, yields a maximum theta_epsilon<1 on the compact interval.",
+        "issue": ""
+      },
+      {
+        "claim": "The final expectation bound covers both ordinary and rare large-R_n paths.",
+        "status": "PASS",
+        "evidence": "For every delta>0, epsilon is chosen so |g/h-1|<delta on (0,epsilon]. On q_n>epsilon the ratio is bounded by C_epsilon, and that entire contribution is at most C_epsilon U_n(epsilon), which vanishes geometrically. Thus no tail regime is omitted.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted conclusion is exactly the quantity requested in the original problem.",
+        "status": "PASS",
+        "evidence": "Equation (13) and the final expression give lim_{n→∞} E[R_n] = F(1)/sqrt(2), with F the specified 3F2 function. This matches the original target and the question_grounding comparison.",
+        "issue": ""
+      },
+      {
+        "claim": "The conclusion has the correct timing, scale, and units.",
+        "status": "PASS",
+        "evidence": "The factor 6^{n-1} comes from the ball radius before the n-th cut, while sin(alpha_n) gives the cut-face radius before enlargement. No post-enlargment radius is substituted, and the result is in the original radius units.",
+        "issue": ""
+      },
+      {
+        "claim": "The final hypergeometric format is valid and numerically reproducible.",
+        "status": "PASS",
+        "evidence": "Using c_0=1 and c_{n+1}/c_n=(2n+1)(2n+5)/(4(2n^2+11n+17)) gives F(1)=1.0907690747565896398520864899478651 and F(1)/sqrt(2)=0.7712902094689607293625995280135838, agreeing with the submitted hyper([1/2,5/2,1],[b_+,b_-],1/2)/sqrt(2).",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

@@ -1,0 +1,113 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "39a81caad9e0cb032dcb240174bf295a10b4055f8033c21a9884a41ddd7c9120",
+  "problem_sha256": "faf669fb0c94122678bcd81a47d84bf9791e42de8dcd79af42ed38688f69fa9a",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested deliverable is an exact closed form for E[K], not a simulation, distribution, or conditional expectation.",
+        "status": "PASS",
+        "evidence": "The original question explicitly defines K and asks to determine E[K] exactly as a closed form; the submission concludes with an exact rational-plus-pi-squared expression.",
+        "issue": ""
+      },
+      {
+        "claim": "The probabilistic and geometric assumptions are the same in the question and submission.",
+        "status": "PASS",
+        "evidence": "Both use a cube of edge length 1, three independent points uniform with respect to surface area, the plane through those points, and the number of sides of H intersect C. The submission additionally handles the common-face case with K=4.",
+        "issue": ""
+      },
+      {
+        "claim": "The submission's normalization matches surface-area sampling on the unit cube.",
+        "status": "PASS",
+        "evidence": "The cube has surface area 6, so ordered surface triples have measure 6^3=216. Triples on one face have measure 6 and probability 6/216=1/36, exactly as used.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The five cap types, their K values, and their orbit sizes are correct and exhaustive.",
+        "status": "PASS",
+        "evidence": "Up to cube symmetry and choice of a representative containing 000, the realizable caps are: singleton (8 caps, K=3), edge (12, K=4), three-vertex path (24, K=5), face (6, K=4), and vertex star (8, K=6). Counting cut cube edges gives 3,4,5,4,6 respectively. A putative three-vertex chain forces the fourth face vertex, so it is the face type rather than an omitted type.",
+        "issue": ""
+      },
+      {
+        "claim": "The coarea density and the finite formula for W have the correct factors.",
+        "status": "PASS",
+        "evidence": "Varying the plane parameters and the three boundary arclengths gives local Jacobian 2[P1P2P3]/(sigma_1 sigma_2 sigma_3), hence ordered surface triples have plane density 2W. In formula (2), three distinct sides contribute six permutations, while two points on one side and one on another contribute six orderings together with integral_0^L integral_0^L |t2-t1| dt1 dt2=L^3/3, giving the displayed coefficient 1/2. The total-mass check is integral 2W dmu=216-6=210.",
+        "issue": ""
+      },
+      {
+        "claim": "The vertex, edge, and face cap integrals are correct.",
+        "status": "PASS",
+        "evidence": "For the vertex cap, 1/4 times the integral of (u+v+w)(uv+uw+vw) over [0,1]^3 is 11/32. For the edge cap, integrating the displayed rational function first in z gives (86y^2+622y+803)/(288(1+y)^4), whose integral over y>0 is 25/18; the reflection factor gives I_E=25/9. For the face cap, 4*10 times the integral of (1-v-w)/2 over v,w>0, v+w<1 is 10/3.",
+        "issue": ""
+      },
+      {
+        "claim": "The path-cap polynomial and its exact integral are correct.",
+        "status": "PASS",
+        "evidence": "Direct substitution of the pentagon section into formula (2) reproduces the displayed polynomial P. With a=p+r, b=q+r, R=r, the integrand is P(a-R,b-R,R)/(4a^4b^4). Exact integration over the three stated regions gives respectively -1/3+(19/16)log 2, 30883/11520-pi^2/6-(187/96)log 2+(log 2)^2, and 259/3840+(73/96)log 2-(log 2)^2. Doubling yields I_P=1391/288-pi^2/3. Independent adaptive quadrature gave 1.5399929774146583, agreeing with the exact value to machine precision.",
+        "issue": ""
+      },
+      {
+        "claim": "A direct simulation of the original random-point experiment agrees with the submitted expectation.",
+        "status": "PASS",
+        "evidence": "Sampling 3,000,000 ordered triples uniformly from the cube surface, forming each plane, counting cut edges, and imposing K=4 on common-face triples gave mean 4.5380433333 with standard error 0.0004165885. The submitted exact value is 4.5381805729, only 0.33 standard errors away. Observed frequencies for K=3,4,5,6 were 0.0254943, 0.5215163, 0.3424410, and 0.1105483, consistent with the exact cap probabilities.",
+        "issue": ""
+      },
+      {
+        "claim": "The total-mass subtraction and final weighted average simplify correctly.",
+        "status": "PASS",
+        "evidence": "The four directly computed cap contributions sum to 172-8pi^2, so 8I_T=105-(172-8pi^2) and I_T=pi^2-67/8. Substituting all five I values into the K-weighted sum and adding the face atom 4/36 simplifies exactly to 2467/648+2pi^2/27.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "All positive-mass degenerate cases are handled, and the remaining degeneracies are null.",
+        "status": "PASS",
+        "evidence": "The only non-null exceptional event is that all three points lie on one face; its probability is 6(1/6)^3=1/36 and it is assigned K=4. Collinear triples, planes through cube vertices or edges, and planes through the cube center have measure zero and do not affect the expectation.",
+        "issue": ""
+      },
+      {
+        "claim": "No cap orbit or plane-measure component is omitted.",
+        "status": "PASS",
+        "evidence": "Every noncentral generic plane has exactly one cap not containing the center. Antipodal vertex pairs bound its size by four, and enumeration gives precisely the five orbits with multiplicities 8,12,24,6,8. The star cap is not omitted: its mass is recovered from the exact total integral 105 after the other four cap integrals are computed.",
+        "issue": ""
+      },
+      {
+        "claim": "The coarea argument has the required hypotheses and consistent ordered/unoriented normalization.",
+        "status": "PASS",
+        "evidence": "Away from null sets, the section avoids cube vertices, the relevant sigma_F factors are nonzero, and the surface is piecewise smooth. The factor 2 in the density accounts for ordered boundary triples, while the plane measure counts each unoriented plane once. The independent normalization integral 2W=210 confirms these factors.",
+        "issue": ""
+      },
+      {
+        "claim": "The parametrization domains and multiplicities cover their caps without missing or double-counting positive-volume regions.",
+        "status": "PASS",
+        "evidence": "The vertex domain 0<u,v,w<1 covers one vertex cap. The edge domain 0<x<1, y,z>0 covers one reflection half and is doubled. The face domain u,v,w>0, 2u+v+w<1 has sign multiplicity 4. The path domain p,q,r>0, p+q+r<1 is doubled after imposing a<=b; the three listed (a,b,R) regions partition the cases a+b<=1, a+b>1 with a<=1/2, and a+b>1 with a>=1/2. Boundaries and diagonal overlaps have measure zero.",
+        "issue": ""
+      },
+      {
+        "claim": "The lengthy algebraic integrations are supported rather than left as unchecked assertions.",
+        "status": "PASS",
+        "evidence": "The edge rational integral was recomputed exactly, the face and vertex integrals are elementary, and the path polynomial was checked pointwise against formula (2). Exact symbolic integration of the path polynomial over all three regions reproduces each displayed logarithmic/dilogarithmic contribution, including Li_2(1/2)=pi^2/12-(log 2)^2/2.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted final expression equals the independently recomputed exact target.",
+        "status": "PASS",
+        "evidence": "Independent symbolic substitution and simplification give E[K]=2467/648+2pi^2/27, exactly the submitted FINAL ANSWER.",
+        "issue": ""
+      },
+      {
+        "claim": "The conclusion has the requested format, units, assumptions, and constraints.",
+        "status": "PASS",
+        "evidence": "The result is a dimensionless exact closed form for the expected number of sides under the original unit-cube surface-area model, and the computation includes the stipulated K=4 face-plane convention. There is no changed quantity or missing constraint.",
+        "issue": ""
+      }
+    ]
+  }
+}

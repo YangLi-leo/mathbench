@@ -1,0 +1,201 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "2a271356227a386753a8816e835b7a38d75d649f3b73051869409e5452f93235",
+  "lean_sha256": "010d11aba28cd0cd79edd96c0085f9aa3d2aa05e00ab3363c510d2b8bf23b1be",
+  "problem_sha256": "bdce8cae0e9715aaa745fc5ad0d397c90834bc44acde8dbd5dbb96f08f523a99",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity is OrdConnectedness of the represented exponent set, not a numerical exponent or product.",
+        "status": "PASS",
+        "evidence": "The original conclusion is Set.OrdConnected applied to {e : ℕ | ∃ S : Finset ℕ, S ⊆ Finset.Icc 1 114 ∧ ∏ x ∈ S, x = 23 ^ e * u}. For a linearly ordered type, this means every intermediate natural exponent between two represented exponents is represented.",
+        "issue": ""
+      },
+      {
+        "claim": "The assumptions and constraints are exactly u : ℕ, ¬23∣u, S finite, and S⊆{1,...,114}.",
+        "status": "PASS",
+        "evidence": "These are the only binders and hypotheses in the original theorem. There is no additional bound on u, no nonempty-subset requirement, and no restriction on e beyond e : ℕ.",
+        "issue": ""
+      },
+      {
+        "claim": "The required deliverable is a Lean 4 proof of the stated theorem.",
+        "status": "PASS",
+        "evidence": "The problem explicitly says Theorem to prove (Lean 4) and supplies a complete Lean theorem statement. The submission includes a Lean theorem with the same name and conclusion.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The exhaustive smooth-subset reachability count and bounds are correct.",
+        "status": "PASS",
+        "evidence": "Independent Gray-code enumeration of all 2^21 subsets of the 21 smooth exponent pairs, rather than the submitted recurrence, gave |R|=1038, max A=45, and max B=27.",
+        "issue": ""
+      },
+      {
+        "claim": "The supplied RLit is exactly the reachability bitset.",
+        "status": "PASS",
+        "evidence": "Constructing the integer by setting bit 32A+B for every exhaustively enumerated (A,B)∈R reproduced the supplied decimal RLit exactly. Its bit length is 1468 and its population count is 1038.",
+        "issue": ""
+      },
+      {
+        "claim": "The mask enumeration over all smooth choices and all coloured-cofactor choices is exhaustive and has the stated size.",
+        "status": "PASS",
+        "evidence": "Enumerating all 16 subsets C⊆{1,2,3,4} and setting bit |C| at r+(v2(∏C),v3(∏C)) for every exhaustively obtained r∈R produced 1171 nonzero masks, all inside 0≤A≤48 and 0≤B≤28.",
+        "issue": ""
+      },
+      {
+        "claim": "Every nonzero mask is a bit interval and the interval-type frequency table is exact.",
+        "status": "PASS",
+        "evidence": "The independently obtained frequencies were [0,1]:1, [0,2]:16, [0,3]:68, [0,4]:953, [1,2]:14, [1,3]:20, [1,4]:68, [2,3]:14, [2,4]:16, [3,4]:1; these sum to 1171, and every mask's set bits were checked to be consecutive.",
+        "issue": ""
+      },
+      {
+        "claim": "The two exceptional masks occur uniquely at the claimed coordinates.",
+        "status": "PASS",
+        "evidence": "The exhaustive mask map has mask 3, with bit interval [0,1], only at (A,B)=(0,0), and mask 24, with bit interval [3,4], only at (48,28).",
+        "issue": ""
+      },
+      {
+        "claim": "The only incompatible pair among the ten nonzero mask types is [0,1] versus [3,4].",
+        "status": "PASS",
+        "evidence": "The nonzero mask values are {3,6,7,12,14,15,24,28,30,31}. Exhaustive pairwise testing found incompatibility only for the ordered pairs (3,24) and (24,3), exactly masks [0,1] and [3,4].",
+        "issue": ""
+      },
+      {
+        "claim": "The non-smooth ordinary numbers have total v3-contribution 27.",
+        "status": "PASS",
+        "evidence": "Direct summation gave Σ_{n=1}^{114}v3(n)=38+12+4+1=55. The coloured numbers contribute 1, the 21 smooth ordinary numbers contribute 27, and the remaining ordinary numbers therefore contribute 55−1−27=27.",
+        "issue": ""
+      },
+      {
+        "claim": "The finite bit-between inference used in the Lean proof is valid for all relevant mask values and indices.",
+        "status": "PASS",
+        "evidence": "Exhaustive checking of all mask pairs other than (3,24),(24,3), and all a≤b≤c in {0,...,4} with a set in the first mask and c set in the second, verified that b is set in at least one mask. There were 1157 positive cases and no failure.",
+        "issue": ""
+      },
+      {
+        "claim": "A direct search found no small counterexample to the original subset-product statement.",
+        "status": "PASS",
+        "evidence": "As a sanity check only, for every 1≤u≤5000 with 23∤u and each e≤4, I enumerated exact subset products of distinct factors x∈{2,...,114} dividing 23^e*u, capped at that target. No non-interval E(u) occurred; examples include E(1)={0,1} and E(6)={0,1,2,3}. This partial search is not used as the exhaustiveness proof.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "The decomposition covers every possible selected multiple of 23 and assigns the correct exponent.",
+        "status": "PASS",
+        "evidence": "Since 23^2>114, the only multiples of 23 in range are 23,46,69,92, each with v23=1. Every other selected number has v23=0. Because v23(u)=0, equality of products forces e to equal the number of selected coloured numbers, so 0≤e≤4.",
+        "issue": ""
+      },
+      {
+        "claim": "The smooth, coloured, and non-smooth parts partition every representing subset without overlap or omission.",
+        "status": "PASS",
+        "evidence": "The Lean definitions filter S into smoothPart, colorPart, and restPart. smooth_disjoint_color is decided, and prod_partition proves S=(smoothPart∪colorPart)∪restPart with the required disjointness. Every element of S belongs to exactly one part.",
+        "issue": ""
+      },
+      {
+        "claim": "Cancellation of 23^e gives the residual identity used to keep the non-smooth part fixed.",
+        "status": "PASS",
+        "evidence": "The submitted lemmas exponent_eq_card and residual_eq prove e=(cofPart S).card and u=2^A3^B∏_{y∈restPart S}y, where (A,B)=coord S. Cancellation is valid because 23^(cofPart S).card>0.",
+        "issue": ""
+      },
+      {
+        "claim": "All smooth coordinates used by the finite certificate lie in the checked box and the index encoding is injective there.",
+        "status": "PASS",
+        "evidence": "The smooth totals are at most (45,27), and cofactor totals are at most (3,1), so every coordinate satisfies A≤48 and B≤28. Since B<32, idx(A,B)=32A+B is injective on all coordinates used; the Lean lemma idx_inj proves this.",
+        "issue": ""
+      },
+      {
+        "claim": "Every set mask bit is realizable by an actual replacement subset.",
+        "status": "PASS",
+        "evidence": "exists_color_of_testBit_maskAt extracts C and a shifted RLit bit; exists_smooth_of_shifted_bit uses RLit_eq, subset extraction from reachNums, and idx_inj to obtain T with the same coordinate. rep_of_mask_bit then forms (T∪colorFromCof C)∪restPart S, proves range and disjointness, and computes its product as 23^k*u.",
+        "issue": ""
+      },
+      {
+        "claim": "Every representation supplies a set bit in its coordinate mask.",
+        "status": "PASS",
+        "evidence": "maskAt_testBit_of_subset handles the original smooth subset and cofactor subset; exponent_eq_card identifies its cofactor cardinality with e; maskAt_bit_of_rep concludes that bit e is set.",
+        "issue": ""
+      },
+      {
+        "claim": "The two incompatible extreme masks cannot both occur for one fixed u.",
+        "status": "PASS",
+        "evidence": "For any representation, v3_u_eq gives v3(u)=B+bVal S with bVal S≤27. Thus two occurring coordinates satisfy |B−B'|≤27. The unique extreme coordinates have B=0 and B=28, so they cannot both occur for the same u.",
+        "issue": ""
+      },
+      {
+        "claim": "The interval-union argument has no missing case.",
+        "status": "PASS",
+        "evidence": "After ordering nonempty integer intervals by left endpoint, maintain their union as [L,H] and choose a prior interval with right endpoint H. Compatibility with the next interval [ℓ,h] and the ordering imply L≤ℓ≤H+1, so adjoining it preserves an interval. The empty union is vacuously OrdConnected.",
+        "issue": ""
+      },
+      {
+        "claim": "Edge cases and hidden hypotheses are covered.",
+        "status": "PASS",
+        "evidence": "The hypothesis ¬23∣u excludes u=0, which is used when deriving nonzero products. The empty subset is allowed and gives product 1. E(u) may be empty, which is OrdConnected vacuously. The final Lean proof handles arbitrary endpoints a,c and only needs a≤b≤c; no nonemptiness or extra divisibility assumption is introduced.",
+        "issue": ""
+      },
+      {
+        "claim": "The computable valuation and finite-certificate lemmas have the required hypotheses.",
+        "status": "PASS",
+        "evidence": "valFuel_eq assumes 2≤p and p.Prime; the recursive quotient is smaller than n and at most the fuel, so induction applies. The applications to 2,3,23 satisfy these hypotheses. colorChoices_toFinset proves that the 16 listed cofactor choices are exactly cofNums.powerset.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted conclusion is exactly the original target.",
+        "status": "PASS",
+        "evidence": "Both the written proof and the final Lean theorem conclude Set.OrdConnected {e : ℕ | ∃ S : Finset ℕ, S ⊆ Finset.Icc 1 114 ∧ ∏ x ∈ S, x = 23 ^ e * u} under the same hypothesis hu : ¬23∣u.",
+        "issue": ""
+      },
+      {
+        "claim": "No quantity, assumption, unit, or constraint has been changed.",
+        "status": "PASS",
+        "evidence": "The proof retains natural-valued u and e, the finite-subset constraint Finset.Icc 1 114, the exact product equality, and the sole hypothesis 23∤u. Intermediate masks and valuations are proof devices, not replacements for the target.",
+        "issue": ""
+      },
+      {
+        "claim": "The required answer format is present.",
+        "status": "PASS",
+        "evidence": "The submission contains a complete Lean code block ending in the theorem prime_power_subset_product_exponents_23_114 with the requested statement and a proof.",
+        "issue": ""
+      }
+    ],
+    "alignment": [
+      {
+        "claim": "The final Lean statement matches the original theorem syntactically and mathematically.",
+        "status": "PASS",
+        "evidence": "The Lean theorem has binder (u : ℕ), hypothesis (hu : ¬ 23 ∣ u), and conclusion Set.OrdConnected of precisely the same set-builder expression as the original problem.",
+        "issue": ""
+      },
+      {
+        "claim": "The Lean definitions implement the written smooth/coloured/non-smooth decomposition.",
+        "status": "PASS",
+        "evidence": "smoothNums is exactly the listed 21 powers of 2 times powers of 3 not exceeding 114; colorNums={23,46,69,92}; nonSmoothFinset is the complementary filtered part of Icc 1 114. coord combines smooth exponent sums with qC of the image of the coloured part under division by 23.",
+        "issue": ""
+      },
+      {
+        "claim": "The Lean finite certificate matches the independently checked enumeration.",
+        "status": "PASS",
+        "evidence": "RLit_eq identifies the decimal constant with reachNums smoothNums; the independent exhaustive computation reproduced that constant. mask_mem_types, mask_extreme01, and mask_extreme34 assert exactly the mask values and unique extremes verified independently.",
+        "issue": ""
+      },
+      {
+        "claim": "The final Lean argument follows the written mask-fiber proof.",
+        "status": "PASS",
+        "evidence": "It obtains representations for a and c, reads their mask bits, excludes the two extreme incompatible mask pairs using v3_u_eq and bVal_bound, applies compatBool_of_not_extreme_finite and bit_between_finite, and then uses rep_of_mask_bit to construct a representation of b.",
+        "issue": ""
+      },
+      {
+        "claim": "The Lean proof uses no stronger hypothesis than the original theorem.",
+        "status": "PASS",
+        "evidence": "The final theorem takes only u and hu. Range hypotheses hS,hT are supplied by the existential witnesses, and all primality, positivity, disjointness, and finite-enumeration facts are proved internally or decided from fixed finite data.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

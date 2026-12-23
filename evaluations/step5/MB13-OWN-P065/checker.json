@@ -1,0 +1,150 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "ccd1c80d4c00f5d452579d2fde0dc5e97aa20d478677b5a8a1b72a4ece28a85f",
+  "problem_sha256": "fe7a32839f545a8883021c09746482a0e86e2a5718660ef2da94105c4fc938e4",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity is the arc length of the given graph, not an area, inverse, or parameter-dependent generalization.",
+        "status": "PASS",
+        "evidence": "The original sentence explicitly asks for the length of y = (5 + √17)/(2√2) · √(1 − x^4) from x = 0 to x = 1. The submission sets L = ∫₀¹√(1 + (y')²) dx for precisely this function and interval.",
+        "issue": ""
+      },
+      {
+        "claim": "The real branch and endpoint assumptions are consistent.",
+        "status": "PASS",
+        "evidence": "On [0,1], 1 − x^4 ≥ 0, so the principal real square root defines the curve. The coefficient is positive, and the derivative singularity at x = 1 is integrable. No physical units or additional constraints are stated.",
+        "issue": ""
+      },
+      {
+        "claim": "The submission does not change the target quantity, interval, or assumptions.",
+        "status": "PASS",
+        "evidence": "Its substitutions u = x², the involution S, and the variable s are internal changes of variables. The initial and final quantities are both the original L over x ∈ [0,1].",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The differentiation and the first length integral are correct.",
+        "status": "PASS",
+        "evidence": "y' = −(5 + √17)x³/(√2√(1 − x^4)), and (5 + √17)²/2 = 21 + 5√17 = c. Hence L = ∫₀¹√(1 + c x⁶/(1 − x⁴)) dx, exactly as submitted.",
+        "issue": ""
+      },
+      {
+        "claim": "The u = x² reduction has the correct factor and radicand.",
+        "status": "PASS",
+        "evidence": "dx = du/(2√u) gives L = (1/2)∫₀¹√(u(1 − u² + c u³)/(1 − u²)) du/u = (1/2)∫₀¹W(u)/u du.",
+        "issue": ""
+      },
+      {
+        "claim": "The proposed map and multiplier satisfy all three involution identities.",
+        "status": "PASS",
+        "evidence": "S(S(u)) − u simplifies exactly to 0. After clearing denominators, the numerators of λ(S(u))λ(u) − 1 and λ(u)²R(u) − R(S(u)) have zero remainder under SymPy reduction modulo T^4 − 10T² + 8. These are exhaustive rational-identity checks, not sampled numerical checks.",
+        "issue": ""
+      },
+      {
+        "claim": "The differential-form symmetry gives the stated factors 4L and 2L.",
+        "status": "PASS",
+        "evidence": "S'(u) = −T²/(1 + du)² < 0, S(0) = 1, and S(1) = 0. Since W(S(u)) = λ(u)W(u) on the positive branch, ∫S*ω = ∫₁⁰W(v)/v dv = −∫ω, so ∫η = 4L. Anti-invariance under S then gives ∫₀^{u*}η = ∫_{u*}¹η = 2L.",
+        "issue": ""
+      },
+      {
+        "claim": "The sign of λ and the central s-transformation identities are correct.",
+        "status": "PASS",
+        "evidence": "The logarithmic derivative of λ is strictly negative on (0,u*), while λ(0+) = +∞ and λ(u*) = 1, so λ > 1 there. With s = (1 + du²)/(1 + du), exact denominator-clearing and remainder checks give zero for both the displayed q₋² identity and the identity for 1/u − λS'/S. Thus q₋ < 0 and the subsequent sign reversal is justified.",
+        "issue": ""
+      },
+      {
+        "claim": "The reduction from I to complete elliptic integrals is valid.",
+        "status": "PASS",
+        "evidence": "The substitutions t = (s − s₀)/(1 − s₀) and t = sin²θ produce equation (8) with the stated prefactor. For tanθ = a^(−1/2)tanφ, one obtains x = y/(a − μy) and dθ/√((1 + μx)(1 + νx)) = dφ/(√a√(1 − my)); partial fractions then give the three displayed J-formulas and hence equations (9)–(10).",
+        "issue": ""
+      },
+      {
+        "claim": "The formula for the third-kind denominator integral Q is correct.",
+        "status": "PASS",
+        "evidence": "The first total derivative gives E(m)/(1 − m) = ∫Δ^(−3/2)dφ and 2P_m = ∫y/(NΔ^(3/2))dφ, yielding equation (12). Integrating the second total derivative gives 2(n − 1)Q = (n − 3)P + K(m) + 2n(1 − m)P_m. Eliminating P_m gives exactly equation (11); symbolic simplification of the resulting expression has zero residual.",
+        "issue": ""
+      },
+      {
+        "claim": "The final coefficient and prefactor simplifications are exact.",
+        "status": "PASS",
+        "evidence": "Exact remainder checks give j/[2(n − 1)] = −(T² + 2)/32, −jn/[2(n − 1)(n − m)] = (T² + 2)V/(8U), the P-coefficient (5T² − 46)/32, and cC/(Aa) = cU²/[4(T + 1)V(T² + 2)]. Substitution into equation (13) and L = √c I/2 yields the boxed formula.",
+        "issue": ""
+      },
+      {
+        "claim": "An independent numerical computation reproduces the submitted exact expression.",
+        "status": "PASS",
+        "evidence": "Using x = 1 − t² to remove the endpoint singularity, direct 100-digit quadrature of 2√(t² + c(1 − t²)^6/(1 + x + x² + x³)) dt and evaluation of the expanded FINAL ANSWER both give 3.7353983568519051015322195930037684843506116253668831880677118989283217, with zero difference at the working precision.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "The improper length integral converges, including at the vertical-tangent endpoint.",
+        "status": "PASS",
+        "evidence": "The x-integrand tends to 1 at x = 0. Near x = 1, 1 − x^4 ~ 4(1 − x), so the integrand is O((1 − x)^(−1/2)), which is integrable. Equivalently, R(u) ~ u at 0 and R(u) ~ c/[2(1 − u)] at 1.",
+        "issue": ""
+      },
+      {
+        "claim": "All endpoint changes of variables are legitimate.",
+        "status": "PASS",
+        "evidence": "ω = W(u)du/u has only integrable inverse-square-root singularities at 0 and 1. The pullback S*ω has the same endpoint behavior by λ²R(u) = R(S(u)). Thus compact-interval substitutions followed by monotone convergence apply to every displayed endpoint integral.",
+        "issue": ""
+      },
+      {
+        "claim": "The involution covers the whole integration interval without an omitted case.",
+        "status": "PASS",
+        "evidence": "S is a decreasing involution of [0,1] with unique interior fixed point u* = 1/(T + 1). It exchanges [0,u*] and [u*,1], so the two half-interval identities together account for all of [0,1].",
+        "issue": ""
+      },
+      {
+        "claim": "The s-transform is one-to-one on the required half-interval and all square-root branches are controlled.",
+        "status": "PASS",
+        "evidence": "s'(u) = 1 − T²/(1 + du)² is negative for 0 ≤ u < u*, with s(0) = 1 and s(u*) = s₀ = 2/(T + 1). Also s₂ < 0, s₇ < 0, and s₀ − s₃ = U/[16(T + 1)] > 0. Therefore s₀ < s < 1 gives positive radicands in equation (7), and q₋ < 0 fixes the displayed negative branch.",
+        "issue": ""
+      },
+      {
+        "claim": "The elliptic parameters are real and nonsingular.",
+        "status": "PASS",
+        "evidence": "U,V > 0 and T > 3. The exact formulas n − 1 = −U/((T + 1)(T² + 2)) < 0, n − m = 4(T − 1)U/((T + 1)(T² + 2)V) > 0, and m > 0 imply 0 < m < n < 1. Numerically m = 0.6445656595735022 and n = 0.7228815504693219. Also A,B,C,D > 0, so 1 + νsin²θ never vanishes.",
+        "issue": ""
+      },
+      {
+        "claim": "Differentiation under the integral sign and the total-derivative arguments satisfy their hypotheses.",
+        "status": "PASS",
+        "evidence": "Because 0 < m < n < 1, both N = 1 − n sin²φ and Δ = 1 − m sin²φ are bounded away from zero on [0,π/2], and the required derivatives are bounded. The boundary terms containing sinφcosφ vanish at both endpoints.",
+        "issue": ""
+      },
+      {
+        "claim": "The apparent e0 typesetting error does not leave a quantity undefined.",
+        "status": "PASS",
+        "evidence": "The definition line malforms e0 as a ne-style command, but equations (6)–(8) consistently use e0, and the displayed value T³ − (5/4)T² − 9T + 11 satisfies the exact rational identities checked above.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The expanded FINAL ANSWER is algebraically identical to the boxed formula.",
+        "status": "PASS",
+        "evidence": "Using T² = 5 + √17 gives T² + 2 = √17 + 7, c = 5√17 + 21, and 5T² − 46 = 5√17 − 21. Also U = (√17 − 9)T + √17 + 23 and V = (√17 + 1)T + √17 + 9. The expanded m and n match the boxed parameters exactly, and the positive square roots match the boxed prefactor.",
+        "issue": ""
+      },
+      {
+        "claim": "The conclusion has the exact closed-form character requested.",
+        "status": "PASS",
+        "evidence": "The result is a finite exact expression in standard complete elliptic integrals K(m), E(m), and Π(n,m), with all parameters algebraic and explicitly defined. The original problem does not restrict closed form to elementary functions, and no numerical approximation is used in the conclusion.",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted conclusion answers the original target rather than a changed task.",
+        "status": "PASS",
+        "evidence": "It returns L for the original coefficient and x-interval, preserves the principal real branch, and agrees with an independent direct arc-length quadrature to more than 80 decimal digits.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

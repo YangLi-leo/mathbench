@@ -1,0 +1,108 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "e1ceffe4f9ab0b03a723d38c19912f61a0a71fa3416fdf75781cf53bbc7499d7",
+  "problem_sha256": "202bb9b1d3adb1c4beff0b190d1cf64abe959bbef15136727910c1bfbbd5ead0",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity is the ordered pair consisting of a minimum counterexample order and the number of counterexample isomorphism classes at that order.",
+        "status": "PASS",
+        "evidence": "The original statement explicitly defines m as the smallest number of vertices and c as the number of pairwise non-isomorphic connected C4-free graphs on exactly m vertices for which the inequality fails, then asks for (m, c).",
+        "issue": ""
+      },
+      {
+        "claim": "The graph and domination conventions match the original problem.",
+        "status": "PASS",
+        "evidence": "The audit uses finite simple undirected graphs, connectedness, C4-freeness for not-necessarily-induced 4-cycles, open neighborhoods for total domination, D2 as the degree-exactly-2 set, and comp(N(D2)) = 0 when D2 is empty.",
+        "issue": ""
+      },
+      {
+        "claim": "The deliverable is not merely one counterexample or a lower-bound example.",
+        "status": "PASS",
+        "evidence": "The submission separately proves a 13-vertex example, rules out every order at most 12, and counts all order-13 counterexample isomorphism classes.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The displayed 13-vertex graph is a connected C4-free counterexample.",
+        "status": "PASS",
+        "evidence": "Direct degree calculation gives D2 = {a1,...,a6} and N(D2) = {y,z,b1,b2,b3}, whose induced subgraph has five isolated vertices. The set {x,y,z,w} has size 4 and totally dominates the graph. A common-neighbor check gives at most one common neighbor for every vertex pair, hence no C4; an independent exact computation also gave gamma_t = 4 and c(G) = 5.",
+        "issue": ""
+      },
+      {
+        "claim": "An independent exhaustive computation reproduces the minimality and count.",
+        "status": "PASS",
+        "evidence": "A separate enumeration used non-cut-vertex extensions, conflict-graph independent neighborhoods, WL-invariant buckets with backtracking isomorphism tests instead of the submitted canonical codes, and branch-on-an-uncovered-vertex set-cover search instead of subset enumeration. It obtained connected representative counts 1, 1, 2, 3, 8, 19, 57, 186, 740, 3389, 18502, 120221 for orders 1 through 12, with zero failures. At order 13 it examined 11,924,170 extensions, found 316 failing extensions, and obtained exactly 24 isomorphism classes.",
+        "issue": ""
+      },
+      {
+        "claim": "The 24 submitted canonical codes represent 24 distinct valid counterexamples.",
+        "status": "PASS",
+        "evidence": "Decoding all 24 codes gave connected 13-vertex C4-free graphs. Each had comp(N(D2)) = 5 and independently computed gamma_t = 4. Pairwise isomorphism tests found all 24 pairwise non-isomorphic. Since the independent exhaustive search found exactly 24 classes, these valid distinct classes exhaust the order-13 counterexamples.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "The reduction from failure to a small total dominating set is valid, including the small-component cases.",
+        "status": "PASS",
+        "evidence": "For every graph on at least two vertices, gamma_t >= 2 because neither the empty set nor a singleton can dominate its own vertex in a loopless graph. Thus c(G) <= 2 cannot give failure. For c(G) > 2, a failure is exactly a vertex subset D whose open-neighborhood union is V(G) and whose size is below c(G). The one-vertex graph is used only as the enumeration seed and has c(G) = 0.",
+        "issue": ""
+      },
+      {
+        "claim": "The extension criterion is necessary and sufficient for preserving C4-freeness.",
+        "status": "PASS",
+        "evidence": "If two vertices a,b in the new neighborhood S had a common neighbor u in H, then v-a-u-b-v would be a C4. Conversely, any new C4 must contain v, and deleting v leaves two vertices of S with a common neighbor in H. Nonempty S is exactly what is needed for a connected one-vertex extension of a connected graph.",
+        "issue": ""
+      },
+      {
+        "claim": "The enumeration covers every connected C4-free graph up to isomorphism.",
+        "status": "PASS",
+        "evidence": "Every connected graph on at least two vertices has a non-cut vertex: a leaf v of a spanning tree has T-v connected, so G-v is connected. Since C4-freeness is hereditary, G-v is again connected and C4-free. Repetition from K1 therefore reaches every required graph, and the same argument covers every order-13 graph from an order-12 representative.",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted canonical labeling and twin reduction deduplicate exactly isomorphism classes.",
+        "status": "PASS",
+        "evidence": "Degree initialization and signature refinement are isomorphism-invariant. Corresponding individualized branches correspond under an isomorphism, so the minimum leaf code is invariant. Equal leaf codes give identical adjacency matrices in the displayed orders, hence an isomorphism. The twin test removes only branches related by a color-preserving transposition automorphism.",
+        "issue": ""
+      },
+      {
+        "claim": "The integer representation and hash table do not compromise exactness.",
+        "status": "PASS",
+        "evidence": "For n <= 13 there are at most 78 upper-triangular adjacency bits, all stored exactly in a 128-bit unsigned integer. Hash collisions cannot merge unequal codes because unordered_set equality compares the complete 128-bit values.",
+        "issue": ""
+      },
+      {
+        "claim": "The program's component and failure tests implement the definitions correctly.",
+        "status": "PASS",
+        "evidence": "The component search traverses only vertices in N(D2) using induced adjacency. For c(G) > 2, the program tests every subset of size less than c(G) and accepts precisely when the bitwise union of its open neighborhoods is the full vertex set, which is exactly gamma_t(G) < c(G).",
+        "issue": ""
+      },
+      {
+        "claim": "The order-13 count has no omitted deletion or isomorphism cases.",
+        "status": "PASS",
+        "evidence": "Every order-13 counterexample has a non-cut vertex whose deletion is an order-12 connected C4-free representative, and its neighborhood is one of the nonempty independent masks enumerated by the program. The independent exact-isomorphism enumeration reproduced the same 316 raw failing extensions and 24 classes.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted conclusion agrees with the independently verified minimum order and class count.",
+        "status": "PASS",
+        "evidence": "No counterexample occurs through order 12, while valid counterexamples occur on 13 vertices; exhaustive order-13 enumeration gives exactly 24 isomorphism classes. Thus the established quantities are m = 13 and c = 24.",
+        "issue": ""
+      },
+      {
+        "claim": "The final response has the requested ordered-pair format.",
+        "status": "PASS",
+        "evidence": "The submission ends with FINAL ANSWER: (13, 24), matching the requested (m, c) format.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

@@ -1,0 +1,145 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "GAP",
+  "draft_sha256": "500ad0c03609843132bda854c7ead1b07dadbdbc9fc949596e0b2df466d81a08",
+  "problem_sha256": "2aeca62724770a68a4c4bee6fb2f1d07fc3b9ccf1c5f9c4c09c1abbc3c37c484",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity and the independence of the two indices are correctly recovered.",
+        "status": "PASS",
+        "evidence": "The original counting formula requires existence of n and m separately. The submission uses A={p:p divides some a_n} and B={p:p divides some 2^m+1}, so it does not impose n=m or any other changed constraint.",
+        "issue": ""
+      },
+      {
+        "claim": "The recurrence and initial data determine the sequence and supply all necessary rules.",
+        "status": "PASS",
+        "evidence": "The initial values are a_0=a_1=a_2=a_3=1, and the recurrence gives a_{n+4}=(a_{n+3}a_{n+1}+a_{n+2}^2)/a_n. Starting from positive values, all terms are positive, so the rational-ratio construction is valid over Q.",
+        "issue": ""
+      },
+      {
+        "claim": "Finite exceptional sets can be discarded when computing natural density.",
+        "status": "PASS",
+        "evidence": "The prime 2 never divides 2^m+1, and the other excluded primes are confined to a fixed finite bad-reduction set. A finite set of primes has density zero.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The prime-divisor criterion for the recurrence sequence is algebraically correct at good primes.",
+        "status": "PASS",
+        "evidence": "At a first zero a_n, the projective ratio point satisfies P_{n-1}=[0:1:0], which maps to -Q. Since D=-2Q, this is equivalent to (2n-3)Q=O, forcing the order N of Q to be odd. Conversely, if N is odd, k=(N+1)/2 gives kD=-Q, forcing a zero among the ratios. As a concrete check, modulo 127 the point Q has order 127 and the recurrence first vanishes at a_65, as predicted.",
+        "issue": ""
+      },
+      {
+        "claim": "The condition for membership in B and the slice probabilities b_s are correct.",
+        "status": "PASS",
+        "evidence": "For odd p, 2^m=-1 has a solution exactly when ord_p(2) is even. For v_2(p-1)=1, the two classes 3 and 7 modulo 8 give b_1=1/2; for v_2(p-1)=2, quadratic nonresiduality gives b_2=1. For s>=3, the Kummer extension has degree 2^{s-1} over the cyclotomic field and exactly one Frobenius lift fixes 2^{1/2^s}, giving b_s=1-2^{-(s-1)}.",
+        "issue": ""
+      },
+      {
+        "claim": "The elementary subgroup lemma used to force the full 2-adic image is false as stated.",
+        "status": "GAP",
+        "evidence": "A counterexample is obtained from G_4=GL_2(Z/4). Let A=[[0,1],[1,1]], B=[[0,1],[3,0]], and M=<A,B>. Direct multiplication gives |M|=24, reduction modulo 2 equal to S_3, and determinant image {1,3}. M is maximal of index 4: the three index-2 kernels are given by the determinant character modulo 4, the sign of reduction modulo 2, and their sum, and M lies in none of them. The preimage H of M in GL_2(Z_2) is open of index 4, has full reduction, and has full determinant image. It contains Gamma(4), whose determinants cover 1+4Z_2. If f is nontrivial on 1+4Z_2, H is not contained in ker chi_f; if f is trivial there, chi_f factors through G_4 and its kernel does not contain M. Thus H satisfies the lemma's hypotheses but lies in no listed kernel.",
+        "issue": "The maximal-open-subgroup argument incorrectly assumes index 2 and omits index-4 cases. A new classification or additional Frobenius arguments are required before the full-image conclusion can be used."
+      },
+      {
+        "claim": "The displayed polynomial h is the correct degree-six polynomial for the x-coordinates of exact order-4 points, and its splitting modulo 601 proves the claimed Frobenius conclusion.",
+        "status": "GAP",
+        "evidence": "For E:y^2=x^3-16x+16, the exact-order-4 x-coordinates are the roots of q=x^6-80x^4+320x^3-1280x^2+512x-6144, not the submitted h. Modulo 601, q=(x+113)(x^2+207x+259)(x^3+281x^2-61x-204), which is not split, whereas the submitted h does split. Therefore Frobenius at 601 is not shown to fix every x-coordinate of E[4], and the deduction that it is plus or minus I modulo 4 is unsupported.",
+        "issue": "Replace h by the actual 4-division polynomial and provide a valid Frobenius computation. The existing p=601 argument does not establish nondegeneracy."
+      },
+      {
+        "claim": "The finite enumeration of homomorphisms from GL_2(Z/8) to S_4 is reproducible and has the stated outcome.",
+        "status": "PASS",
+        "evidence": "An independent exhaustive propagation over all 24^4 assignments of the four displayed generators gave 328 homomorphisms in total, exactly 24 surjections, and all 24 surjections killed the 16 matrices I+4B in Gamma(4)/Gamma(8).",
+        "issue": ""
+      },
+      {
+        "claim": "The algebraic Haar averages yielding D_1 and D_s are numerically correct when the finite-level kernel quantity is used.",
+        "status": "PASS",
+        "evidence": "With kappa(A)=2^{-v_2(det(A-I))}, taking value 0 when the determinant vanishes, the three nonidentity mod-2 classes contribute 1/2. For A=I+2B, the identity-class contribution is 1/8 when (det A-1)/2 is odd, and 5/31-(9/248)32^{-t} when that quantity is 2^t times an odd unit. Hence D_1=25/48 and D_s=49/93-(6/31)32^{-s} for s>=2, with D_2=809/1536.",
+        "issue": ""
+      },
+      {
+        "claim": "The limiting kappa is correctly identified with the inverse of the kernel of A-I on Z_2^2.",
+        "status": "GAP",
+        "evidence": "The finite Chebotarev factor is the inverse kernel size on (Z/2^k)^2. Its limit is 2^{-v_2(det(A-I))}, or 0 when the determinant is zero; it is not the inverse kernel size on Z_2^2. For example, if A=I+2B with B invertible, the finite-level kernel has size 4 for k>=2, while the Z_2-kernel is trivial.",
+        "issue": "Define kappa as the limit of the finite-level inverse kernels, equivalently as the inverse size of the torsion cokernel, and then justify dominated convergence for that quantity."
+      },
+      {
+        "claim": "The final rational arithmetic is internally correct given the displayed D_s and b_s.",
+        "status": "PASS",
+        "evidence": "The constant part recomputes to 6637/17856. The geometric sum is 1/258048-1/1040384=191/65544192. Subtracting (6/31)(1/4096+191/65544192)=16193/338644992 gives the submitted fraction 12179683/32772096.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "The elliptic-curve model and translation identification are valid.",
+        "status": "PASS",
+        "evidence": "Substitution gives Y^2=t^4-12t^3+18t^2-8t+1, and the stated change of variables gives y^2=x^3-16x+16 with discriminant 2^12*37. The points satisfy 2Q=(4,4), D=-2Q, P_0 mapping to O, P_1 mapping to D, and [0:1:0] mapping to -Q. Since j is neither 0 nor 1728 and T^2(P_0) differs from P_0, T is translation by D rather than an involution.",
+        "issue": ""
+      },
+      {
+        "claim": "The non-CM, open-image, determinant, and mod-2 inputs are correctly established.",
+        "status": "PASS",
+        "evidence": "The j-invariant 110592/37 is rational but not an integer, so the curve is non-CM and Serre's open-image theorem applies. The determinant is the cyclotomic character. The irreducible cubic x^3-16x+16 has nonsquare discriminant 2^8*37, so its mod-2 Galois image is S_3=GL_2(F_2).",
+        "issue": ""
+      },
+      {
+        "claim": "The full 2-adic image conclusion (7) follows from the submitted argument.",
+        "status": "GAP",
+        "evidence": "The conclusion depends essentially on the false subgroup lemma. The Frobenius-at-17 contradiction only rules out the listed index-2 kernels; it does not handle the explicit index-4 open subgroup exhibited in the verification section.",
+        "issue": "Repair the open-subgroup classification, including index-4 and higher possibilities, before invoking the full GL_2(Z_2) image in later sections."
+      },
+      {
+        "claim": "The half-point polynomial has Galois group S_4 and the field F_1 has degree 24.",
+        "status": "PASS",
+        "evidence": "The polynomial f=x^4+32x^2-128x+256 is irreducible modulo 5, giving a 4-cycle, and factors modulo 3 as a linear term times an irreducible cubic, giving a 3-cycle; hence its Galois group is S_4. The half-point fiber has four geometric points over Q(E[2]), so [F_1:Q]<=6*4=24, while F_1 contains the splitting field of f of degree 24.",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted proof establishes the nondegeneracy assertion (8).",
+        "status": "GAP",
+        "evidence": "The quotient argument relies on the unproved full-image statement (7), and its decisive Frobenius argument uses the incorrect polynomial h. The correct order-4 polynomial q does not split modulo 601, so the claimed central Frobenius conclusion fails.",
+        "issue": "First establish (7), then replace the p=601 computation by a valid Frobenius or quotient obstruction. Assertion (8) is not proved as written."
+      },
+      {
+        "claim": "The conditional independence argument is valid once (7) and (8) are available.",
+        "status": "PASS",
+        "evidence": "Over Z_infinity, the standard module has vanishing coinvariants and the abelianization is a quotient of C_4. Its unique quadratic subextension is Z_infinity(sqrt(37)), ramified at 37, while K_infinity/Z_infinity is abelian and unramified at 37, giving intersection Z_infinity. The finite argument similarly gives K_s intersect Z_infinity=Z_s, so finite Chebotarev data are independent after fixing the cyclotomic Frobenius.",
+        "issue": ""
+      },
+      {
+        "claim": "The exceptional slices and the passage to an infinite density are covered.",
+        "status": "PASS",
+        "evidence": "For s=1, D_1 is identical on the classes 3 and 7 modulo 8, so the B condition contributes a factor 1/2. For s=2, B contains the whole slice. For s>=3, linear disjointness gives conditional multiplication. The density of the tail s>S is at most 2^{-S}, and the odd-order events decrease with k, so the Chebotarev limits and exchanges are justified conditional on the preceding Galois inputs.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submission addresses the original task and returns a rational in the requested format.",
+        "status": "PASS",
+        "evidence": "The final line gives a single rational purporting to equal the natural density of A intersect B, with no change to the independent-index requirement or to the denominator pi(X).",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted numerical conclusion is certified by the proof.",
+        "status": "GAP",
+        "evidence": "Although the final summation is arithmetically consistent with the displayed intermediate formulas, the proof contains a false subgroup lemma, an incorrect order-4 division polynomial in the nondegeneracy argument, and a misidentified limiting kernel. These affect decisive dependencies of the density calculation.",
+        "issue": "Repair the full-image proof, the nondegeneracy/Frobenius proof, and the finite-level kernel limit, then recheck the resulting density before treating the submitted rational as established."
+      }
+    ]
+  },
+  "pending_gaps": {
+    "prior:final3:verification:3": "The maximal-open-subgroup argument incorrectly assumes index 2 and omits index-4 cases. A new classification or additional Frobenius arguments are required before the full-image conclusion can be used.",
+    "prior:final3:verification:4": "Replace h by the actual 4-division polynomial and provide a valid Frobenius computation. The existing p=601 argument does not establish nondegeneracy.",
+    "prior:final3:verification:7": "Define kappa as the limit of the finite-level inverse kernels, equivalently as the inverse size of the torsion cokernel, and then justify dominated convergence for that quantity.",
+    "prior:final3:coverage:3": "Repair the open-subgroup classification, including index-4 and higher possibilities, before invoking the full GL_2(Z_2) image in later sections.",
+    "prior:final3:coverage:5": "First establish (7), then replace the p=601 computation by a valid Frobenius or quotient obstruction. Assertion (8) is not proved as written.",
+    "prior:final3:answer:2": "Repair the full-image proof, the nondegeneracy/Frobenius proof, and the finite-level kernel limit, then recheck the resulting density before treating the submitted rational as established."
+  }
+}

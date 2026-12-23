@@ -1,0 +1,137 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "b7a64cce8cbb0f02fbe12f5c3af3469836859fcd8c4bc0496205258459f378bc",
+  "problem_sha256": "d0e32bc38670c48c18cb0e58b7fb5d2526c70e679f8ae2db1cbe8d30b1c8233b",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The original task is to count winning turning methods, not to identify the net, compute a probability, or exhibit one strategy.",
+        "status": "PASS",
+        "evidence": "The original question ends with \"How many methods make me win?\" and defines a method as an ordered sequence of layer turns. The submission's final deliverable is the single count 16747.",
+        "issue": ""
+      },
+      {
+        "claim": "The legal-move constraints are recovered correctly.",
+        "status": "PASS",
+        "evidence": "The proof uses six outer layers with two quarter-turn directions, hence 12 generators per step, and counts chronological words of length at most 13. Undoing moves remain in the recurrence, and a half-turn is represented by two quarter-turn steps. No middle-layer generator is introduced.",
+        "issue": ""
+      },
+      {
+        "claim": "The scoring and strict-win condition are scoped correctly.",
+        "status": "PASS",
+        "evidence": "Round 1 fixes totals 153 and 450. After the round-2 turn, the relevant faces are those bearing centers 11 and 32, so the win condition is 153+S11>450+S32, equivalently S11-S32>=298 because all scores are integral.",
+        "issue": ""
+      },
+      {
+        "claim": "The active-model reformulation does not change the requested quantity.",
+        "status": "PASS",
+        "evidence": "Section 3 proves that reversing a physical word and inverting each generator gives an active word with exactly the same scoring masks. This is a length-preserving involution, so the number of active winning words equals the number of physical winning methods.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The enumeration of possible numbered cubes is exhaustive and the observations select a unique cube up to reorientation.",
+        "status": "PASS",
+        "evidence": "Independent translation-normalized hexomino enumeration gave 1, 2, 6, 19, 63, 216 for sizes 1 through 6. The distinct-normal folding test gave 64 oriented cube nets. Expanding each net into 54 cells and numbering by paper row reproduced all 16 submitted face-sum sextuples and their multiplicities, summing to 64. The only sextuple containing 99, 153, 288, and 450 is (99,126,153,288,369,450), with multiplicity 1.",
+        "issue": ""
+      },
+      {
+        "claim": "The recovered face matrices, center labels, and winning threshold are correct.",
+        "status": "PASS",
+        "evidence": "The unique net gives face sums 99, 126, 153, 288, 369, and 450 with centers 11, 14, 17, 32, 41, and 50 respectively. Thus the noted centers are 17 and 50 in round 1 and 11 and 32 in round 2. Initially S11-S32=99-288=-189, and the final difference is -297+(S11-S32), so winning requires S11-S32>=298.",
+        "issue": ""
+      },
+      {
+        "claim": "The sticker permutations model physical outer-layer turns correctly.",
+        "status": "PASS",
+        "evidence": "An independent coordinate implementation used layer membership p_a*s>0, which includes adjacent-face stickers belonging to cubies in the turned layer. It reproduced every submitted corner and edge cycle and the initial masks (0x28280,0xc0c00) and (0x42840,0x8c080).",
+        "issue": ""
+      },
+      {
+        "claim": "The physical-to-active word bijection is valid and has the correct direction.",
+        "status": "PASS",
+        "evidence": "For w=(m1,...,mk), the active product for rho(w)=(m_k^-1,...,m_1^-1) is pi_m1^-1...pi_mk^-1=(pi_mk...pi_m1)^-1=P_w^-1, exactly the physical preimage mask. Direct 54-sticker simulations of 100 random words matched the active masks. The submitted physical word (11,3,9,0,4,9,0,4,9,6,5,1,1) gave S11=394 and S32=95, hence totals 547 and 545.",
+        "issue": ""
+      },
+      {
+        "claim": "The reachable state counts, bounds, target sets, and reverse-BFS distances are correct.",
+        "status": "PASS",
+        "evidence": "Independent enumeration found 3674160 reachable ordered corner-mask pairs with maximum cdiff 163, and 14192640 geometric ordered edge-mask pairs with maximum ediff 164. The 101 reachable corner targets have histogram (35,19,15,12,7,7,2,2,2) for cdiff 155 through 163. The 62 edge targets have histogram (19,16,9,5,7,4,0,1,1) for ediff 156 through 164. Multi-source BFS reached all states in both spaces, with maximum distances 7 and 9 respectively.",
+        "issue": ""
+      },
+      {
+        "claim": "The decisive winning-word count is exactly 16747.",
+        "status": "PASS",
+        "evidence": "An independent C++ implementation generated the permutations from coordinates, used combinatorial edge-state indexing, and applied an exact-length memoized recurrence with equivalent reverse-BFS lower-bound pruning. It obtained zero winning words of lengths 1 through 10, then 65 of length 11, 435 of length 12, and 16247 of length 13. Their sum is 16747.",
+        "issue": ""
+      },
+      {
+        "claim": "The supplementary first-generator table is consistent with the verified length decomposition.",
+        "status": "PASS",
+        "evidence": "The submitted first-generator counts sum to 16747. The independently computed length-13 first-generator counts sum to 16247; subtracting them from the submitted cumulative table leaves nonnegative values summing to 500, exactly 65+435, accounting for the shorter winning words.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "All net shapes, rotations, reflections, and paper-numbering cases are covered.",
+        "status": "PASS",
+        "evidence": "The proof enumerates fixed hexominoes rather than only the 11 free nets, applies the folding test to all 216 fixed hexominoes, and obtains all 64 oriented cube nets. Numbering is performed after sorting the expanded cells by paper coordinates (y,x), so rotated and reflected drawings are included.",
+        "issue": ""
+      },
+      {
+        "claim": "All legal turning sequences through 13 quarter-turns are counted, including redundant and undoing moves.",
+        "status": "PASS",
+        "evidence": "The recurrence branches over all 12 generators at every step and distinguishes chronological order. It does not reduce words by cancellation or merge different orders. Exact-length verification separately covered every length from 1 through 13.",
+        "issue": ""
+      },
+      {
+        "claim": "The pruning rule cannot discard a winning continuation.",
+        "status": "PASS",
+        "evidence": "If a win is possible in r moves, some final cdiff x in [155,163] and final ediff 319-x must be reachable. Therefore the corresponding corner and edge target distances are both at most r. Failure of this necessary condition for every x is a sound prune; the remaining recurrence still enumerates all continuations exactly.",
+        "issue": ""
+      },
+      {
+        "claim": "The geometric target enumeration omits no reachable scoring state relevant to a win.",
+        "status": "PASS",
+        "evidence": "The independent enumeration reproduced the corner and edge target histograms. Reverse BFS from the lowest thresholds reached the entire reachable corner component and the entire geometric edge component, confirming that the stated incidence and disjointness conditions capture all relevant adjacent-face mask pairs.",
+        "issue": ""
+      },
+      {
+        "claim": "There are no hidden middle-layer, center-moving, or reorientation assumptions.",
+        "status": "PASS",
+        "evidence": "Only outer layers are rotated. Center stickers lie on rotation axes or outside the turned layer and remain fixed, so faces continue to be identified by centers 11 and 32. Whole-cube reorientation does not change which labels share a face and therefore does not alter the scoring masks or the word count.",
+        "issue": ""
+      },
+      {
+        "claim": "The computational coverage is exhaustive rather than a partial search.",
+        "status": "PASS",
+        "evidence": "Full BFS covered 3674160 corner states and 14192640 edge states, and the exact dynamic program was run through length 13. The submission's printed length row is shifted by one column, but independent exact-length enumeration resolves the distribution unambiguously as ten zeros followed by 65, 435, and 16247.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted numerical conclusion matches the independently recomputed target quantity.",
+        "status": "PASS",
+        "evidence": "The independent exact count is 65+435+16247=16747, identical to the submission's FINAL ANSWER.",
+        "issue": ""
+      },
+      {
+        "claim": "The answer has the format requested by the original problem.",
+        "status": "PASS",
+        "evidence": "The original problem asks \"How many methods make me win?\", so a single integer count is the required deliverable. The submission supplies exactly that integer.",
+        "issue": ""
+      },
+      {
+        "claim": "The strict-inequality convention is applied without an off-by-one error.",
+        "status": "PASS",
+        "evidence": "Winning requires S11-S32>297, hence S11-S32>=298. The checked physical example has difference 299 and final totals 547>545, while the recurrence uses the exact threshold 298 rather than counting a tie as a win.",
+        "issue": ""
+      }
+    ]
+  }
+}

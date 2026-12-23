@@ -1,0 +1,155 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "a33a6447f20b2db530cc1906ba7458aaa7021869ff72f58f0a853eb5a0f501a9",
+  "problem_sha256": "c113b957424838e4b7ab86e5144b2c3abf524dd3344147c60b1aebe5d4a1ec88",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity is the expected arc length of one full orbit, not an expected speed, energy, or period.",
+        "status": "PASS",
+        "evidence": "The original statement defines L as the distance travelled during one full trip and asks for its exact expected value; the submission consistently computes E[L].",
+        "issue": ""
+      },
+      {
+        "claim": "The equations of motion and fundamental orbit period are correct.",
+        "status": "PASS",
+        "evidence": "Differentiating V gives x''+x=0, y''+y=0 and z''+4z=0. The stated solutions satisfy the initial data. Since the x,y amplitudes are positive, translation by pi changes (x,y) to (-x,-y), so the fundamental period is 2pi.",
+        "issue": ""
+      },
+      {
+        "claim": "The arc-length integrand and the u=2t factor are correct.",
+        "status": "PASS",
+        "evidence": "The speed is sqrt(2E1 sin^2 t+2E2 cos^2 t+2E3 cos^2 2t). Thus L=sqrt(2) integral_0^{2pi} sqrt(E1 sin^2 t+E2 cos^2 t+E3 cos^2 2t) dt. With u=2t, periodicity gives L=sqrt(2) integral_0^{2pi} sqrt(E1(1-cos u)/2+E2(1+cos u)/2+E3 cos^2 u) du.",
+        "issue": ""
+      },
+      {
+        "claim": "The probability normalization used in the energy integral is correct.",
+        "status": "PASS",
+        "evidence": "Each Uniform[1,2] variable has density 1, and the cube [1,2]^3 has volume 1, so the expectation equals the unnormalized integral over that cube.",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted deliverable has the required exact form.",
+        "status": "PASS",
+        "evidence": "The final expression contains only exact rational and algebraic constants and standard elliptic integrals with specified arguments; it has no unevaluated expectations, integrals, or free parameters.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "An independent direct quadrature reproduces the submitted numerical value.",
+        "status": "PASS",
+        "evidence": "Using symmetry, I quadratured 4sqrt(2) integral_0^{pi/2} integral_[1,2]^3 sqrt(E1(1-cos u)/2+E2(1+cos u)/2+E3 cos^2 u) dE du without using finite parts or elliptic reductions. Tensor Gauss-Legendre grids (energy order, u order) = (10,24), (24,56), and (40,88) gave 13.2043529834751325, 13.2043529834751414, and 13.2043529834751592, respectively. All agree with the submitted 13.204352983475134 to about 1e-13.",
+        "issue": ""
+      },
+      {
+        "claim": "The triple finite-difference identity (1) has the correct coefficient and signs.",
+        "status": "PASS",
+        "evidence": "Successive integration in E1, E2, E3 gives factors 2/(3f1), 2/(5f2), and 2/(7f3). Their product is 8/(105 f1f2f3), and the vertex sign is (-1) raised to the number of lower endpoints, exactly as in (1).",
+        "issue": ""
+      },
+      {
+        "claim": "The symmetric-vertex formulas (3) and (4) are correct.",
+        "status": "PASS",
+        "evidence": "For Q=d+C cos^2 u, integration by parts with d(cot 2u)=-2 csc^2(2u) du gives J=-14 integral Q^{7/2}+7(2d+C) integral Q^{5/2} over [0,pi/2]. The two displayed moment formulas satisfy the m-differentiation recurrence I_p'=(p/m)(I_p-I_{p-1}) and I_{5/2}(0)=I_{7/2}(0)=pi/4. Substitution gives J111=-12.757077566969345..., J112=-79.58766894246882..., and J221=-27.26688640158478..., matching (4).",
+        "issue": ""
+      },
+      {
+        "claim": "The exact elliptic-Pi certificate for the mixed vertices is algebraically correct.",
+        "status": "PASS",
+        "evidence": "I formed H(w) exactly and computed its partial fractions. For (a,b,c)=(2,1,3), w1=20sqrt(6)-48 and w2=-48-20sqrt(6); for (3,-1,4), w1=56sqrt(3)-96 and w2=-96-56sqrt(3). Applying I_{k+1}=I_k+(n/k)D_n I_k with D_n Pi equal to the stated derivative reproduced every c+, c-, cK, and cE entry in both table columns; all symbolic coefficient residuals simplified to zero.",
+        "issue": ""
+      },
+      {
+        "claim": "The final signed vertex sum and prefactor agree with equation (2).",
+        "status": "PASS",
+        "evidence": "The eight signs give -J111+J112+J121-J122+J211-J212-J221+J222. The symmetries J121=J211=Jm and J122=J212=Jn, together with J222=2^{7/2}J111=8sqrt(2)J111, reduce this to (8sqrt(2)-1)J111+J112+2Jm-2Jn-J221. Multiplication by 128sqrt(2)/105 is exactly the submitted final expression.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "Fubini interchange is justified despite the parameter-dependent square root.",
+        "status": "PASS",
+        "evidence": "On the compact domain, f1+f2=1 and f3=cos^2 u. Since Ei>=1, the radicand is at least 1+cos^2 u and at most 2(1+cos^2 u), so the integrand is continuous and uniformly bounded. Fubini therefore applies.",
+        "issue": ""
+      },
+      {
+        "claim": "All zeros of f1f2f3 are handled without omitted singular cases.",
+        "status": "PASS",
+        "evidence": "The zeros of sin(2u) occur at u=0, pi/2, pi, 3pi/2, and the periodic endpoint. At these points respectively f1, f3, f2, and f3 vanish. The original energy integral is continuous in the fi, and the finite-difference numerator vanishes to the same order as the vanishing fi, so the quotient has a continuous extension.",
+        "issue": ""
+      },
+      {
+        "claim": "The finite parts in equation (2) are well-defined and their principal parts cancel.",
+        "status": "PASS",
+        "evidence": "Each Q_epsilon is positive at every singular point, so individual integrands have at most second-order poles, with possible simple poles at pi/2 and 3pi/2. The signed vertex numerator is O(sin^2 2u) at every zero, so all principal parts cancel in the sum. Linearity of the symmetric finite part therefore gives equation (2).",
+        "issue": ""
+      },
+      {
+        "claim": "The tangent and half-angle reductions have the correct measures and cover every mixed vertex.",
+        "status": "PASS",
+        "evidence": "The tangent substitution gives J=FP integral over the real line of P(t)^{7/2}/[8t^2(1-t^2)^2(1+t^2)^4] dt. Evenness and y=t^2 give J=FP integral_0^infinity S(y)/sqrt(y(ay^2+by+c)) dy. The stated half-angle substitution yields the measure (ac)^(-1/4)dphi/sqrt(1-m sin^2 phi). Since a-c=epsilon1-epsilon2, a!=c exactly covers the four mixed vertices.",
+        "issue": ""
+      },
+      {
+        "claim": "The pole locations and elliptic-Pi branch choices satisfy their hypotheses.",
+        "status": "PASS",
+        "evidence": "For s!=1, w1=4s/(1+s)^2 lies in (0,1) and w2=-4s/(s-1)^2 is negative. Thus n+=1/w1>1 requires the stated real Cauchy principal value, while n-=1/w2<0 is regular. In the two cases m is approximately 0.39794 and 0.57217, so 0<m<1; the principal-branch real part of Pi(n+,m) is the required CPV.",
+        "issue": ""
+      },
+      {
+        "claim": "The integration-by-parts boundary terms in equation (3) really have zero finite part.",
+        "status": "PASS",
+        "evidence": "For f=Q^{7/2}, f'=-7C Q^{5/2} sin u cos u, hence f'(0)=f'(pi/2)=0. The finite constant in the endpoint expansion of f cot(2u) is proportional to f', so it vanishes at both endpoints; the divergent terms are precisely those removed by the symmetric finite part.",
+        "issue": ""
+      },
+      {
+        "claim": "The cutoff conversion from u to t and then to phi preserves the finite parts used in (5).",
+        "status": "PASS",
+        "evidence": "Local coordinates t at 0 and ±1, and v=1/t at infinity, have nonzero derivatives at the corresponding u-singularities. Expansion at t=0, ±1, and infinity gives the same second-order principal parts and the same possible simple-pole logarithms. Those logarithms cancel in the signed vertex sum, so no additive finite-part ambiguity remains.",
+        "issue": ""
+      },
+      {
+        "claim": "Differentiation under the finite-part integrals and the Pi derivative formula are applicable.",
+        "status": "PASS",
+        "evidence": "For the actual parameters, n is never 0, 1, or m, and m lies in (0,1). Local pole subtraction is uniform under small changes of n, justifying differentiation of the finite part. The displayed derivative of Pi also checks directly at m=0, where Pi(n,0)=pi/(2sqrt(1-n)).",
+        "issue": ""
+      },
+      {
+        "claim": "All eight energy vertices and both symmetry classes are included.",
+        "status": "PASS",
+        "evidence": "The three vertices with epsilon1=epsilon2 and epsilon3=1 or 2 are treated by (3)-(4), with J222 obtained by scaling. The four vertices with epsilon1!=epsilon2 reduce in pairs under u -> pi-u to Jm and Jn. The signed sum explicitly includes all eight vertices.",
+        "issue": ""
+      },
+      {
+        "claim": "The final special functions are finite and the exact expression is fully specified.",
+        "status": "PASS",
+        "evidence": "Every K and E argument lies in (0,1). The Pi arguments are the explicitly listed n+ and n- values with m in (0,1); n+>1 is handled by re(Pi), and n-<0 is real and regular. No limiting or undefined case remains.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted conclusion answers the original quantity with the same assumptions and constraints.",
+        "status": "PASS",
+        "evidence": "It computes E[L] for the stated unit-mass harmonic oscillator, one fundamental 2pi-period orbit, and independent Uniform[1,2] energies. No target, domain, or physical assumption has been changed.",
+        "issue": ""
+      },
+      {
+        "claim": "The exact expression is numerically consistent with the original expectation.",
+        "status": "PASS",
+        "evidence": "Evaluation of the submitted closed form gives 13.20435298347513247..., while independent direct quadrature of the original four-dimensional expectation gives 13.2043529834751...; the proof's displayed 13.204352983475134 differs only in the last displayed digits.",
+        "issue": ""
+      },
+      {
+        "claim": "The answer is presented in the requested exact-format deliverable.",
+        "status": "PASS",
+        "evidence": "The FINAL ANSWER is an explicit closed form in standard elliptic integrals with exact algebraic arguments, followed only by a numerical check. It contains no probabilistic simulation, unresolved integral, or unspecified constant.",
+        "issue": ""
+      }
+    ]
+  }
+}
