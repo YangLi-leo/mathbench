@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let pSucc : ℕ → ℝ := fun N => ∑ x : Fin (N + 1) → Fin (2 ^ N + 1), if ((x 0).val = 1) ∧ (∀ i : Fin N, 0 < (x i.castSucc).val ∧ 0 < (x i.succ).val ∧ (x i.succ).val ≤ 2 * (x i.castSucc).val) ∧ ((Finset.univ.filter (fun i : Fin (N + 1) => N + 1 < (x i).val)).card ≤ 1) then ∏ i : Fin N, (1 : ℝ) / (2 * ((x i.castSucc).val : ℝ)) else 0; Filter.Tendsto pSucc Filter.atTop (nhds answer)",
+  "source": "2403f020a8d9b715893755b8dd95d5eb50343df32d96f5190659bfe4e8efd0b6",
+  "digest": "7addebf24b00369da21f07dcab70a12cda04cf80084e9d7028e2b66f847f8de5",
+  "status": "approved"
+}

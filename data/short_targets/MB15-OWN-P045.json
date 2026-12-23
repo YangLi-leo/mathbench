@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let Board : ℕ → (ℕ × ℕ) → Prop := fun n c => c.1 < n ∧ c.2 < n; let Edge : (ℕ × ℕ) → (ℕ × ℕ) → Prop := fun c d => (c.1 = d.1 ∧ Int.natAbs ((c.2 : ℤ) - (d.2 : ℤ)) = 1) ∨ (c.2 = d.2 ∧ Int.natAbs ((c.1 : ℤ) - (d.1 : ℤ)) = 1); let Consecutive : {m : ℕ} → Fin m → Fin m → Prop := fun {m} (i j : Fin m) => Int.natAbs (((i.val : ℕ) : ℤ) - ((j.val : ℕ) : ℤ)) = 1; let Allowed : ℕ → ℕ → Prop := fun n m => 0 < n ∧ 0 < m ∧ ∃ C : Fin m → ℕ × ℕ, (∀ i, Board n (C i)) ∧ Function.Injective C ∧ (∀ i j, i ≠ j → (Edge (C i) (C j) ↔ Consecutive i j)); let a : ℕ → ℕ := fun n => sSup {m : ℕ | Allowed n m}; answer = ∑ n ∈ Finset.range 42, a (n + 1)",
+  "source": "4e912da1ee822e8851be3d41e78d3d9cf399a1b1c4c4e070ac0ad4bc2886918c",
+  "digest": "790a621bd1e5f4329be5aba4cd43e9f7b92d16b27e4543d4570298d025c71649",
+  "status": "approved"
+}

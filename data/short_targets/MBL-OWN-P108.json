@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let L : ℝ := 13; let EI : ℝ := 600; let h : ℝ := 16 / 225; let q : ℝ := 12; ∃ c : ℝ, 0 < c ∧ c < L / 2 ∧ q * c ^ 4 = 72 * EI * h ∧ answer = q * (L - 2 * c) + 2 * (q * c / 3)",
+  "source": "0cf88a4ef20585c221c7122920cb3ee2b2edb788b4115818e42acba07d58b3f0",
+  "digest": "632f4141362329c04f56b2aa75992935917e06ea61f480e4c63aaac6703ef508",
+  "status": "approved"
+}

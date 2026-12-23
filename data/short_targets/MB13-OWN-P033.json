@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let P0 : Set ℂ := {z | ∃ i : Fin 8, z = Complex.exp ((2 * Real.pi * Complex.I / 8) * ((i.val : ℕ) : ℂ))}; let F (P : Set ℂ) : Set ℂ := {p | ∃ a b c d : ℂ, a ∈ P ∧ b ∈ P ∧ c ∈ P ∧ d ∈ P ∧ a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ ¬ Collinear ℝ {a, b, c, d} ∧ ∃ t u : ℝ, 0 < t ∧ t < 1 ∧ 0 < u ∧ u < 1 ∧ p = (1 - t) • a + t • b ∧ p = (1 - u) • c + u • d}; let P1 := F P0; let P2 := F P1; Set.Finite P0 ∧ P0.ncard = 8 ∧ Set.Finite P1 ∧ Set.Finite P2 ∧ P2.ncard = answer",
+  "source": "11775024df0dc49bd96c79a5480ec48ed233a693a2ac3ba4dc11c35f340109a1",
+  "digest": "18f34ace017a88ba9074705779b05fe5d23facd384c560f6d03416d403df77ce",
+  "status": "approved"
+}

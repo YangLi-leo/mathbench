@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let cell : Type := ℕ × ℕ; let valid (p : cell) : Prop := p.1 < 4242 ∧ p.2 < 4242; let outer (p : cell) : Prop := p.1 = 0 ∨ p.1 = 4241 ∨ p.2 = 0 ∨ p.2 = 4241; let adj (p q : cell) : Prop := (p.1 = q.1 ∧ (p.2 + 1 = q.2 ∨ q.2 + 1 = p.2)) ∨ (p.2 = q.2 ∧ (p.1 + 1 = q.1 ∨ q.1 + 1 = p.1)); let walk (w : cell → Prop) (n : ℕ) (p q : cell) : Prop := ∃ f : Fin (n + 1) → cell, f 0 = p ∧ f (Fin.last n) = q ∧ (∀ i : Fin (n + 1), valid (f i) ∧ ¬ w (f i)) ∧ (∀ i : Fin n, adj (f i.castSucc) (f i.succ)); ∃ w : cell → Prop, ∃ e x : cell, valid e ∧ ¬ w e ∧ outer e ∧ valid x ∧ ¬ w x ∧ outer x ∧ e ≠ x ∧ walk w answer e x ∧ (∀ n : ℕ, n < answer → ¬ walk w n e x) ∧ (∀ w' : cell → Prop, ∀ e' x' : cell, valid e' → ¬ w' e' → outer e' → valid x' → ¬ w' x' → outer x' → e' ≠ x' → (∃ n : ℕ, walk w' n e' x') → ∀ n : ℕ, walk w' n e' x' → answer ≤ n)",
+  "source": "5ab4cb7f3272b3a156024e5abc7ce9435e82dfca6e6696763454940739ab3165",
+  "digest": "c639cb81b6d6008936cd0b98d7ec55e4e4231bc7fb526fd64f46789e4fe804b1",
+  "status": "approved"
+}

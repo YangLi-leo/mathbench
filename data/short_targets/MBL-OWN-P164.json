@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = ∑ n ∈ Finset.Icc (1 : ℕ) 105714068317, ((Finset.Icc 1 n).filter (fun d => d ∣ n)).card",
+  "source": "e918be7199087f345b0a39f8f152df8af9c4ebb704582a4ae4a083f64c81e762",
+  "digest": "c2cdd72ceff06782b3f48853ad0386af93598ecb4ccb104b2b25037529267ef2",
+  "status": "approved"
+}

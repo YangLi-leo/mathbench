@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let A := EuclideanSpace ℝ (Fin 3); let μ : MeasureTheory.Measure A := (ENNReal.ofReal (4 * Real.pi / 3))⁻¹ • MeasureTheory.volume.restrict (Metric.closedBall (0 : A) 1); let ν : MeasureTheory.Measure (A × (A × (A × A))) := MeasureTheory.Measure.prod μ (MeasureTheory.Measure.prod μ (MeasureTheory.Measure.prod μ μ)); answer = (ν {x | let v : Fin 3 → A := ![x.2.1 - x.1, x.2.2.1 - x.1, x.2.2.2 - x.1]; (1 / 6 : ℝ) * |Matrix.det (Matrix.of fun i j => v i j)| ≥ 1 / 4}).toReal",
+  "source": "1f3a80591c005c8171726193ec1f91df88cbe32ca413784edfaa22843f1d6f16",
+  "digest": "17027a62dad1371297000440e7f49cd213e013122ee4be19923aa08eacda6fe8",
+  "status": "approved"
+}

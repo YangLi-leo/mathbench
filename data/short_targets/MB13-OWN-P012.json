@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "answer = ENNReal.toReal (MeasureTheory.volume {x : Fin 3 → EuclideanSpace ℝ (Fin 3) | (∀ i : Fin 3, 0 ≤ (x i) 0 ∧ (x i) 0 ≤ 10 ∧ 0 ≤ (x i) 1 ∧ (x i) 1 ≤ 4 ∧ 0 ≤ (x i) 2 ∧ (x i) 2 ≤ 4) ∧ (∀ i j : Fin 3, i ≠ j → 2 ≤ dist (x i) (x j))}) / ((10 * 4 * 4 : ℝ) ^ 3)",
+  "source": "d9316114621a18829b3bd5b58f29c76b2d23dcf0b4962e47376840c13f285292",
+  "digest": "3865608333e9b9c468bca15893adb08ff35e079f8107a92f6f5cb74ec3980032",
+  "status": "approved"
+}

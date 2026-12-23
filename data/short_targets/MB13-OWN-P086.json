@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let M := {m : Fin 3 × Fin 3 // ¬ (m.1.val = 1 ∧ m.2.val = 1)}; let d (m : M) : ℤ × ℤ := (((m.val.1.val : ℤ) - 1), ((m.val.2.val : ℤ) - 1)); let W (n : ℕ) : ℕ := (Finset.univ.filter (fun f : Fin n → M => (∑ i : Fin n, d (f i)) = 0)).card; let f (n : {n : ℕ // 1 ≤ n}) : ℝ := (W n.val : ℝ) / ((n.val : ℝ) * (12 : ℝ) ^ n.val); Summable f ∧ answer = ∑' n, f n",
+  "source": "eb188be9cd38c3e6dbd1f8416e6926960c5404c071b8c8d0f4937c87213c46fd",
+  "digest": "6cbd10f20f8c2c9b882f163d3cac284ae3c15985785c1078b2a763d04fc85113",
+  "status": "approved"
+}

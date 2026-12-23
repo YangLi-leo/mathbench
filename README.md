@@ -88,15 +88,19 @@ For a sequential batch, use the no-reference mode. The runner gives each item a 
 
 ### Review and revision
 
-A short answer starts with `PROOF:` followed by a nonempty argument and ends with `FINAL ANSWER:` and the answer on a separate final line. Each draft goes to a fresh reviewer. Short-answer reviews cover each blank-line-separated paragraph. Formal reviews cover each lemma, its dependencies and the final node. Both also check computations, completeness and the conclusion, including answer format.
+A short answer starts with `PROOF:` followed by a nonempty argument and ends with `FINAL ANSWER:` and the answer on a separate final line. Single and batch runs accept independent `--solver-session` and `--reviewer-session` options. Both default to `continue` within a problem. Use `fresh` to reset that role on each revision. A fresh solver receives the task, previous draft and feedback. Reviewers always receive the current draft and unresolved gap checklist. Short-answer reviews cover each blank-line-separated paragraph. Formal reviews cover each lemma, its dependencies and the final node. Both also check computations, completeness and the conclusion, including answer format.
 
-For each key inference the reviewer records `claim`, `status`, `evidence` and `issue`. A `GAP` returns the affected IDs and repair requests to the solver for a complete revision. Missing checks, empty evidence, inconsistent statuses and bare verdicts trigger one retry. A second invalid report stops the run. The harness derives `ACCEPT` only when every required check passes. The software validates coverage and structure. The reviewer remains responsible for the mathematical judgment.
+For each key inference the reviewer records `claim`, `status`, `evidence` and `issue`. A `GAP` returns the affected IDs and repair requests to the solver for a complete revision. The parser fixes common JSON punctuation and escape errors locally. A citation-only retry can replace missing quotes without changing verdicts. A malformed report with identifiable objections triggers revision and keeps earlier issues open. Other invalid reports get one retry and cannot authorize acceptance. The harness derives `ACCEPT` only when every required check passes. The software validates coverage and structure. The reviewer remains responsible for the mathematical judgment.
 
 Open issues from a review or final check are assigned separate IDs. To close each issue, the next reviewer must quote the revised proof and explain the repair. The checker never receives this ledger.\n\n### Independent final check
 
-Every new proof harness run uses a fresh checker session after short-answer review or successful Lean grading. Set `--checker` on a single run or batch to use a different model. The default is the solver model. The checker receives the original problem and final submission, including the Lean output when applicable. It sees no reference, hints, reviewer verdict or previous drafts.
+The proof harness requires both a reviewed natural-language proof and a Lean proof for every short answer. A reviewed statement in `data/short_targets/<id>.json` defines `MBTarget` without a reference answer. The harness converts the exact final line to a fixed `MBAnswer` and includes domain conditions in the theorem. The formalizer defaults to the solver model and can be selected with `--formalizer`. Only `PASS` after independent final review counts. `LEAN_TARGET_PENDING` and `LEAN_ANSWER_UNSUPPORTED` require further work. The standalone format checker does not certify correctness.
 
-The checker quotes the requested task, compares it with the submission, independently tests the decisive argument and checks coverage. The harness verifies that the quotation occurs in the statement. A mismatch or gap returns the draft for revision and all checks repeat. An incomplete statement yields `INVALID_PROBLEM`. An invalid report gets one retry and cannot authorize acceptance. `final<n>.json` records the audit, source hashes and verdict. Mathematical judgment remains model-based. Lean problems also require compiler acceptance.
+The current binder supports scalar numerals, arithmetic, nonnegative integer powers, real elementary functions and selected constants. Special functions such as polylogarithms and parameterized expressions need additional bindings. A compiled target still requires review against the original text.
+
+Every new proof harness run uses a fresh checker session after successful Lean grading. Set `--checker` on a single run or batch to use a different model. The default is the solver model. The checker receives the original problem and final submission, including the Lean output when applicable. It sees no reference, hints, reviewer verdict or previous drafts.
+
+The checker quotes the requested task, compares it with the submission, independently tests the decisive argument and checks coverage. The harness verifies that the quotation occurs in the statement. By default a final GAP returns the draft for revision and a fresh review. Add `--pause-after-final` to a single run or batch to stop after the first final report, including GAP or REVIEW_INCOMPLETE. The batch proceeds to the next item. Earlier review rounds can still request revisions. An incomplete statement yields `INVALID_PROBLEM`. `final<n>.json` records the audit, source hashes and verdict. Mathematical judgment remains model-based. Lean problems also require compiler acceptance.
 
 ### Formal proofs in Lean 4
 
@@ -304,17 +308,19 @@ python -m venv .venv
 
 短答题逐项复核通过后、证明题通过 Lean 验收后，系统调用独立检查员。单题与批量运行均可用 `--checker` 选择模型，用 `MB_CHECKER_BASE_URL` 和 `MB_CHECKER_API_KEY` 配置服务。默认沿用解题模型，另开会话，仅提供原题、终稿和适用的 Lean 提交。终审不读取参考解析、提示、旧稿和复核结论。
 
-检查员须引用原题要求，比较实际求解目标，独立核算关键步骤，检查遗漏和结论。程序核对引文是否出自题面，语义判断由模型完成。目标不符或证明有漏洞时，解题员修订后重新走完整验收。题面缺失时记录 `INVALID_PROBLEM`。终审记录保存在 `final<n>.json`，包含题面与提交内容的摘要。新增调用计入原有时间、轮次和用量统计。
+检查员须引用原题要求，比较实际求解目标，独立核算关键步骤，检查遗漏和结论。程序核对引文是否出自题面，语义判断由模型完成。默认终审发现漏洞时自动退修并重新验收。单题或批量命令加 `--pause-after-final` 后，每题只终审一轮，通过即结束，发现漏洞以 GAP 暂停，报告无法校验以 REVIEW_INCOMPLETE 暂停。其他题目继续运行。终审前的普通复核仍可退修。题面缺失时记录 `INVALID_PROBLEM`。终审记录保存在 `final<n>.json`，包含题面与提交内容的摘要。新增调用计入原有时间、轮次和用量统计。
 
 ### 逐项复核（短答题与 Lean 证明题共用）
 
-`scripts/proof/harness.py` 为每稿启动独立复核会话。复核员读取原题和完整提交稿。有解析时先读参考解析，无解析时独立核查。
+`scripts/proof/harness.py` 默认让解题员与复核员分别延续各自的对话。单题和批量均可用 `--solver-session fresh` 或 `--reviewer-session fresh` 分别关闭跨稿会话，改用 `continue` 可开启。新会话仍传递上一稿和反馈给解题员，历史 GAP 仍须逐条核销。复核员读取原题和完整提交稿。有解析时先读参考解析，无解析时独立核查。
 
 - 短答题按证明正文的空行分段，依次编号 P1、P2 等。Lean 题按蓝图中的每个引理 ID 检查命题、证明与依赖，另查最终节点是否覆盖全部引理。
 - 两类题都单独检查计算、逻辑完整性、结论与格式。涉及穷举时应核查搜索范围、遗漏和重复计数。部分搜索结果不能证明完备性。
 - 一个段落或引理包含多次关键推导时，复核员应逐项列出。每项记录断言 `claim`、结论 `status`、可核查的数学依据 `evidence` 和漏洞或修订建议 `issue`。
 
 程序要求每个指定目标都有检查记录。只有所有记录均为 `PASS`、依据非空且无遗留问题，程序才生成 `ACCEPT`。任一 `GAP` 会将对应编号与修订建议退回解题员，修订稿重新完整复核。漏项、重复键、空依据、状态矛盾或只返回 `ACCEPT` 时，复核员有一次重新提交机会，仍不合规就停止验收。
+
+引文允许等价的 LaTeX 定界符和空白差异。历史漏洞可以用 `P2: 原文片段` 定位，段号和引文必须同时匹配本稿。程序先在本地修复常见 JSON 标点和转义错误。缺失引文时只请求补引文，不能改写数学判断。格式不完整但能识别出 GAP 时保留异议、继续退修，历史漏洞不予核销。仅凭残缺报告不能通过。原始回复保留，报告中的 `syntax_repairs`、`citation_locations` 和 `citation_patch` 分别记录语法修复、引文位置和补引文件。
 
 每稿的 `check<n>.json` 保存目标、逐项记录、稿件摘要（SHA-256）与汇总结论。原始答复见 `check<n>.md`，重试答复见 `check<n>_retry.md`。程序核验记录的结构和覆盖范围，数学依据的正确性及段内步骤是否列全仍依赖复核员判断。
 
@@ -391,7 +397,7 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 1. 解题员只看到题面、通用规则、证明要求和工具说明。有解析组向提示员和复核员提供解析。无解析组不读取、不保存解析，提示员只依据题面和近期解题记录判断。
 2. 短答与形式化题共用以上提示判定。每份草稿单独累积证据。
 3. PROOF: 后可用空格或换行连接非空证明。最后一行仍须单独写 FINAL ANSWER: 和答案。
-4. 独立复核员依据题目和提交稿检查证明，有解析组额外提供参考解析。GAP 携带修订建议，解题员据此重写完整证明，重新独立复核。仅在逐项复核、格式检查和独立终审全部通过时接受。模型认可不等同于形式化验证。
+4. 独立复核员依据题目和提交稿检查证明，有解析组额外提供参考解析。GAP 携带修订建议，解题员据此重写完整证明，再次复核。仅在逐项复核、格式检查和独立终审全部通过时接受。模型认可不等同于形式化验证。
 5. 每次运行共享 7200 秒和 300 次解题、复核及形式化请求，提示检查单独计次。单次输出上限为 64000 tokens，提示检查为 8192。网络请求与工具退出可能延迟实际结束。状态保存在 `runs/proof/<实验名>/status.json`，统计保存在同目录 `stats.json`。
 
 ## 计算工具与断点
@@ -427,3 +433,7 @@ formalizer 仍是独立模型和独立会话，只接收原题、复核稿、已
 感谢 [MathBench](https://mathbench.ai/) 团队和命题者提供最初的题库。MathBench 将精确求值与形式化证明结合的评测思路，启发了本项目的两条解题流程。本仓库独立实现了解题、复核与命题工具。
 
 [初始题库](data/items.json)、通用指令和答案承诺哈希来自 [MathBench](https://mathbench.ai/)，依照 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 整理为 JSON，保留逐题来源链接并从页面恢复部分 LaTeX 公式。哈希用于后续核验，仓库不附答案、参考解析、基线分数或实验结果。
+
+### 解答题验收
+
+解答题必须提交完整自然语言证明，逐段复核通过后，将最终答案绑定到预先翻译的 Lean 命题，再交给形式化员证明。Lean 编译、公理检查和独立终审全部通过才记为 PASS。缺少合格译题或无法转换答案时保留待处理状态。历史成绩不追溯修改。

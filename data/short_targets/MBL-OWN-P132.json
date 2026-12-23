@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let m : ℕ := 1068951135233; let f : ℕ → ℕ := fun n => Nat.fib n % m; answer ≠ 0 ∧ (∀ n : ℕ, f (n + answer) = f n) ∧ ∀ k : ℕ, 0 < k → k < answer → ¬ (∀ n : ℕ, f (n + k) = f n)",
+  "source": "2592c821919e6fa0c2cc627b1a416f6659d6d5262c83a0e841cc2fc613bdd1af",
+  "digest": "db7b1c1b19d6e31eed82868072c00bb2ff44aac73c46f0f54815165ab567a0a6",
+  "status": "approved"
+}

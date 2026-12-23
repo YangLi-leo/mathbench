@@ -1,0 +1,7 @@
+{
+  "type": "ℚ",
+  "predicate": "∃ p q : ℕ, 0 < p ∧ 0 < q ∧ Nat.Coprime p q ∧ (((p : ℚ) / (q : ℚ)) = (∑ k ∈ Finset.range 4243, (1 : ℚ) / ((Nat.fib (3 ^ k) : ℕ) : ℚ))) ∧ (answer = ((Nat.fib (3 ^ 4242) : ℕ) : ℚ) / (q : ℚ))",
+  "source": "de641bddb7c4914a7b8d961f8dac145d550f8353d8cbe0c055648296fe23f218",
+  "digest": "fa1a666fb82006b927f4e3505dfd3f46b328a7b2a807c6ea1449b333e1b53170",
+  "status": "approved"
+}

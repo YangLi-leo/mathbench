@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let S : Set (Polynomial (ZMod 5)) := {p | p.Monic ∧ Irreducible p ∧ p.natDegree = 38}; answer = S.ncard",
+  "source": "37717f6fd4d9421bb2f4390cefef51132abb155d1d1215193e3b73fd151d8452",
+  "digest": "1fc3f3ad812ac193059a579157ba18e3fa4098d997191302144a7f954f9cf8ef",
+  "status": "approved"
+}

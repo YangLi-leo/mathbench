@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let enc : ℕ → ℕ := fun n => List.foldl (fun acc b => acc * 256 + b) 0 (List.map (fun d : ℕ => d + 48) (List.reverse (if n = 0 then [0] else Nat.digits 10 n))); let x1 : ℕ := enc answer; let x2 : ℕ := enc x1; let x3 : ℕ := enc x2; let x4 : ℕ := enc x3; let x5 : ℕ := enc x4; let x6 : ℕ := enc x5; let x7 : ℕ := enc x6; let x8 : ℕ := enc x7; let x9 : ℕ := enc x8; let x10 : ℕ := enc x9; let x11 : ℕ := enc x10; let x12 : ℕ := enc x11; 0 < answer ∧ 10 ^ 39 ≤ answer ∧ answer < 10 ^ 40 ∧ (10 : ℤ) ^ 60 ∣ (Int.ofNat x12 - (751692814690658392854328214042293343350135357489235629781044 : ℤ))",
+  "source": "1bd5154d3e11c9555799aab8535b208ecb7a4a42452e7c71b35e2cc24742df57",
+  "digest": "3e77e3e2c5347bbf05372b79e91bdfd6614d70ce20ef44d7d60e65ca33cda6be",
+  "status": "approved"
+}

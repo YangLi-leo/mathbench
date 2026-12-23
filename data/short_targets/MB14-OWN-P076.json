@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let star : Polynomial ℝ → Polynomial ℝ := fun p => ∑ k : Fin 4, Polynomial.C (p.coeff k.val * (-1 : ℝ) ^ k.val) * (Polynomial.X - 1) ^ (Fin.rev k).val; let h : Polynomial ℝ := (Polynomial.X + 1) * (2 * Polynomial.X - 1) * (Polynomial.X - 2); ∃ s : Finset (Polynomial ℝ × Polynomial ℝ), answer = s.card ∧ ∀ z : Polynomial ℝ × Polynomial ℝ, (z ∈ s ↔ (z.1.natDegree ≤ 3 ∧ z.2.natDegree ≤ 3 ∧ star z.1 ≠ z.1 ∧ star z.2 ≠ z.2 ∧ z.1 ^ 7 + (star z.1) ^ 7 + (star (star z.1)) ^ 7 + z.2 ^ 7 + (star z.2) ^ 7 + (star (star z.2)) ^ 7 = h ^ 7))",
+  "source": "cca1066e338ac791566564d3386df22fedf9a28fa2a4cf27a968bdb5393b18fb",
+  "digest": "a6cb0dac158ca09d0f0730b47db6325fa8377726cc5b48976a642599eb6fa493",
+  "status": "approved"
+}

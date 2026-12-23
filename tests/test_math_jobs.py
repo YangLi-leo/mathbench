@@ -199,7 +199,7 @@ class Tools(unittest.TestCase):
             reviewer.complete.side_effect = lambda **kw: dict(text=report(kw["messages"][0]["content"]))
             run = harness.Run(self.d, "Compute 6 times 7", solver, Mock(model_id="test"), reviewer)
             result = run.evaluate("?", None)
-            self.assertEqual(result["verdict"], "ACCEPT")
+            self.assertEqual(result["verdict"], "LEAN_TARGET_PENDING")
             for agent in (solver, reviewer):
                 self.assertEqual(
                     {t["name"] for t in agent.complete.call_args.kwargs["tools"]},
@@ -224,7 +224,7 @@ class Tools(unittest.TestCase):
         reviewer.complete.side_effect = lambda **kw: dict(text=report(kw["messages"][0]["content"]))
         runner = harness.Run(self.d, "Compute 6 times 7", solver, Mock(model_id="test"), reviewer)
         result = runner.evaluate("?", None)
-        self.assertEqual(result["verdict"], "ACCEPT")
+        self.assertEqual(result["verdict"], "LEAN_TARGET_PENDING")
         self.assertIn("42", (self.d / "draft1-1-0.result").read_text())
         self.assertEqual(runner.stats.data["tools"]["by_outcome"]["ok"]["calls"], 1)
 

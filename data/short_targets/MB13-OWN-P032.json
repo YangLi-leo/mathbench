@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let p : ℤ := (2 : ℤ) ^ 127 - 1; answer = ({q : ℤ × ℤ | 0 ≤ q.1 ∧ q.1 < p ∧ 0 ≤ q.2 ∧ q.2 < p ∧ p ∣ (q.2 ^ 2 - (8 * q.1 ^ 6 - 56 * q.1 ^ 5 + 128 * q.1 ^ 4 - 112 * q.1 ^ 3 + 53 * q.1 ^ 2 - 14 * q.1 + 1))} : Set (ℤ × ℤ)).ncard",
+  "source": "5d1398b7f6ae7bb5e5b9e751d96abedc05c5b8c5fdd503ac1f6e497486575375",
+  "digest": "403e87b5b4120c31fd059f81a2eccd9c11ee2a808cfedec02a3e86d83862494f",
+  "status": "approved"
+}

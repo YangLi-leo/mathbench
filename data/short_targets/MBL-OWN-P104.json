@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = Set.ncard {p : ℕ →₀ ℕ | (∀ i : ℕ, p i = 0 ∨ p i = 1 ∨ p i = 2) ∧ (∑ i ∈ p.support, p i * 2 ^ i) = 365178297908256986}",
+  "source": "43761ecd3c2ac70f3ab65f76f8687ba1d9a349e1865df55eeb5367bd279e1397",
+  "digest": "8dede445f1c941c658a45fb41c9279b88b569320db5a9eb22894c31f75c88d2e",
+  "status": "approved"
+}

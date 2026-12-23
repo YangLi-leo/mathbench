@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = Fintype.card {p : Equiv.Perm (Fin 24) // ∀ i : Fin 24, p i ≠ i ∧ p (p i) ≠ i}",
+  "source": "de6e0ddbe6ca459271c16b538d60d3fff669d2618f9ee78efb0e0bb3bf902b8a",
+  "digest": "91c7cab75e1e925c9cf66d5d014e11a9a6bd245ea9807b0400aefbf64db7b15b",
+  "status": "approved"
+}

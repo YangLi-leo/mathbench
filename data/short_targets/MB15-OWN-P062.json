@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let f : ℝ → ℝ := fun t => Real.sqrt ((Real.cos t) ^ 2 + (2 * Real.cos (Real.sqrt 42 * t)) ^ 2 + 1); Filter.Tendsto (fun T : ℝ => (1 / T) * ∫ t in (0 : ℝ)..T, f t) Filter.atTop (nhds answer)",
+  "source": "a6313dafce72ff9f038ea7561ede31246819a720b9247bf18fbe0defb7f05daa",
+  "digest": "4bc5836a7c8ff06318304fcb292786289fd5e79048eb9fac4d19e6e83ad7655b",
+  "status": "approved"
+}

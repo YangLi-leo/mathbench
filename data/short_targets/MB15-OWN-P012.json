@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "0 < answer ∧ answer = (let V : Type := Fin 5 × Fin 5; let E : Type := (Fin 5 × Fin 4) ⊕ (Fin 4 × Fin 5); let endpoints : E → V × V := fun e => match e with | Sum.inl (i, j) => ((i, j.castSucc), (i, j.succ)) | Sum.inr (i, j) => ((i.castSucc, j), (i.succ, j)); Fintype.card {o : Fin 65 ≃ (V ⊕ E) // ∀ e : E, o.symm (Sum.inr e) > o.symm (Sum.inl (endpoints e).1) ∧ o.symm (Sum.inr e) > o.symm (Sum.inl (endpoints e).2)})",
+  "source": "acb2c45eaf03a1c929492c907d01342336630159218fb176ca22cde8382deed3",
+  "digest": "ebcf36aeb74b44833c2e62dee701b95ecb142d31702e882231ea7ffdcd487f84",
+  "status": "approved"
+}

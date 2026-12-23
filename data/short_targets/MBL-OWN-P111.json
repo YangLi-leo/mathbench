@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let N : ℕ := 800703033305057; let φ : ℝ := (1 + Real.sqrt 5) / 2; answer = ((Finset.range (N + 1)).filter (fun n : ℕ => Nat.floor ((n : ℝ) * φ) + n ≤ N)).card",
+  "source": "3578a3a6a45ea50b9c35e2ef5294d4c8e23180a02fcd5649b4a1ce6335e6c46c",
+  "digest": "472e16c666e621ede59f97dd49f1a921c5e43139d1ba600e8cca6b2f7e54f4cf",
+  "status": "approved"
+}

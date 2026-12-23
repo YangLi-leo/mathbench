@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let r : PNat → Set ℝ := fun n => {x : ℝ | (((n : ℕ) : ℝ) ^ 2) * Real.sin (((n : ℕ) : ℝ) * x) = x ^ 2 * (120409 + 32825 * Real.cos x - 9016 * Real.cos (Real.sqrt 2 * x) + 32200 * Real.cos x * Real.cos (Real.sqrt 2 * x))}; ∃ S : PNat → ℝ, (∀ n : PNat, ∃ F : Finset ℝ, (∀ x : ℝ, x ∈ F ↔ x ∈ r n) ∧ S n = ∑ x ∈ F, x ^ 2) ∧ (∀ ε : ℝ, 0 < ε → ∃ N : PNat, ∀ n : PNat, N ≤ n → |S n / (((n : ℕ) : ℝ) ^ 4) - answer| < ε)",
+  "source": "bb0964e250c25e0314443a5902e1ad9a31c1b33257dc7af67d84a291fcd5c4d9",
+  "digest": "6a1fd9e671a971a8b6190e4089c49926857dd42800a54529006566242f21d6d9",
+  "status": "approved"
+}

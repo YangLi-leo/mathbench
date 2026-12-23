@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let f : ℕ → ℝ := fun n => (∑ k ∈ Finset.Icc 1 (n + 1), (1 : ℝ) / (k : ℝ)^3)^2 / (n + 1 : ℝ)^5; Summable f ∧ answer = ∑' n : ℕ, f n",
+  "source": "62224b36ce35dd19e589d1c6615135c657dc7509267c802ed29455e3baf29710",
+  "digest": "bca5028cdfc955fb1052dbda6449f820060ebd3daca7635d28a55d7304c0d21a",
+  "status": "approved"
+}

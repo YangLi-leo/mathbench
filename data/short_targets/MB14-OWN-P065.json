@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let S : Set (ℝ × ℝ × ℝ × ℝ) := {x | ∃ u v r : ℝ, 0 ≤ r ∧ x.1 * x.2.2.2 - x.2.1 * x.2.2.1 ≠ 0 ∧ (x.1 - u)^2 + (x.2.1 - v)^2 = r^2 ∧ (x.2.2.1 - u)^2 + (x.2.2.2 - v)^2 = r^2 ∧ ((-x.1 - x.2.2.1) - u)^2 + ((-x.2.1 - x.2.2.2) - v)^2 = r^2 ∧ Real.sqrt (u^2 + v^2) + r ≤ 1}; let A : (ℝ × ℝ × ℝ × ℝ) → ℝ := fun x => (3 / 2 : ℝ) * |x.1 * x.2.2.2 - x.2.1 * x.2.2.1|; IntegrableOn A S volume ∧ (volume S).toReal ≠ 0 ∧ answer = (∫ x in S, A x ∂volume) / (volume S).toReal",
+  "source": "deb166c9c5acded1ce00756b8e74a5f87f1f7734c16215fa608ca62251e07311",
+  "digest": "85ebfab79f14c51de64de73ae72e8d197a56f376bcb81cd7313d9cc602967afa",
+  "status": "approved"
+}

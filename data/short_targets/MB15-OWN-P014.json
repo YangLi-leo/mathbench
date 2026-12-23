@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "letI : ∀ p : Prop, Decidable p := Classical.propDecidable; let f : ℕ → ℕ := fun n => if h : ∃ k : ℕ, 1 ≤ k ∧ ∃ p : Fin k → ℕ, (∀ i, Nat.Prime (p i)) ∧ n = ∑ i : Fin k, (p i) ^ 2 then Nat.find h else 0; let avg : ℕ → ℝ := fun N => if N = 0 then 0 else (∑ n ∈ Finset.Icc 1 N, (f n : ℝ)) / (N : ℝ); ∃ α β : ℝ, answer = β ∧ Filter.Tendsto (fun N : ℕ => (avg N - α) * (Real.log (N : ℝ)) ^ 2 + β) Filter.atTop (nhds 0)",
+  "source": "f93623a8decc079755c6a824de0d2dc8ee9f6d69e5d4dc38d687f2619fade2b1",
+  "digest": "86a8ee7b957badb0898ca81834c65ecee6e865bce05524284204725c16e11033",
+  "status": "approved"
+}

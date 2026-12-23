@@ -83,3 +83,42 @@ class ChecklistTests(unittest.TestCase):
         record, verdict = review.validate(json.dumps(checks), ids, draft)
         self.assertTrue(verdict.startswith("GAP"))
         self.assertEqual(review.pending_gaps(record, "check18"), {last: issues[last]})
+
+    def test_equivalent_delimiters_preserve_math(self):
+        row = dict(original_quote=r"Find \(\lim x\) now.", target="limit",
+                   submission_target="limit", status="MATCH")
+        review.validate_grounding(row, r"Find $\lim x$ now.")
+        self.assertEqual(review.normalize(r"\[x^2\]"), "$$x^2$$")
+        with self.assertRaises(ValueError):
+            review.validate_grounding(row, r"Find $\lim -x$ now.")
+
+    def test_paragraph_citation(self):
+        draft = "PROOF:\nFirst argument.\n\nSecond argument."
+        self.assertEqual(review.locate("P2: Second argument.", draft), "P2")
+        self.assertIsNone(review.locate("P1: Second argument.", draft))
+        self.assertIsNone(review.locate("P2", draft))
+
+    def test_syntax_only_repair(self):
+        broken = r'{"claim":"\"quoted,\"" text with \int", "status":"GAP",}'
+        obj, repairs = review.decode(broken)
+        self.assertEqual(obj, {"claim":r'"quoted," text with \int', "status":"GAP"})
+        self.assertEqual(len(repairs), 3)
+        with self.assertRaises(ValueError):
+            review.decode('{"status":"GAP","status":"PASS"}')
+
+    def test_recover_gap_from_broken_envelope(self):
+        row = dict(claim="term", evidence="divergence", status="GAP", issue="fix tail")
+        raw = '{"P1":[' + json.dumps(row) + '], "P2": ???'
+        audit, verdict = review.recover_rejections(raw, {"P1":"abc"}, "draft", None, "syntax")
+        self.assertTrue(audit["incomplete"])
+        self.assertEqual(audit["verdict"], "GAP")
+        self.assertIn("fix tail", verdict)
+        self.assertIsNone(review.recover_rejections("ACCEPT", {}, "", None, "syntax"))
+
+    def test_patch_only_allowed_fields(self):
+        raw = report(problem="Other question.")
+        req = review.citation_request(raw, "proof", "What is six times seven?")
+        with self.assertRaises(ValueError):
+            review.patch_citations(raw, req, '{"question":"anything","status":"PASS"}')
+        with self.assertRaises(ValueError):
+            review.patch_citations(raw, req, '{"question":null}')

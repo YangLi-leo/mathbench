@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = Set.ncard {p : ℤ × ℤ | p.1 ^ 2 + p.2 ^ 2 = 148924679784834014690256}",
+  "source": "d5b2d22a5e76449a4019555cc7d2e3310cc6238835cfe3be77d56aaecff1de3d",
+  "digest": "e981adb1a2ec21e642ad14bd29317645942faba4cf46402ba74cf817f4146363",
+  "status": "approved"
+}

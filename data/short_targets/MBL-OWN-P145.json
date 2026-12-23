@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "Tendsto (fun n : ℕ => let N : ℕ := 2 * (n + 1); let step : (Fin N → Bool) → ℕ → ℤ := fun p k => if h : k < N then (if p ⟨k, h⟩ then (1 : ℤ) else -1) else 0; let height : (Fin N → Bool) → Fin (N + 1) → ℤ := fun p t => ∑ k ∈ Finset.range t.val, step p k; let paths : Finset (Fin N → Bool) := Finset.univ.filter (fun p => (∀ t : Fin (N + 1), 0 ≤ height p t) ∧ (∑ k ∈ Finset.range N, step p k) = 0); let total : ℚ := ∑ p ∈ paths, ∑ i : Fin (N + 1), ∑ j : Fin (N + 1), ∑ k : Fin (N + 1), (((height p i + height p j + height p k : ℤ) : ℚ) / 3) ^ 2; let expectation : ℚ := if hpaths : 0 < paths.card then total / ((paths.card : ℚ) * ((N + 1 : ℕ) : ℚ) ^ 3) else 0; (expectation / ((n + 1 : ℕ) : ℚ) : ℝ)) atTop (nhds answer)",
+  "source": "2664da926e79eb929500aa04853766efb3668451171ca5f6308ea3c6bc6e2f3c",
+  "digest": "910b93e79a1dbe072bb6e39188b613558a09d88ee6501ad546700651dd3fe605",
+  "status": "approved"
+}

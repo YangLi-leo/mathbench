@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let S := {n : ℕ // 1 ≤ n ∧ n ≤ 10}; answer = Set.ncard {f : S → S | ∀ x : S, f (f x) = f x}",
+  "source": "3b9976f49f28ddae2942c5c30ee02237e0035899a774f05ae89ade149613ba3d",
+  "digest": "1341f6d9f878276bccbc30607c9570a73f59062a241224c96dcbd5f34ce28979",
+  "status": "approved"
+}

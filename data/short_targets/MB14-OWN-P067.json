@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let board : Finset (ℕ × ℕ) := Finset.product (Finset.Icc 1 19) (Finset.Icc 1 19); let adj : ℕ × ℕ → ℕ × ℕ → Prop := fun p q => (p.1 = q.1 ∧ (q.2 = p.2 + 1 ∨ p.2 = q.2 + 1)) ∨ (p.2 = q.2 ∧ (q.1 = p.1 + 1 ∨ p.1 = q.1 + 1)); let Walk : Finset (ℕ × ℕ) → ℕ → Prop := fun H n => ∃ f : Fin (n + 1) → ℕ × ℕ, f 0 = (1, 1) ∧ f (Fin.last n) = (10, 10) ∧ (∀ i : Fin n, adj (f (i.castSucc)) (f (i.succ))) ∧ (∀ i : Fin (n + 1), f i ∈ board ∧ f i ∉ H); let Good : Finset (ℕ × ℕ) → Prop := fun H => H ⊆ board ∧ (1, 1) ∉ H ∧ (10, 10) ∉ H ∧ (∃ n : ℕ, Walk H n) ∧ (∀ n : ℕ, n ≤ 200 → ¬ Walk H n); ∃ H : Finset (ℕ × ℕ), Good H ∧ H.card = answer ∧ ∀ K : Finset (ℕ × ℕ), Good K → answer ≤ K.card",
+  "source": "fc711cfd6ed4a1c127f72ba89507af6aaa1459844ec923d5ebd4c25927c10329",
+  "digest": "fc31a044dd794d47feef2c4dcd09b1a9709ab3feffb521698159c2c4cf7566c1",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let square : ℝ → Set (ℝ × ℝ) := fun θ => {p | |p.1 * Real.cos θ + p.2 * Real.sin θ| ≤ 1 ∧ |p.2 * Real.cos θ - p.1 * Real.sin θ| ≤ 1}; let μ : Measure (Fin 9 → ℝ) := Measure.pi (fun _ : Fin 9 => (volume : Measure ℝ).restrict (Set.Ico 0 (2 * Real.pi))); let f : (Fin 9 → ℝ) → ℝ := fun θ => (volume (⋂ i : Fin 9, square (θ i))).toReal ^ 4; Integrable f μ ∧ answer = ((2 * Real.pi) ^ 9)⁻¹ * ∫ θ, f θ ∂μ",
+  "source": "d05948bbb4d69e41f1fd5edd471af7ab41dbfdc04b6d8a2c85e6a21fe3b5ae84",
+  "digest": "882c4baecc2f647fc379b5827e3bcb5e394a7396c0eb3961efdf492f07621103",
+  "status": "approved"
+}

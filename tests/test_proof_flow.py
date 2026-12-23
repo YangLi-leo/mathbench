@@ -92,11 +92,11 @@ def api_response(text="", *, tool_calls=None, usage=None, reasoning=None, stop_r
 
 
 def approved(client, messages):
-    return report(messages[0]["content"])
+    return report(messages[-1]["content"])
 
 
 def rejected(issue):
-    return lambda client, messages: report(messages[0]["content"], issue)
+    return lambda client, messages: report(messages[-1]["content"], issue)
 
 
 class FakeClient:
@@ -172,6 +172,12 @@ def evaluate_mocked(run, task, reference, item=None, formalizer=None,
             return_value="LEAN INSTRUCTION\n\nThe final theorem must commit to one side.",
         ),
     ]
+    if item is None and formalizer is None:
+        item = SHORT_ITEM
+        formalizer = FakeClient("formalizer", "lean", ["mock Lean proof"] * 3)
+        patches.append(mock.patch.object(harness.short_target, "load",
+                                         return_value={"type": "ℕ", "predicate": "answer = 6 * 7"}))
+        grade_side_effect = lambda *a, **k: dict(score=1, verdict="pass", checks={}, errors=[], notes=[])
     if grade_side_effect is not None:
         patches.append(mock.patch.object(harness.grade, "grade_lean", side_effect=grade_side_effect))
     if search_func is not None:
@@ -181,6 +187,25 @@ def evaluate_mocked(run, task, reference, item=None, formalizer=None,
         for p in patches:
             stack.enter_context(p)
         return run.evaluate(task, reference, item=item, formalizer=formalizer)
+
+
+class AnswerBindingTests(unittest.TestCase):
+    def test_exact_goal_and_domains(self):
+        row = {"type": "ℝ", "predicate": "answer = 2"}
+        bound = harness.short_target.bind(SHORT_ITEM, row, "sqrt(4)/1")
+        self.assertIn("Real.sqrt", harness.leanenv.header_for(bound))
+        goal = harness.leanenv.theorem_decl(bound)
+        for clause in ("0 ≤", "≠ 0", "MBTarget MBAnswer"):
+            self.assertIn(clause, goal)
+
+    def test_invalid_answer_cannot_redefine_goal(self):
+        for expr in ("MBTarget", "by sorry", "4 # answer", "4.0", "f(4)", "6//2"):
+            with self.assertRaises(ValueError):
+                harness.short_target.bind(SHORT_ITEM, {"type": "ℕ"}, expr)
+
+    def test_no_target_without_answer(self):
+        with self.assertRaises(ValueError):
+            harness.short_target.header({"type": "ℕ", "predicate": "True"})
 
 
 class BlueprintTests(unittest.TestCase):
@@ -597,14 +622,14 @@ class HarnessFlowTests(unittest.TestCase):
             referee_replies=["ACCEPT", approved],
         )
         result = evaluate_mocked(run, "Compute it.", None, None, None)
-        self.assertEqual(result["verdict"], "ACCEPT")
+        self.assertEqual(result["verdict"], "PASS")
         self.assertEqual(len(referee.calls), 2)
         self.assertEqual(len(solver.calls), 1)
         audit = json.loads((run.d / "check1.json").read_text(encoding="utf8"))
         self.assertEqual(audit["source"], "check1_retry.md")
         self.assertEqual(audit["checks"]["P1"][0]["status"], "PASS")
 
-    def test_final_checker_blind_revision(self):
+    def test_default_final_gap_revises(self):
         run, solver, reviewer, _, _ = make_run(
             self.tmp.name, problem="Compute six times seven.",
             solver_replies=["PROOF: First attempt.\nFINAL ANSWER: 41",
@@ -612,29 +637,68 @@ class HarnessFlowTests(unittest.TestCase):
             referee_replies=[approved, approved])
         run.checker = FakeClient("checker", "separate", [rejected("recompute product"), approved])
         result = evaluate_mocked(run, "Compute six times seven.", "PRIVATE_REFERENCE")
-        self.assertEqual((result["verdict"], result["draft"]), ("ACCEPT", 2))
+        self.assertEqual((result["verdict"], result["draft"]), ("PASS", 2))
+        self.assertIn("recompute product", solver.calls[1]["messages"][-1]["content"])
         self.assertEqual(len(reviewer.calls), 2)
         self.assertEqual(len(run.checker.calls), 2)
-        self.assertIn("recompute product", solver.calls[1]["messages"][0]["content"])
-        for call in run.checker.calls:
-            self.assertEqual(len(call["messages"]), 1)
-            self.assertNotIn("PRIVATE_REFERENCE", str(call))
-        self.assertNotIn("First attempt", str(run.checker.calls[1]))
-        for n, verdict in [(1,"GAP"), (2,"ACCEPT")]:
-            rec = json.loads((run.d / f"final{n}.json").read_bytes())
-            self.assertEqual(rec["verdict"], verdict)
-            self.assertIn("question_grounding", rec)
-            self.assertIn("verification", rec["checks"])
+
+    def test_final_checker_gap_pauses_without_revision(self):
+        run, solver, reviewer, _, _ = make_run(
+            self.tmp.name, problem="Compute six times seven.",
+            solver_replies=["PROOF: First attempt.\nFINAL ANSWER: 41",
+                            "PROOF: Corrected.\nFINAL ANSWER: 42"],
+            referee_replies=[approved, approved])
+        run.pause_after_final = True
+        run.checker = FakeClient("checker", "separate", [rejected("recompute product"), approved])
+        result = evaluate_mocked(run, "Compute six times seven.", "PRIVATE_REFERENCE")
+        self.assertEqual((result["verdict"], result["draft"]), ("GAP", 1))
+        self.assertTrue(result["paused"])
+        for agent in (solver, reviewer, run.checker):
+            self.assertEqual(len(agent.calls), 1)
+        self.assertNotIn("PRIVATE_REFERENCE", str(run.checker.calls))
+        self.assertEqual(len(run.checker.calls[0]["messages"]), 1)
+        rec = json.loads((run.d / result["report"]).read_bytes())
+        self.assertEqual(rec["verdict"], "GAP")
+        self.assertIn("recompute product", rec["pending_gaps"].values())
+        self.assertIn("question_grounding", rec)
+        self.assertIn("verification", rec["checks"])
+
+    def test_citation_retry_preserves_review_and_does_not_send_reference(self):
+        run, _, reviewer, _, _ = make_run(
+            self.tmp.name, problem="What is six times seven?",
+            solver_replies=["PROOF: Direct calculation.\nFINAL ANSWER: 42"],
+            referee_replies=[report(problem="Wrong quote."), '{"question":"What is six times seven?"}'])
+        result = evaluate_mocked(run, "What is six times seven?", "PRIVATE_REFERENCE")
+        self.assertEqual(result["verdict"], "PASS")
+        repair = reviewer.calls[1]["messages"][-1]["content"]
+        self.assertIn("Repair citations only", repair)
+        self.assertNotIn("PRIVATE_REFERENCE", repair)
+        rec = json.loads((run.d / "check1.json").read_bytes())
+        self.assertEqual(rec["source"], "check1.md")
+        self.assertEqual(rec["citation_patch"], "check1_retry.md")
+
+    def test_prior_objection_survives_unrelated_quote_failure(self):
+        run, *_ = make_run(self.tmp.name, solver_replies=[],
+                          referee_replies=[report(problem="Wrong quote.", issue="fix tail")])
+        run.pending_gaps = {"prior:old":"justify convergence"}
+        verdict = run._review(2, "audit", "PROOF: Direct calculation.\nFINAL ANSWER: 42")
+        self.assertIn("fix tail", verdict)
+        self.assertIn("prior:old", run.pending_gaps)
+        self.assertIn("fix tail", run.pending_gaps.values())
+        self.assertTrue(json.loads((run.d / "check2.json").read_bytes())["incomplete"])
 
     def test_bare_checker_accept_cannot_pass(self):
         run, *_ = make_run(self.tmp.name, solver_replies=["PROOF: Compute.\nFINAL ANSWER: 42"],
                            referee_replies=[approved])
+        run.pause_after_final = True
         run.checker = FakeClient("checker", "separate", ["ACCEPT", "ACCEPT"])
-        with self.assertRaisesRegex(ValueError, "Invalid review checklist"):
-            evaluate_mocked(run, "Compute.", None)
-        self.assertFalse((run.d / "final1.json").exists())
+        result = evaluate_mocked(run, "Compute.", None)
+        self.assertEqual(result["verdict"], "REVIEW_INCOMPLETE")
+        self.assertTrue(result["paused"])
+        self.assertEqual(len(run.checker.calls), 1)
+        self.assertTrue(json.loads((run.d / result["report"]).read_bytes())["incomplete"])
 
-    def test_lean_checker_gap_repeats_formalization(self):
+    def test_default_lean_final_gap_regrades(self):
         run, _, reviewer, _, formalizer = make_run(
             self.tmp.name, problem="Original theorem.",
             solver_replies=[proof_response(), proof_response(body="Corrected proof.")],
@@ -645,12 +709,64 @@ class HarnessFlowTests(unittest.TestCase):
             grade_side_effect=lambda *a, **k: dict(score=1,verdict="pass",checks={},errors=[],notes=[]),
             search_func=lambda *a, **k: dict(ok=True,text="local"))
         self.assertEqual(result["verdict"], "PASS")
-        self.assertEqual(len(reviewer.calls), 2)
         self.assertEqual(len(formalizer.calls), 2)
-        self.assertIn("second", str(run.checker.calls[1]))
-        audit = json.loads((run.d/"final2.json").read_bytes())
+        self.assertEqual(len(run.checker.calls), 2)
+
+    def test_lean_checker_gap_pauses_after_one_formalization(self):
+        run, _, reviewer, _, formalizer = make_run(
+            self.tmp.name, problem="Original theorem.",
+            solver_replies=[proof_response(), proof_response(body="Corrected proof.")],
+            referee_replies=[approved, approved],
+            formalizer_replies=[FENCE+"lean\nfirst\n"+FENCE, FENCE+"lean\nsecond\n"+FENCE])
+        run.pause_after_final = True
+        run.checker = FakeClient("checker", "separate", [rejected("check assumptions"), approved])
+        result = evaluate_mocked(run, "Original theorem.", None, item=LEAN_ITEM, formalizer=formalizer,
+            grade_side_effect=lambda *a, **k: dict(score=1,verdict="pass",checks={},errors=[],notes=[]),
+            search_func=lambda *a, **k: dict(ok=True,text="local"))
+        self.assertEqual(result["verdict"], "GAP")
+        self.assertTrue(result["paused"])
+        for agent in (reviewer, formalizer, run.checker):
+            self.assertEqual(len(agent.calls), 1)
+        self.assertIn("first", str(run.checker.calls[0]))
+        audit = json.loads((run.d / "final1.json").read_bytes())
         self.assertIn("lean_sha256", audit)
         self.assertIn("alignment", audit["checks"])
+
+    def test_independent_session_modes(self):
+        for solver_mode in ("fresh", "continue"):
+            for reviewer_mode in ("fresh", "continue"):
+                with self.subTest(solver=solver_mode, reviewer=reviewer_mode), tempfile.TemporaryDirectory() as d:
+                    run, solver, reviewer, *_ = make_run(d,
+                        solver_replies=["PROOF: First attempt.\nFINAL ANSWER: 42",
+                                        "PROOF: Second attempt.\nFINAL ANSWER: 42"],
+                        referee_replies=[rejected("justify result"), approved])
+                    run.solver_session, run.reviewer_session = solver_mode, reviewer_mode
+                    evaluate_mocked(run, "Compute it.", None)
+                    sm = solver.calls[1]["messages"]
+                    rm = reviewer.calls[1]["messages"]
+                    self.assertEqual(len(sm), 3 if solver_mode == "continue" else 1)
+                    self.assertEqual(len(rm), 3 if reviewer_mode == "continue" else 1)
+                    self.assertIn("First attempt.", str(sm))
+                    self.assertIn("Compute it.", str(sm))
+                    self.assertIn("justify result", sm[-1]["content"])
+                    self.assertIn("prior:", rm[-1]["content"])
+                    self.assertIn("Second attempt.", rm[-1]["content"])
+                    self.assertEqual(len(run.checker.calls[0]["messages"]), 1)
+
+    def test_solver_keeps_tools_across_revisions(self):
+        call = {"id": "calc", "name": "python", "input": {"code": "print(42)"}}
+        run, solver, *_ = make_run(
+            self.tmp.name, solver_replies=[api_response(tool_calls=[call]), "Draft one", "Draft two"],
+            referee_replies=[])
+        with mock.patch.object(run, "tool", return_value="exit_code: 0\n42"), \
+             mock.patch.object(harness, "Monitor"):
+            run.ask("draft1", "Compute")
+            run.ask("draft2", "Justify the calculation")
+        history = solver.calls[-1]["messages"]
+        self.assertEqual(history[:-2], solver.calls[1]["messages"])
+        self.assertEqual(history[-3]["tool_call_id"], "calc")
+        self.assertEqual(history[-2]["content"], "Draft one")
+        self.assertEqual(history[-1]["content"], "Justify the calculation")
 
     def test_short_answer_accept_gap_and_failure_stats(self):
         run, solver, referee, coach, _ = make_run(
@@ -662,22 +778,28 @@ class HarnessFlowTests(unittest.TestCase):
             referee_replies=[rejected("justify the final line"), approved],
         )
         result = evaluate_mocked(run, "Compute it.", None, None, None)
-        self.assertEqual(result, {"verdict": "ACCEPT", "draft": 2, "turns": 5})
+        self.assertEqual(result, {"verdict": "PASS", "draft": 2, "turns": 6, "formalization": 1, "reviewed_version": 2})
         self.assertEqual(len(solver.calls), 2)
         self.assertEqual(len(referee.calls), 2)
         self.assertTrue(solver.calls[0]["messages"][0]["content"].startswith("Compute it."))
         self.assertEqual(len(solver.calls[0]["messages"]), 1)
-        self.assertIn("GAP completeness: justify the final line", solver.calls[1]["messages"][0]["content"])
+        history = solver.calls[1]["messages"]
+        self.assertEqual([m["role"] for m in history], ["user", "assistant", "user"])
+        self.assertEqual(history[0], solver.calls[0]["messages"][0])
+        self.assertIn("First try.", history[1]["content"])
+        self.assertNotIn("First try.", history[2]["content"])
+        self.assertEqual(len(referee.calls[1]["messages"]), 3)
+        self.assertIn("GAP completeness: justify the final line", solver.calls[1]["messages"][-1]["content"])
         self.assertEqual(len(referee.calls[0]["messages"]), 1)
         self.assertFalse((run.d / "solution.md").exists())
         self.assertTrue((run.d / "draft1.md").exists() and (run.d / "check2.md").exists())
         stats = json.loads((run.d / "stats.json").read_text(encoding="utf8"))
-        self.assertEqual(stats["final_status"], "ACCEPT")
+        self.assertEqual(stats["final_status"], "PASS")
         self.assertEqual(stats["status"], "completed")
         self.assertEqual(stats["roles"]["solver"]["calls"], 2)
         self.assertEqual(stats["roles"]["reviewer"]["calls"], 2)
         self.assertGreater(stats["roles"]["solver"]["tokens"]["total_tokens"], 0)
-        self.assertEqual([r["reason"] for r in stats["routing"]], ["GAP", "ACCEPT", "ACCEPT"])
+        self.assertEqual([r["reason"] for r in stats["routing"]], ["GAP", "ACCEPT", "PASS", "PASS", "ACCEPT"])
 
         # Failure path still writes queryable stats.
         run2, solver2, referee2, coach2, _ = make_run(
@@ -731,8 +853,8 @@ class HarnessFlowTests(unittest.TestCase):
         self.assertEqual(len(referee.calls), 1)
         self.assertEqual(len(formalizer.calls), 1)
         self.assertEqual(len(formalizer.calls[0]["messages"]), 1)
-        self.assertIn("Blueprint/format validation errors", solver.calls[1]["messages"][0]["content"])
-        self.assertIn("unknown lemma id 'NOPE'", solver.calls[1]["messages"][0]["content"])
+        self.assertIn("Blueprint/format validation errors", solver.calls[1]["messages"][-1]["content"])
+        self.assertIn("unknown lemma id 'NOPE'", solver.calls[1]["messages"][-1]["content"])
         validation = json.loads((run.d / "validation1.json").read_text(encoding="utf8"))
         self.assertTrue(validation["errors"])
         # Versioned reviewed proof/graph saved only after strict ACCEPT.
@@ -808,7 +930,7 @@ class HarnessFlowTests(unittest.TestCase):
             self.assertIn("Candidate proof version: 1", referee.calls[0]["messages"][0]["content"])
             self.assertEqual(referee.calls[0]["messages"][0]["content"].count('"search_terms"'), 2)
             self.assertIn("first draft", referee.calls[0]["messages"][0]["content"])
-            self.assertIn("GAP completeness: lemma L1 needs proof", solver.calls[1]["messages"][0]["content"])
+            self.assertIn("GAP completeness: lemma L1 needs proof", solver.calls[1]["messages"][-1]["content"])
             for call in formalizer.calls:
                 content = call["messages"][0]["content"]
                 self.assertNotIn("SECRET_REFERENCE_CONTENT", content)
@@ -976,13 +1098,13 @@ class HarnessFlowTests(unittest.TestCase):
         self.assertTrue((run.d / "search_index_v1.json").exists())
         self.assertTrue((run.d / "search_index_v2.json").exists())
         self.assertTrue((run.d / "math_gap_v1_f1.json").exists())
-        self.assertIn("MATH_GAP on node 'L2'", solver.calls[1]["messages"][0]["content"])
-        self.assertIn("missing convergence argument", solver.calls[1]["messages"][0]["content"])
-        self.assertIn("OLD_L1_TERM", solver.calls[1]["messages"][0]["content"])
-        # Revised draft is independently reviewed from scratch.
-        self.assertEqual(len(referee.calls[1]["messages"]), 1)
-        self.assertIn("revised complete proof", referee.calls[1]["messages"][0]["content"])
-        self.assertIn("NEW_L3_TERM", referee.calls[1]["messages"][0]["content"])
+        self.assertIn("MATH_GAP on node 'L2'", solver.calls[1]["messages"][-1]["content"])
+        self.assertIn("missing convergence argument", solver.calls[1]["messages"][-1]["content"])
+        self.assertIn("OLD_L1_TERM", solver.calls[1]["messages"][-2]["content"])
+        # The reviewer sees both versions and checks the latest one.
+        self.assertEqual(len(referee.calls[1]["messages"]), 3)
+        self.assertIn("revised complete proof", referee.calls[1]["messages"][-1]["content"])
+        self.assertIn("NEW_L3_TERM", referee.calls[1]["messages"][-1]["content"])
         # Formalizer after re-review receives only version 2 graph, not the old graph as accepted.
         second_formal = formalizer.calls[1]["messages"][0]["content"]
         self.assertIn("version 2", second_formal)
@@ -1063,7 +1185,8 @@ class HarnessFlowTests(unittest.TestCase):
                     return FakeClient(role, model, [approved])
                 return FakeClient(role, model, [])
 
-            with mock.patch.object(harness, "ROOT", root), \
+            with mock.patch.object(harness.leanenv, "available", return_value=(True, "ok")), \
+                 mock.patch.object(harness, "ROOT", root), \
                  mock.patch.object(harness, "load_items", return_value=[SHORT_ITEM]), \
                  mock.patch.object(harness, "load_common", return_value=[]), \
                  mock.patch.object(harness, "instruction_for", return_value="Short instruction"), \
@@ -1081,13 +1204,14 @@ class HarnessFlowTests(unittest.TestCase):
             self.assertEqual(case["reviewer"], "m-reviewer")
             self.assertFalse((run_dir / "solution.md").exists())
             status = json.loads((run_dir / "status.json").read_text(encoding="utf8"))
-            self.assertEqual(status["verdict"], "ACCEPT")
+            self.assertEqual(status["verdict"], "LEAN_TARGET_PENDING")
             stats = json.loads((run_dir / "stats.json").read_text(encoding="utf8"))
-            self.assertEqual(stats["final_status"], "ACCEPT")
+            self.assertEqual(stats["final_status"], "LEAN_TARGET_PENDING")
             self.assertIn("included_in_input", stats["tokens"]["cache_accounting"])
             self.assertEqual(stats["roles"]["solver"]["tokens"]["cache_read_tokens"], 2)
             self.assertEqual(stats["roles"]["solver"]["tokens"]["uncached_input_tokens"], 8)
             self.assertEqual(calls, [
+                ("formalizer", "m-solver"),
                 ("solver", "m-solver"),
                 ("coach", "m-coach"),
                 ("reviewer", "m-reviewer"),

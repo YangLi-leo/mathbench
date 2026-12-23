@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let value := fun x : Fin 37 => x.val + 1; let count := fun (k : ℕ) (f : Fin (k + 1) → Fin 37) => 1 + (Finset.univ.filter fun j : Fin (k + 1) => j.val ≠ 0 ∧ ∀ l : Fin (k + 1), l < j → value (f j) > value (f l)).card; let event := fun (k : ℕ) (f : Fin (k + 1) → Fin 37) (i : Fin (k + 1)) => Function.Injective f ∧ value (f 0) < value (f i) ∧ 3 ≤ (Finset.univ.filter fun j : Fin (k + 1) => value (f i) < value (f j)).card; let num := ∑ k ∈ Finset.range 37, ∑ i : Fin (k + 1), ∑ f : Fin (k + 1) → Fin 37, if event k f i then (count k f : ℝ) * (1 / (37 : ℝ)) ^ (k + 2) else 0; let den := ∑ k ∈ Finset.range 37, ∑ i : Fin (k + 1), ∑ f : Fin (k + 1) → Fin 37, if event k f i then (1 / (37 : ℝ)) ^ (k + 2) else 0; den ≠ 0 ∧ answer = num / den",
+  "source": "a8864e94ef9dae2f7cfe50496e2b846cd88e3c8d7f6ccb81fd3929036bda0490",
+  "digest": "eda79faa6f6582783690422e3d2c8c0245d4546057971ce92c9e1aa77a340467",
+  "status": "approved"
+}

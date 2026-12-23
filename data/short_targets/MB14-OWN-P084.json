@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let f : ℝ → ℝ := fun x => (x - (⌊x + 1 / 2⌋ : ℝ)) * (1 - Real.tanh ((Real.pi * x) / 42)); (42 : ℝ) ≠ 0 ∧ IntegrableOn f (Set.Ici (0 : ℝ)) volume ∧ answer = ∫ x in Set.Ici (0 : ℝ), f x ∂volume",
+  "source": "76fb09f1dcd070a3f7a1cfcada6f867ffbb175d8057838aa84036bc0df1a897f",
+  "digest": "583c76065e6966713fc0f0b03ca22016772cbd9196ad89328f7158ddd8232bee",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let step : Finset ℤ → Finset ℤ := fun s => (s ∪ s.image (fun i => i - 1) ∪ s.image (fun i => i + 1)).filter (fun i => ((if i ∈ s then (1 : ℕ) else 0) + (if i - 1 ∈ s then (1 : ℕ) else 0) + (if i + 1 ∈ s then (1 : ℕ) else 0)) % 2 = 1); let go : ℕ → Finset ℤ → Finset ℤ := fun n => Nat.rec (motive := fun _ => Finset ℤ → Finset ℤ) (fun s => s) (fun _ rec s => step (rec s)) n; ∃ s : Finset ℤ, s.card = 1 ∧ answer = (go 760131851902301203 s).card",
+  "source": "1315f0aba61af22c2c62b3dd9229cda583253dd39240def707d1c5552edffcbc",
+  "digest": "0a1199353e3323a0eca8874f108fe1048cc25a74aae23be605b7c04d3c087e26",
+  "status": "approved"
+}

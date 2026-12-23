@@ -1,0 +1,7 @@
+{
+  "type": "ℚ",
+  "predicate": "let r : Fin 14 → ℕ := ![2, 6, 5, 6, 9, 9, 6, 6, 9, 8, 7, 3, 5, 5]; let c : Fin 14 → ℕ := ![2, 5, 5, 5, 9, 1, 4, 4, 1, 7, 5, 3, 2, 0]; let all : Finset (Finset (Fin 14)) := (Finset.univ : Finset (Fin 14)).powersetCard 7; let obs : Finset (Fin 14) := {4, 5, 6, 7, 8, 11, 13}; let totalR : ℚ := ∑ i, (r i : ℚ); let totalC : ℚ := ∑ i, (c i : ℚ); let rate (S : Finset (Fin 14)) : ℚ := (∑ i ∈ S, (c i : ℚ)) / (∑ i ∈ S, (r i : ℚ)); let controlRate (S : Finset (Fin 14)) : ℚ := (totalC - ∑ i ∈ S, (c i : ℚ)) / (totalR - ∑ i ∈ S, (r i : ℚ)); let good : Finset (Finset (Fin 14)) := all.filter (fun S => |rate S - controlRate S| ≥ |rate obs - controlRate obs|); answer = (good.card : ℚ) / (all.card : ℚ)",
+  "source": "1a39e1e98f002c4191524e2ef381528cf9851bdbba97489f501e093051f4c02b",
+  "digest": "9b5794da2ad1294d8d29b16ae39ff38ac1309773a92274ea0471a8a4805e9cf1",
+  "status": "approved"
+}

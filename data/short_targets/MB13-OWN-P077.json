@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let p : ℕ := 2305843009213693951; let T : ZMod p × ZMod p → ZMod p × ZMod p := fun z => (z.1 ^ 3 - 6 * z.1 * z.2 ^ 2 - 6 * z.2 ^ 3 + 3 * z.1 ^ 2 + 3 * z.1 * z.2 + 3 * z.1 + 3, 3 * z.1 ^ 2 * z.2 + 9 * z.1 * z.2 ^ 2 + 7 * z.2 ^ 3 - 3 * z.1 ^ 2 - 6 * z.1 * z.2 - 3 * z.2 ^ 2 - 3 * z.1 - 3 * z.2); let orbit : ℕ → ZMod p × ZMod p := fun n => Nat.rec ((1 : ZMod p), (-1 : ZMod p)) (fun _ z => T z) n; p.Prime ∧ answer < p ∧ (orbit (10 ^ 18 : ℕ)).1.val = answer",
+  "source": "42d02f128351a7b8dffcbac0b1583d208776ec8f44e6ee0a1f78966c26cf9358",
+  "digest": "2e156478f29087cd1535612e8ae41cd9cd19d9487e6925558c807e909b02837a",
+  "status": "approved"
+}

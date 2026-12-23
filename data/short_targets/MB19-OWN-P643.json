@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let c : ℝ := Real.sqrt 2 / 2; let S : Set (ℝ × ℝ) := {p | 0 ≤ p.1 ∧ 0 ≤ p.2 ∧ c * p.1 + p.2 ≤ c}; let f : ℝ × ℝ → ℝ := fun p => (Real.log (Real.sqrt ((p.1 - 1)^2 + p.2^2 + (Real.sqrt 3)^2)))^3; IntegrableOn f S volume ∧ (volume S).toReal ≠ 0 ∧ answer = (∫ p in S, f p ∂volume) / (volume S).toReal",
+  "source": "f3449192613cb9b2509054a272d08544b26803b0d781346e3eafbf261ed000f7",
+  "digest": "9bbea52a2ae82b75f9b214d38866e84fa45ce4d7fe74c96cbacb8134a8473b47",
+  "status": "approved"
+}

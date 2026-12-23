@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = 2 * (28 + 17)",
+  "source": "9c09aed651f62c615f0a37af9dc20389cc2f69a71568b4cb22835139cdcad21b",
+  "digest": "15cdc24228521442ef719ce10febc1f7ba9cad003927694844357b6992f967c1",
+  "status": "approved"
+}

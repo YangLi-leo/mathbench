@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let n : ℕ := Nat.factorial 42; let V : Fin n → ℂ := fun k => Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((k.val : ℝ) : ℂ) / (n : ℂ)); answer = (((Finset.univ : Finset (Fin n)).powersetCard 6).image (fun s : Finset (Fin n) => (∑ k ∈ s, V k) / 6)).card",
+  "source": "976f14b6c3a99eda123a69acffa618ad063c717d4e2035797305f36b0c07438d",
+  "digest": "35fc65dc77ced8887c20a9b975ddc6c3fd921fb1085d1134319b4de1f0fe4126",
+  "status": "approved"
+}

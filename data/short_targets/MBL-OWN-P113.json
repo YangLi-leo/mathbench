@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let varA : ℝ := 11 / 3; let varB : ℝ := 7; let covAB : ℝ := 9 / 2; let covYA : ℝ := 15 / 8; let covYB : ℝ := 5 / 2; let varY : ℝ := 5 / 2; let det : ℝ := varA * varB - covAB ^ 2; det ≠ 0 ∧ answer = varY - (varB * covYA ^ 2 - 2 * covAB * covYA * covYB + varA * covYB ^ 2) / det",
+  "source": "214a23057237eac3bc21746814dcd4b34650a4608cafdd273a0b2f8d28e874e7",
+  "digest": "b1df5a7e47efa8e57836de32127be12099e1568cc1d51d6ab7010a8abb08f915",
+  "status": "approved"
+}

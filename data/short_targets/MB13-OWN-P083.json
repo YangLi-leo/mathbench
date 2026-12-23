@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let p : ℕ := 170141183460469231731687303715884105727; let S : Finset (ℕ × (ℕ × ℕ)) := (Finset.range p).product ((Finset.range p).product (Finset.range p)); Nat.Prime p ∧ 0 < answer ∧ answer = (S.filter (fun z : ℕ × (ℕ × ℕ) => (p : ℤ) ∣ ((z.2.2 : ℤ) ^ 2 - ((z.2.1 : ℤ) ^ 3 - 3 * (((z.1 : ℤ) ^ 2 - 1) ^ 4) * (z.2.2 : ℤ) + (((z.1 : ℤ) ^ 2 - 1) ^ 5) * (7 - 3 * (z.1 : ℤ) ^ 2))))).card",
+  "source": "8909b440b6ad39eca054070ba00db43d597e7a9e2aa3f7d8b56efc6cc9d888fe",
+  "digest": "ad2c10f0539f4a6547b5b5d38f3a714ad9eb66c6f1fafdb45f8f647b433acc93",
+  "status": "approved"
+}

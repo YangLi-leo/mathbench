@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = Fintype.card {A : Matrix (Fin 12) (Fin 12) (ZMod 2) // A * A.transpose = 1 ∧ A ^ 84 = 1}",
+  "source": "2d2fba0db1d7ce2d2a2a8e28e660ab284fbd3db53f88d9312a7149dbb5cd6ae5",
+  "digest": "752baefb015d2f2a21af872c4525b6fd5377c04c685499e814c8928368ab7c26",
+  "status": "approved"
+}

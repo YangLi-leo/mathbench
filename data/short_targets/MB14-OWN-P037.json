@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let n : ℕ := 1000000; let Grid := Fin n × Fin n; let Adj (p q : Grid) : Prop := (p.1 = q.1 ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)) ∨ (p.2 = q.2 ∧ (p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val)); let HasPath (B : Finset Grid) (s t : Grid) (k : ℕ) : Prop := ∃ p : ℕ → Grid, p 0 = s ∧ p k = t ∧ (∀ i : ℕ, i < k → Adj (p i) (p (i + 1))) ∧ (∀ i : ℕ, i ≤ k → p i ∉ B); let Shortest (B : Finset Grid) (s t : Grid) (k : ℕ) : Prop := HasPath B s t k ∧ ∀ j : ℕ, j < k → ¬ HasPath B s t j; ∃ s : Grid, ∃ t : Grid, ∃ B : Finset Grid, ∃ k : ℕ, s ≠ t ∧ s ∉ B ∧ t ∉ B ∧ Shortest B s t k ∧ (∀ s' : Grid, ∀ t' : Grid, ∀ B' : Finset Grid, ∀ j : ℕ, s' ≠ t' → s' ∉ B' → t' ∉ B' → Shortest B' s' t' j → j ≤ k) ∧ (∀ s' : Grid, ∀ t' : Grid, ∀ B' : Finset Grid, ∀ j : ℕ, s' ≠ t' → s' ∉ B' → t' ∉ B' → Shortest B' s' t' j → j = k → B.card ≤ B'.card) ∧ B.card = answer",
+  "source": "6f193bd47b57ec828fc0bb368693cc0ff26998ed633e350cbbb0b8bc24e3a19e",
+  "digest": "705b6ee88b8a0bfea41bc9e7132e09071e3e457d99288f3caf71f54067155751",
+  "status": "approved"
+}

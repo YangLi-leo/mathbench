@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "∃ a : ℕ → ℕ, a 1 = 1 ∧ (∀ m n : ℕ, 1 ≤ m → m ≤ n → a m ≤ a n) ∧ (∀ k : ℕ, 0 < k → Set.ncard {n : ℕ | 0 < n ∧ a n = k} = a k) ∧ answer = a 7891952499852167",
+  "source": "743d76834a01272df4df0cf988d96b1e37bacc58399061950e7e89a01a2ae807",
+  "digest": "f87e5968cafcd8a0c928cad453574c74b0291a729e7e09824c30b8b876f9a05a",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let A : Equiv.Perm (Fin 52) → ℕ → ℕ := fun p n => ((Finset.univ : Finset (Fin 52)).filter (fun i => i.val < n ∧ (p i).val < 4)).card; let K : Equiv.Perm (Fin 52) → ℕ → ℕ := fun p n => ((Finset.univ : Finset (Fin 52)).filter (fun i => i.val < n ∧ 4 ≤ (p i).val ∧ (p i).val < 8)).card; let T : Equiv.Perm (Fin 52) → ℕ := fun p => sInf {n : ℕ | 1 ≤ n ∧ n ≤ 52 ∧ 3 ≤ A p n ∧ 2 ≤ K p n}; let E : Equiv.Perm (Fin 52) → Prop := fun p => ((Finset.univ : Finset (Fin 52)).filter (fun i => i.val < T p ∧ 8 ≤ (p i).val ∧ (p i).val < 16)).card = 0; let D : ℝ := ∑ p : Equiv.Perm (Fin 52), if E p then (1 : ℝ) else 0; let N : ℝ := ∑ p : Equiv.Perm (Fin 52), if E p then (T p : ℝ) else 0; 0 < D ∧ answer = N / D",
+  "source": "d3978f4ecae724890ba22e90f215c929389bd62ae0a039b330c3d7ded17d738a",
+  "digest": "f48f9f2131ebf0d9758d29c962fee1f669eac56bd309dadb1d591f0f522e17d2",
+  "status": "approved"
+}

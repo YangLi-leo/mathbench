@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let N : ℕ := 4835456796804909 + 7087507293617017 + 7556691429227595; let s0 : ℕ × (ℕ × ℕ) := (4835456796804909, (7087507293617017, 7556691429227595)); let step : (ℕ × (ℕ × ℕ)) → (ℕ × (ℕ × ℕ)) → Prop := fun a b => a.1 + a.2.1 + a.2.2 = N ∧ b.1 + b.2.1 + b.2.2 = N ∧ ((1 ≤ a.1 ∧ 1 ≤ a.2.1 ∧ a.1 = b.1 + 1 ∧ a.2.1 = b.2.1 + 1 ∧ a.2.2 + 2 = b.2.2) ∨ (1 ≤ a.1 ∧ 1 ≤ a.2.2 ∧ a.1 = b.1 + 1 ∧ a.2.1 + 2 = b.2.1 ∧ a.2.2 = b.2.2 + 1) ∨ (1 ≤ a.2.1 ∧ 1 ≤ a.2.2 ∧ a.1 + 2 = b.1 ∧ a.2.1 = b.2.1 + 1 ∧ a.2.2 = b.2.2 + 1)); let reach : ℕ → (ℕ × (ℕ × ℕ)) → Prop := fun n => Nat.rec (motive := fun _ => (ℕ × (ℕ × ℕ)) → Prop) (fun s => s = s0) (fun _ ih s => ∃ t, step t s ∧ ih t) n; let mono : (ℕ × (ℕ × ℕ)) → Prop := fun s => s = (N, (0, 0)) ∨ s = (0, (N, 0)) ∨ s = (0, (0, N)); ∃ m : ℕ, answer = 2 * m ∧ (∃ s : ℕ × (ℕ × ℕ), reach m s ∧ mono s) ∧ ∀ n : ℕ, n < m → (¬ (∃ s : ℕ × (ℕ × ℕ), reach n s ∧ mono s))",
+  "source": "5f96f3c253a0a62d05f2c5746ffcd82a8246ce10efba281358ff208cb579ad0d",
+  "digest": "1f7862ee3f2d8cf8f931347e2285cdf299495e69489f5da290aea8c95cd535b1",
+  "status": "approved"
+}

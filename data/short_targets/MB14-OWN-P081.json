@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "100 ≤ answer ∧ answer ≤ 999 ∧ ∃ a : ℕ → ℕ, a 0 = answer ∧ (∀ n : ℕ, (a (n + 1)) ^ 2 ≤ (a n) ^ 3 ∧ (a n) ^ 3 < (a (n + 1) + 1) ^ 2) ∧ (a 50) % 1000000007 = 766147043",
+  "source": "752469b7dc82a7e577fcfcabf9d351d16433521a282f43f5c452265d56724be5",
+  "digest": "604972805d2237f050361e346e69ee680de919ef80ae14a7cfa7d08c26eb4fc5",
+  "status": "approved"
+}

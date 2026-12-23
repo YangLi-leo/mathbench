@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let h : ℕ := 10 ^ 100 + 2; let w : ℕ := 6 * 10 ^ 100; let seg : ℕ × ℕ → ℕ × ℕ → Set (ℕ × ℕ) := fun a b => {z | (z.1 = a.1 ∧ z.1 = b.1 ∧ min a.2 b.2 ≤ z.2 ∧ z.2 ≤ max a.2 b.2) ∨ (z.2 = a.2 ∧ z.2 = b.2 ∧ min a.1 b.1 ≤ z.1 ∧ z.1 ≤ max a.1 b.1)}; let turn : ℕ × ℕ → ℕ × ℕ → ℕ × ℕ → Prop := fun a b c => (a.1 = b.1 ∧ b.2 = c.2 ∧ a.2 ≠ b.2 ∧ b.1 ≠ c.1) ∨ (a.2 = b.2 ∧ b.1 = c.1 ∧ a.1 ≠ b.1 ∧ b.2 ≠ c.2); let Good : ℕ → (ℕ → ℕ × ℕ) → Prop := fun n p => 0 < n ∧ 4 ≤ n ∧ (∀ i < n, (p i).1 < w ∧ (p i).2 < h) ∧ (∀ i < n, turn (p i) (p ((i + 1) % n)) (p ((i + 2) % n))) ∧ (∀ i < n, ∀ j < n, i ≠ j → j ≠ (i + 1) % n → i ≠ (j + 1) % n → Disjoint (seg (p i) (p ((i + 1) % n))) (seg (p j) (p ((j + 1) % n)))); (∃ n, ∃ p, n = answer ∧ Good n p) ∧ (∀ n, ∀ p, Good n p → n ≤ answer)",
+  "source": "dd5a8204390b646b2d7a826dfc7eb0917385bb9b3431bbf1664cb2813b192be5",
+  "digest": "b3dcae3f57f16b6c00107091a6fb4956c9473170177d29dc37ae5867df01c9a9",
+  "status": "approved"
+}

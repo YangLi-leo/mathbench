@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "∃ f : ℕ → ℝ → ℝ, (∀ x ∈ Set.Icc (0 : ℝ) 1, f 1 x = 1) ∧ (∀ n : ℕ, ∀ x ∈ Set.Icc (0 : ℝ) 1, IntervalIntegrable (fun t : ℝ => f (n + 1) t / (1 + x * t ^ 3)) MeasureTheory.volume 0 1 ∧ f (n + 2) x = ∫ t in (0 : ℝ)..1, f (n + 1) t / (1 + x * t ^ 3)) ∧ (∀ x ∈ Set.Icc (0 : ℝ) 1, ∀ t ∈ Set.Icc (0 : ℝ) 1, 1 + x * t ^ 3 ≠ 0) ∧ answer = f 4 1",
+  "source": "15258b503efe93e4d03a7a6ccbd352cd3f1d70ad3f5250aef160985b768cae53",
+  "digest": "65dd9e0d57df8e7a4db13857a8c85c55cab482b38564412b6aa8d9f9964343e7",
+  "status": "approved"
+}

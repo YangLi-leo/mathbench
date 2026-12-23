@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let Z : Type := ℤ × (ℤ × ℤ); let S : Finset Z := {(0, 0, 0), (1, 0, 0), (0, 1, 0)}; let neighbours : Z → Finset Z := fun x => ({(x.1 - 1, x.2.1, x.2.2), (x.1 + 1, x.2.1, x.2.2), (x.1, x.2.1 - 1, x.2.2), (x.1, x.2.1 + 1, x.2.2), (x.1, x.2.1, x.2.2 - 1), (x.1, x.2.1, x.2.2 + 1)} : Finset Z); let H : ℝ → (Z → ℝ) → (Z → ℝ) := fun V ψ x => - (∑ y ∈ neighbours x, ψ y) - (if x ∈ S then V else 0) * ψ x; let B : ℝ → Prop := fun V => ∃ e : ℝ, e < -6 ∧ ∃ ψ : Z → ℝ, Summable (fun x : Z => (ψ x)^2) ∧ Summable (fun x : Z => (H V ψ x)^2) ∧ ψ ≠ 0 ∧ ∀ x : Z, H V ψ x = e * ψ x; ∀ V : ℝ, V > 0 → (B V ↔ V > answer)",
+  "source": "e1d914d6bbe9406edfc3fc0585b8db034ae061a947346ede3319917da1ad8a99",
+  "digest": "b3a963adc1449c5d46ad4b3e3f4fb59dc4df023f000c1399e82c300c1cd5f670",
+  "status": "approved"
+}

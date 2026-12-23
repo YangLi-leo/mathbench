@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let p : ℕ := Nat.pred ((2 : ℕ) ^ 127); let N : ℕ := (10 : ℕ) ^ 18; Nat.Prime p ∧ answer < p ∧ ∃ a : ℕ → ZMod p, a 0 = 2 ∧ (∀ n : ℕ, (8 * (a n) ^ 4 - 8 * (a n) ^ 3 + 4 * (a n) ^ 2 - 1) ≠ 0 ∧ a (n + 1) * (8 * (a n) ^ 4 - 8 * (a n) ^ 3 + 4 * (a n) ^ 2 - 1) = 4 * (a n) ^ 4 - 8 * (a n) ^ 3 + 12 * (a n) ^ 2 - 4 * a n) ∧ (answer : ZMod p) = a N",
+  "source": "4b347e761a32c047bd73e66353bb9f1e4b9d586ecba6620889337ab41e340b9a",
+  "digest": "b137b7f86abc9ba11c805f5b1b3c7517204c2968250f10cd9670e2437cbb1af0",
+  "status": "approved"
+}

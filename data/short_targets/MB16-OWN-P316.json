@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let R0 : (Fin 9 → ℝ) → ℝ := fun x => max (x 0) (max (x 3) (x 6)) - min (x 0) (min (x 3) (x 6)); let R1 : (Fin 9 → ℝ) → ℝ := fun x => max (x 1) (max (x 4) (x 7)) - min (x 1) (min (x 4) (x 7)); let R2 : (Fin 9 → ℝ) → ℝ := fun x => max (x 2) (max (x 5) (x 8)) - min (x 2) (min (x 5) (x 8)); let D : (Fin 9 → ℝ) → ℝ := fun x => max (R0 x) (max (R1 x) (R2 x)); let density : (Fin 9 → ℝ) → ℝ := fun x => (2 * Real.pi) ^ (-(9 : ℝ) / 2) * Real.exp (-(∑ i : Fin 9, x i ^ 2) / 2); let μ : MeasureTheory.Measure (Fin 9 → ℝ) := MeasureTheory.Measure.pi (fun _ : Fin 9 => (volume : MeasureTheory.Measure ℝ)); let f : (Fin 9 → ℝ) → ℝ := fun x => if 0 < D x then density x / D x else 0; MeasureTheory.Integrable f μ ∧ answer = ∫ x : Fin 9 → ℝ, f x ∂μ",
+  "source": "bb799637e3807d8f70908ae322b0f28e8ed568bc82d1f50fff1b2409dfc13954",
+  "digest": "9ac5e7cab92ec420a326fee702fd11884a3891a58ee244f104a33d15d9b8915d",
+  "status": "approved"
+}

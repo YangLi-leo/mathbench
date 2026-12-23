@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = Nat.card {σ : Equiv.Perm (Fin 42) // ∃ p : Polynomial ℝ, p.Monic ∧ p.natDegree = 6 ∧ (∀ i j : Fin 42, i ≠ j → p.eval ((i.val + 1 : ℕ) : ℝ) ≠ p.eval ((j.val + 1 : ℕ) : ℝ)) ∧ (∀ k l : Fin 42, k < l ↔ p.eval (((σ k).val + 1 : ℕ) : ℝ) < p.eval (((σ l).val + 1 : ℕ) : ℝ))}",
+  "source": "3e1707fe4574b3d7820031c321e90ff037f697441710348175def42165de7ba9",
+  "digest": "839110f8f4338430c937494f3975947bd26a80f5d3d0c6a0b79db8c7274eface",
+  "status": "approved"
+}

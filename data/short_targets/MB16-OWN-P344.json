@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let P : ℕ → ℝ := fun n => if n = 0 then (0 : ℝ) else (∑ a ∈ Finset.Icc 1 n, ∑ b ∈ Finset.Icc 1 n, ∑ c ∈ Finset.Icc 1 n, ∑ d ∈ Finset.Icc 1 n, ∑ e ∈ Finset.Icc 1 n, if (0 < a ^ 2 + b ^ 2 + 2 * c ^ 2 + 2 * d ^ 2) ∧ (a ^ 2 + b ^ 2 + 2 * c ^ 2 + 2 * d ^ 2 ∣ Nat.factorial (3 * e)) then (1 : ℝ) else 0) / (n : ℝ) ^ 5; ∃ A K : ℝ, Asymptotics.IsLittleO atTop (fun n : ℕ => P n - (A + K / Real.log (n : ℝ) + answer / (Real.log (n : ℝ)) ^ 2)) (fun n : ℕ => (1 : ℝ) / (Real.log (n : ℝ)) ^ 2)",
+  "source": "82b5141472f0effb61e759295225815ee23cb9ce470d5429e3da4bac2b888fec",
+  "digest": "04717d79723ec5949e8effc68f8ac4a5b2d04b45cfdcdc50ede3218a8d57748c",
+  "status": "approved"
+}

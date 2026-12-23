@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let T0 : Set (ℝ × ℝ) := convexHull ℝ {(1, 0), (-1 / 2, Real.sqrt 3 / 2), (-1 / 2, -Real.sqrt 3 / 2)}; let S0 : Set (ℝ × ℝ) := convexHull ℝ {(1, 0), (0, 1), (-1, 0), (0, -1)}; let H0 : Set (ℝ × ℝ) := convexHull ℝ {(1, 0), (1 / 2, Real.sqrt 3 / 2), (-1 / 2, Real.sqrt 3 / 2), (-1, 0), (-1 / 2, -Real.sqrt 3 / 2), (1 / 2, -Real.sqrt 3 / 2)}; let rot (θ : ℝ) (p : ℝ × ℝ) : ℝ × ℝ := (p.1 * Real.cos θ - p.2 * Real.sin θ, p.1 * Real.sin θ + p.2 * Real.cos θ); let area (S : Set (ℝ × ℝ)) : ℝ := ((volume.prod volume) S).toReal; let μ : Measure (Fin 3 → ℝ) := Measure.pi (fun _ : Fin 3 => volume.restrict (Set.Icc 0 (2 * Real.pi))); let A : (Fin 3 → ℝ) → ℝ := fun θ => area ((rot (θ 0) '' T0) ∩ (rot (θ 1) '' S0) ∩ (rot (θ 2) '' H0)); (2 : ℝ) ≠ 0 ∧ (2 * Real.pi) ^ 3 ≠ 0 ∧ Integrable A μ ∧ answer = (1 / ((2 * Real.pi) ^ 3)) * (∫ θ, A θ ∂μ)",
+  "source": "21058684eda698a661a83b12d3f8e7cd43d5cfe410d59cd598992e9f5b327478",
+  "digest": "c45617e15ae37e4c30e02efb81500bb737f7ab5fde2f7d1417e19f648a0079bb",
+  "status": "approved"
+}

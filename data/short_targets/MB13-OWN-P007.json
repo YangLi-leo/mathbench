@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let p : ℕ := 2 ^ 127 - 1; 0 < answer ∧ answer = ((Finset.product (Finset.range p) (Finset.range p)).filter (fun z : ℕ × ℕ => let x : ℤ := z.1; let y : ℤ := z.2; (3 * x ^ 4 + 18 * x ^ 2 * y ^ 2 + 4 * x * y ^ 3 + 12 * y ^ 4 + 6 * x ^ 3 - 6 * x ^ 2 * y + 12 * x * y ^ 2 - 4 * y ^ 3 + 15 * x ^ 2 - 6 * x * y + 6 * y ^ 2 + 14 * x + 7) % (p : ℤ) = 0)).card",
+  "source": "763bcf4db62f57bb0563d6899f07f43aaab663b16813aa9f0e183a11b89dc82f",
+  "digest": "1f4942b78ed7167dacc66761967c3fc607f95e5349e5e084746cf12f6d8b6379",
+  "status": "approved"
+}

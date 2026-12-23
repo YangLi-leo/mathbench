@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let μ : Measure (Fin 3 → ℝ) := Measure.pi (fun _ : Fin 3 => volume.restrict (Set.Ioo 0 (2 * Real.pi))); let g : (Fin 3 → ℝ) → ℝ := fun x => Complex.normSq (∑ i : Fin 3, Complex.exp ((x i : ℂ) * Complex.I)); let f : (Fin 3 → ℝ) → ℝ := fun x => Real.log (10 - g x); (2 * Real.pi) ^ 3 ≠ 0 ∧ (∀ x, 0 < 10 - g x) ∧ Integrable f μ ∧ answer = (∫ x, f x ∂μ) / ((2 * Real.pi) ^ 3)",
+  "source": "667486edfac83c18f301218e102612443b5f98bd0b801f1858a031b1c23d1a74",
+  "digest": "993a3a5a946909fdf8b7a38ac4bb518afd2b193c677b02823578f70b960eae16",
+  "status": "approved"
+}

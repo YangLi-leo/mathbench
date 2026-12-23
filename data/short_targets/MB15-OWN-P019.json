@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let P : Set (ℝ × ℝ × ℝ) := {p | |p.1| ≤ 1 ∧ |p.2.1| ≤ 1 ∧ |p.2.2| ≤ 1 ∧ |p.1 + p.2.1 + p.2.2| ≤ (42 / 25 : ℝ) ∧ |p.1 + p.2.1 - p.2.2| ≤ (7 / 4 : ℝ)}; let toTuple (v : Fin 3 → ℝ) : ℝ × ℝ × ℝ := (v 0, v 1, v 2); let lat (B : Matrix (Fin 3) (Fin 3) ℝ) : Set (ℝ × ℝ × ℝ) := {u | ∃ z : Fin 3 → ℤ, u = toTuple (B.mulVec (fun i => (z i : ℝ)))}; let vol : ℝ := (MeasureTheory.volume P).toReal; let S : Set ℝ := {d | ∃ B : Matrix (Fin 3) (Fin 3) ℝ, B.det ≠ 0 ∧ (∀ u v, u ∈ lat B → v ∈ lat B → u ≠ v → Disjoint (interior ((fun x : ℝ × ℝ × ℝ => u + x) '' P)) (interior ((fun x : ℝ × ℝ × ℝ => v + x) '' P))) ∧ (d = vol / |B.det|)}; S.Nonempty ∧ BddAbove S ∧ (sSup S = answer)",
+  "source": "d56af423483bd4bc8f9ee98ab374e34314be7c13deba973415437674ed73c284",
+  "digest": "964cd827d4e70178b1920cdc4971542ac0a72b110d2c06b1685ab3fab1093345",
+  "status": "approved"
+}

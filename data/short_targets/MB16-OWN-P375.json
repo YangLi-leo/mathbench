@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "answer = let f : ℝ → ℝ := fun rho => (1 / (4 * Real.pi)) * ∫ z1 in Set.Icc (-1 : ℝ) 1, ∫ phi1 in Set.Icc (0 : ℝ) (2 * Real.pi), if (abs (rho * Real.sqrt (1 - z1 ^ 2) * Real.cos phi1) ≤ (1 / 2 : ℝ) ∧ abs (rho * Real.sqrt (1 - z1 ^ 2) * Real.sin phi1) ≤ (1 / 2 : ℝ) ∧ abs (rho * z1) ≤ (1 / 2 : ℝ)) then (1 : ℝ) else 0; let h : ℝ → ℝ := fun s => (1 / (2 - Real.sqrt 2)) * ∫ r in Set.Icc (Real.sqrt 2) 2, (1 / 2 : ℝ) * ∫ z in Set.Icc (-1 : ℝ) 1, f (Real.sqrt (s ^ 2 + r ^ 2 - 2 * s * r * z)); 4 * Real.pi * ∫ s in Set.Icc (0 : ℝ) 1, s ^ 2 * (1 - h s) ^ 2",
+  "source": "4710365cd6e1bde69d936fc27f626167dc8a6dbd1ff6f31196663017637de391",
+  "digest": "038ea03257059a1a6a1aafed92a02d54f7306eeda795531283d4d4c39c0ca473",
+  "status": "approved"
+}

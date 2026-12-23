@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "Filter.Tendsto (fun n : ℕ => let N : ℕ := n + 1; let m : ℝ := (∑ a ∈ Finset.Icc 1 N, ∑ b ∈ Finset.Icc 1 N, let A : ℝ := (a : ℝ); let B : ℝ := (b : ℝ); (A / B) ^ (1 / Real.sqrt (A ^ 2 + B ^ 2 + A * B))) / ((N : ℝ) ^ 2); m ^ N) Filter.atTop (nhds answer)",
+  "source": "af9554347ce64987938f79e369aa34b604a0d5ddc08c6a3ed6fc42b8bcf691db",
+  "digest": "18de56ad9256b44f9cc369c110dfcd09f067a2627a9ff3d6d1d7001d6056c96f",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let Program : Type := (Fin 6 × Bool) → Option (Bool × Bool × Fin 6); let State : Type := Bool × Fin 6 × Fin 3 × (Fin 3 → Bool); let init : State := (false, 0, 0, fun _ => false); let step : Program → State → State := fun p s => if s.1 = true then s else (match p (s.2.1, s.2.2.2 s.2.2.1) with | none => (true, s.2.1, s.2.2.1, s.2.2.2) | some (a, b, m) => (false, m, s.2.2.1 + (if b then 1 else 2), Function.update s.2.2.2 s.2.2.1 a)); let Halts : Program → Prop := fun p => ∃ n : ℕ, ((step p)^[n] init).1 = true; answer = Nat.card {p : Program // Halts p} ∧ Nat.card Program = 25 ^ 12",
+  "source": "1cf0e8741a6953c8a64b5a871f4af837772f6d9acfdcbc2364c1d3c42fb50042",
+  "digest": "63493ac7589d89b87079bf0ccb700d85b35289ce1a3563e791e4664f41da63c7",
+  "status": "approved"
+}

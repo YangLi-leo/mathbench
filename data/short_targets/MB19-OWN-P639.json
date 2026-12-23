@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let f : ℝ → ℝ := fun x => (2 / Real.pi) * Real.arctan x; let S : ℝ → ℝ := fun c => ∫ x in c..(c + 1), (1 - f x); (∀ c : ℝ, 0 ≤ c → IntervalIntegrable (fun x => 1 - f x) volume c (c + 1)) ∧ IntegrableOn (fun c => (S c) ^ 4) (Set.Ici (0 : ℝ)) ∧ answer = ∫ c in Set.Ici (0 : ℝ), (S c) ^ 4",
+  "source": "6f886865521f5bb3bbf20ccfdfb7103d7a5217c3aedc4bb0fc45a78115b15ce4",
+  "digest": "9038cce7f877d5e23cbedb7e5467d1b80d8ddcd7ea1e6c3633033c9956bd2dd2",
+  "status": "approved"
+}

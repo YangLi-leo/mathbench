@@ -1,0 +1,7 @@
+{
+  "type": "ℤ",
+  "predicate": "let F (r : Fin 114 → ℤ) : ℤ → ℤ := fun x => ∏ i : Fin 114, (x - r i); ∃ r : Fin 114 → ℤ, F r 1 = (Nat.factorial 114 : ℤ) + 1 ∧ F r 2 = 0 ∧ 0 < F r 3 ∧ answer = F r 3 ∧ (∀ s : Fin 114 → ℤ, ((F s 1 = (Nat.factorial 114 : ℤ) + 1 ∧ F s 2 = 0 ∧ 0 < F s 3) → answer ≤ F s 3))",
+  "source": "88c5e3fa7e5b3b28448d8f7eecd1e8767332bd31c693b0c4c8ed102e32406204",
+  "digest": "b46743c00d0c95badd393b081e9fc2979a1b15d6cdac2dba427ee04eb7e6b226",
+  "status": "approved"
+}

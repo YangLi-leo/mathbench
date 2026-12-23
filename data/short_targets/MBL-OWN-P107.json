@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let f1 : ℝ → ℝ := fun x => if x ≤ 15 then 30 - x else x; let f2 : ℝ → ℝ := fun x => if 26 ≤ x then 52 - x else x; let fy : ℝ → ℝ := fun y => if 2 ≤ y then 4 - y else y; let f4 : ℝ → ℝ := fun x => if x ≤ 20 then 40 - x else x; let punches : Set (ℝ × ℝ) := {(20 + 4, -9 + 2), (20 + 5, -9 + 1), (20 + 3, -9 + 1)}; let holes : Set (ℝ × ℝ) := {p | (p.1 ∈ Set.Icc 0 18) ∧ (p.2 ∈ Set.Icc 0 13) ∧ ((f4 (f2 (f1 p.1)), fy p.2) ∈ punches)}; answer = Set.ncard holes",
+  "source": "bbda02898e59a5ec9619f58d2fc7213aac3e86350032e630ee6782926c35674e",
+  "digest": "55aa284598fc9b80e352c63e404ffadbf85fb9a42d7ed797fd545c7e778edbc5",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let n : ℕ := 30000; let valid : List ℕ → Prop := fun l => l.head? = some 1 ∧ (∀ x ∈ l, 1 ≤ x ∧ x ≤ n) ∧ l.Nodup ∧ (∀ i : ℕ, i + 1 < l.length → (if i % 2 = 0 then (l.getD i 0 ∣ l.getD (i + 1) 0 ∧ l.getD i 0 ≠ l.getD (i + 1) 0) else (l.getD (i + 1) 0 ∣ l.getD i 0 ∧ l.getD i 0 ≠ l.getD (i + 1) 0))); ∃ l : List ℕ, valid l ∧ l.length = answer ∧ ∀ m : List ℕ, valid m → m.length ≤ answer",
+  "source": "2ea2ddffa178fca8b3f5571933282b9775e79466b92735832caee1ae7b694f6b",
+  "digest": "112133bd614399a46520e3d8e9f539570dace2f24a2bf05f88fcecae6ed97b17",
+  "status": "approved"
+}

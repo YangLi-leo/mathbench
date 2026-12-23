@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = ∑ q ∈ (Finset.range 20000000).filter (fun q => q.Prime ∧ (∃ m ∈ Finset.range q, 2 ≤ m ∧ m + 1 = q ∧ (q : ℤ) ∣ ((m : ℤ) ^ m - 1)) ∧ (∀ m ∈ Finset.range q, 2 ≤ m → (q : ℤ) ∣ ((m : ℤ) ^ m - 1) → q ≤ m + 1)), q",
+  "source": "4d87bbb7f6e6f6e7c3eeef09d16bd20cce61b65cadd781e7c7b001a712464de9",
+  "digest": "05fe292e64419ee2a57727ad57ae72a13cc1f99268464d23d77ba0ce998bddb2",
+  "status": "approved"
+}

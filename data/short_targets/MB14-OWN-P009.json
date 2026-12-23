@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let p : ℕ := 170141183460469231731687303715858005083; let k := ZMod p; let f : Polynomial k := Polynomial.X ^ 6 + Polynomial.C (1516400762885083082369372071204806078 : k) * Polynomial.X ^ 5 + Polynomial.C (60892831890511562091680418938941654447 : k) * Polynomial.X ^ 4 + Polynomial.C (126268607288417584650844117360743211285 : k) * Polynomial.X ^ 3 + Polynomial.C (98428674741770394405575486866630609051 : k) * Polynomial.X ^ 2 + Polynomial.C (122929710284183780539195376569343399448 : k) * Polynomial.X + Polynomial.C (145631238797607918630499615367002443894 : k); let S : Set (k × (k × (k × k))) := {q | Irreducible (Polynomial.X ^ 2 + Polynomial.C (q.1) * Polynomial.X + Polynomial.C (q.2.1)) ∧ (Polynomial.X ^ 2 + Polynomial.C (q.1) * Polynomial.X + Polynomial.C (q.2.1)) ∣ (f - (Polynomial.C (q.2.2.1) * Polynomial.X + Polynomial.C (q.2.2.2)) ^ 2)}; Nat.card S = answer",
+  "source": "51d7bc4f6ec52de0c8d3b790f9267415f00106598ac8e160fe0cf2001ddaed12",
+  "digest": "f7c9d74095b9c664320e08b28d9615cc71bbbf6f20a8acc7862a98f91ffa8b37",
+  "status": "approved"
+}

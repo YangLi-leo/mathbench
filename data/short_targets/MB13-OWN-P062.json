@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let p : ℕ := 2 ^ 61 - 1; answer = (Finset.filter (fun a : ℕ × ℕ => (a.1 ^ 13 + a.2 ^ 13) % p = 1 % p) (Finset.product (Finset.range p) (Finset.range p))).card",
+  "source": "3cb7a84c5ff91fa56b1afe2411c400aaa2c792210ad26d64b17203f01481cecc",
+  "digest": "2598d8dd76680bef5da40f3b8c4024629b94f98e60373342bb5674cc78a7a24d",
+  "status": "approved"
+}

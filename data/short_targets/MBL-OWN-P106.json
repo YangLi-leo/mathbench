@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "(∃ parts : List ℕ, parts ≠ [] ∧ (∀ p ∈ parts, 0 < p) ∧ parts.sum = 315 ∧ answer = parts.foldr Nat.lcm 1 ∧ (∀ other : List ℕ, other ≠ [] → (∀ q ∈ other, 0 < q) → other.sum = 315 → other.foldr Nat.lcm 1 ≤ answer))",
+  "source": "cc759f32890b9f7ee9a24796b7f27599c560c753050efbfdf7085df263840e9b",
+  "digest": "825a114b9fc23f55945e519ded950f11395b09a251f15952c31f135356295e14",
+  "status": "approved"
+}

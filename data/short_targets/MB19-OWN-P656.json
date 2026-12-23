@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let cross : (Fin 5 → ℝ × ℝ) → Fin 5 → Fin 5 → ℝ := fun v i j => (v i).1 * (v j).2 - (v i).2 * (v j).1; let A : (Fin 5 → ℝ × ℝ) → ℝ → ℝ := fun v t => (1 / 2 : ℝ) * ∑ j : Fin 5, (∑ i ∈ Finset.univ.filter (fun i : Fin 5 => i < j), cross v i j) * max (0 : ℝ) (min (1 : ℝ) (t - ((j : ℕ) : ℝ))); let μ : MeasureTheory.Measure (Fin 5 → ℝ × ℝ) := MeasureTheory.Measure.pi (fun _ : Fin 5 => ENNReal.ofReal (1 / 4 : ℝ) • MeasureTheory.volume.restrict (Set.Icc (-1 : ℝ) 1 ×ˢ Set.Icc (-1 : ℝ) 1)); answer = (μ {v : Fin 5 → ℝ × ℝ | ∀ t ∈ Set.Icc (0 : ℝ) 5, 0 ≤ A v t}).toReal",
+  "source": "27a364693ba06f8ed1aa7f91873429e3bf6009e1f051974da0243427bb0cced2",
+  "digest": "28b6bde703e5845ff81320485dd50e417d95195707569bdf8b029cb8200fac04",
+  "status": "approved"
+}

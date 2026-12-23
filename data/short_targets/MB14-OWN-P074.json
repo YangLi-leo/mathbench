@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let C : Set (EuclideanSpace ℝ (Fin 2)) := {x | dist x 0 + 1 ≤ 11}; let D : Set ((EuclideanSpace ℝ (Fin 2)) × (EuclideanSpace ℝ (Fin 2)) × (EuclideanSpace ℝ (Fin 2))) := C ×ˢ (C ×ˢ C); let G : Set ((EuclideanSpace ℝ (Fin 2)) × (EuclideanSpace ℝ (Fin 2)) × (EuclideanSpace ℝ (Fin 2))) := {x | x ∈ D ∧ 2 ≤ dist x.1 x.2.1 ∧ 2 ≤ dist x.1 x.2.2 ∧ 2 ≤ dist x.2.1 x.2.2}; (volume G).toReal / (volume D).toReal = answer",
+  "source": "2be531ccc7fe5d71cd0f0ade36280517f2bc874f96658c7dd9ae4823e004b78e",
+  "digest": "603efd57d49e487885776b940d53d9fb448e9f592319e5f5406c5f0fc2e171a8",
+  "status": "approved"
+}

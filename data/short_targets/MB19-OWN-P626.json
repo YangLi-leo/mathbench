@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let μ : MeasureTheory.Measure ℝ := (2⁻¹ : ℝ≥0∞) • MeasureTheory.Measure.restrict volume (Set.Icc (-1 : ℝ) 1); answer = ((MeasureTheory.Measure.pi (fun _ : Fin 7 × Bool => μ)) {x : Fin 7 × Bool → ℝ | |∑ i : Fin 7, x (i, false) * x (i, true)| > (2 : ℝ)}).toReal",
+  "source": "039bfffcd52372b28c384dfeb3237fd430b2812f08ac36f666f1cf8953f6ffe3",
+  "digest": "75c2b60f052844a1afb4e5f17c9417ec42dacfd2f14ec99df1eb6ac147fcb8b0",
+  "status": "approved"
+}

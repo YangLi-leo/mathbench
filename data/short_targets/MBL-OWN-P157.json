@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let L : ℝ → ℝ := fun θ => (θ ^ 3)⁻¹ * Real.exp (-(((39 : ℝ) - 3 * 8 + ((11 : ℝ) - 3) * 6) / θ)); answer > 0 ∧ ∀ θ : ℝ, θ > 0 → L θ ≤ L answer",
+  "source": "49de855065ca075749609335dbb92ad46e417d11eb894dbcda7576cf43d1ee51",
+  "digest": "9645fc5505634b97a7c369fbce7fd5a9e5c605af2764e45dcae70b9fc4f64916",
+  "status": "approved"
+}

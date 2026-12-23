@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let Q : ℕ → Prop := fun p => Nat.Prime p ∧ (p : ℝ) ≠ 0 ∧ ∃ k : ℕ, p = k + 2 ∧ ∃ m : ℕ, p = 106 * m + 1 ∧ ∃ n : ℕ, 0 < n ∧ ((((k.factorial : ℕ) : ℝ) + Real.rpow 6 (((p : ℝ) - 1) / 106) + (p : ℝ) + 2) / (p : ℝ)) = (n : ℝ); ∃ s : Finset ℕ, (∀ p : ℕ, p ∈ s ↔ Q p) ∧ answer = ∑ p ∈ s, p",
+  "source": "3e41dc683f93853653fca292b3948d444dc3750c05207e49ee7df09910cf4433",
+  "digest": "165c04cf1b238daa210cd6683ecb6957adb4862e7f07134bc7dd60184da971d0",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let Token : Type := Option (Fin 4); let step : List ℚ → Token → Option (List ℚ) := fun s t => match s, t with | s, none => some (24 :: s) | b :: a :: rest, some ⟨0, _⟩ => some ((a + b) :: rest) | b :: a :: rest, some ⟨1, _⟩ => some ((a - b) :: rest) | b :: a :: rest, some ⟨2, _⟩ => some ((a * b) :: rest) | b :: a :: rest, some ⟨3, _⟩ => if b = 0 then none else some ((a / b) :: rest) | _, _ => none; let run : List Token → Option (List ℚ) := fun ts => ts.foldl (fun s t => match s with | some u => step u t | none => none) (some []); let value : List Token → Option ℚ := fun ts => match run ts with | some [q] => some q | _ => none; let Rep : ℕ → Prop := fun n => ∃ ts : List Token, ts.length = 47 ∧ (ts.filter (fun t => decide (t = none))).length = 24 ∧ value ts = some (n : ℚ); 0 < answer ∧ ¬ Rep answer ∧ ∀ n : ℕ, 0 < n → n < answer → Rep n",
+  "source": "b308c687e6e8af2ee4ad2c54f0e8cf81806464a2516180903eba662c53e09fac",
+  "digest": "6647f32c2b1ebba2e18409b7d79d458ea803247a46912d7ff1add744806d5ac2",
+  "status": "approved"
+}

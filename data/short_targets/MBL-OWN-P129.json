@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = Set.ncard {p : EuclideanSpace ℝ (Fin 2) × ℕ | 1 ≤ p.2 ∧ p.2 ≤ 16 ∧ Set.ncard (Metric.sphere p.1 (p.2 : ℝ) ∩ Metric.sphere 0 5) = 1 ∧ Set.ncard (Metric.sphere p.1 (p.2 : ℝ) ∩ Metric.sphere (EuclideanSpace.single 0 21) 4) = 1}",
+  "source": "0f38735cc0dec803d561b894b38eb5a0bd493e0647e5f53ee81fbe8d8145864c",
+  "digest": "f657b799343a8a88ca2fb18752b767f5abc9c79bd993fdae691fbb1ef9682bcf",
+  "status": "approved"
+}

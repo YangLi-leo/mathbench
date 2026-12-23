@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let isTD {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop := ∀ v : V, ∃ w : V, w ∈ S ∧ G.Adj v w; let isMinTD {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop := isTD G S ∧ ∀ T : Finset V, T ⊂ S → ¬ isTD G T; let isWTD {V : Type} (G : SimpleGraph V) : Prop := ∀ S T : Finset V, isMinTD G S → isMinTD G T → S.card = T.card; let isDom {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop := ∀ v : V, v ∈ S ∨ ∃ w : V, w ∈ S ∧ G.Adj v w; let isIndDom {V : Type} (G : SimpleGraph V) (S : Finset V) : Prop := isDom G S ∧ ∀ u ∈ S, ∀ v ∈ S, ¬ G.Adj u v; let gamma {V : Type} (G : SimpleGraph V) : ℕ := sInf {k : ℕ | ∃ S : Finset V, isDom G S ∧ S.card = k}; let indepDom {V : Type} (G : SimpleGraph V) : ℕ := sInf {k : ℕ | ∃ S : Finset V, isIndDom G S ∧ S.card = k}; let bad {V : Type} (G : SimpleGraph V) : Prop := G.Connected ∧ 3 * gamma G = indepDom G ∧ ¬ isWTD G; (∃ G : SimpleGraph (Fin answer), bad G) ∧ ∀ n : ℕ, n < answer → ∀ G : SimpleGraph (Fin n), ¬ bad G",
+  "source": "b8ffb7e2e0957f9ce4d133911e8c55596e8a2f66f3ba8621c4f99c7562f566b6",
+  "digest": "e6f775c292593cb6728d78fc679ba17bbdf19ba63f486c9f9015fad109891f04",
+  "status": "approved"
+}

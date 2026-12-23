@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let f : ℝ → ℝ := fun x => x ^ 3 * Real.arctan x / Real.sqrt (x ^ 8 + 14 * x ^ 4 + 1); (∀ x : ℝ, 0 < x ^ 8 + 14 * x ^ 4 + 1) ∧ IntervalIntegrable f MeasureTheory.volume 0 1 ∧ answer = ∫ x in (0 : ℝ)..1, f x",
+  "source": "667054964e1d3ecc613afaedf78a89ee9f4bcb1d8444185762de8e8cf0507ea4",
+  "digest": "8310ff24b0fd56358f6b7a5d567a916fb6fd6361543574a90fb5fd6a51bd15ff",
+  "status": "approved"
+}

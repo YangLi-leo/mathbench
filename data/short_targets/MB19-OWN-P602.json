@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "answer = (let μ : Measure (Fin 5 → ℝ) := Measure.pi (fun _ => volume.restrict (Set.Ico 0 (2 * Real.pi))); let S : Set (Fin 5 → ℝ) := {θ | let center : Fin 6 → ℂ := fun i => ∑ k : Fin i.val, 2 * Complex.exp ((θ (Fin.castLE (Nat.le_of_lt_succ i.isLt) k)) * Complex.I); ∀ i j : Fin 6, i < j → 4 ≤ ‖center i - center j‖ ^ 2}; (μ S).toReal / (2 * Real.pi) ^ 5)",
+  "source": "302168949f50649f3074319d34d6edb643ca791da82c2dccab18094748a3aa8a",
+  "digest": "99ddab795db632e7da52d0a2d8b954570c4809fb592be71b5469e4daf843e8e2",
+  "status": "approved"
+}

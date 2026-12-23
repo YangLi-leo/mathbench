@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let y : ℝ → ℝ := fun x => ((5 + Real.sqrt 17) / (2 * Real.sqrt 2)) * Real.sqrt (1 - x ^ 4); let speed : ℝ → ℝ := fun x => Real.sqrt (1 + (deriv y x) ^ 2); (2 * Real.sqrt 2 ≠ 0) ∧ IntervalIntegrable speed MeasureTheory.volume 0 1 ∧ answer = ∫ x in (0 : ℝ)..1, speed x",
+  "source": "4db19b3a16176b606cafff90624d2a4c74f589b141ac1ad734b87edd78a2136d",
+  "digest": "935f9e88f6c55db2c97f2c22f6b862312c404cb44ef4b20a57600894c74f5b5c",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let E := EuclideanSpace ℝ (Fin 3); let B : Set E := Metric.closedBall 0 1; let b : ℝ := (4 / 3 : ℝ) * Real.pi; let r (p : E × (E × E)) : ℝ := sInf {ρ : ℝ | ∃ c : E, 0 ≤ ρ ∧ dist p.1 c ≤ ρ ∧ dist p.2.1 c ≤ ρ ∧ dist p.2.2 c ≤ ρ}; let v (p : E × (E × E)) : ℝ := b * (r p) ^ 3; IntegrableOn v (B ×ˢ (B ×ˢ B)) volume ∧ (b ^ 3)⁻¹ * (∫ p in B ×ˢ (B ×ˢ B), v p ∂volume) = answer",
+  "source": "288e1940c3e1db8e20a14451c6d51b9a4bdc0a39300422c30c711745ad9093d0",
+  "digest": "42d75fe749fda68409c4fbffcd6320feef1b4082dfae56070bf09343b0e538a2",
+  "status": "approved"
+}

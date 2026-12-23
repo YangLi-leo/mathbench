@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let E := EuclideanSpace ℝ (Fin 3); let B : Set E := Metric.closedBall (0 : E) 1; let μ : MeasureTheory.Measure E := (MeasureTheory.volume B)⁻¹ • (MeasureTheory.volume.restrict B); answer = ENNReal.toReal (MeasureTheory.Measure.pi (fun _ : Fin 8 => μ) {f : Fin 8 → E | (∀ i, f i ∈ B) ∧ Function.Injective f ∧ (∀ i, f i ∉ convexHull ℝ (Set.diff (Set.range f) {f i}))})",
+  "source": "e10e43802a011fb59aec7872dd4dddca98aac47af0b55b3076db06a59a88564a",
+  "digest": "3a7473b9e7909a6d8b021653436b37e91539c44a23868cbf6aac845e9b894e37",
+  "status": "approved"
+}

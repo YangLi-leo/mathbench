@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let density (θ : ℝ) (z : Fin 3 → ℝ) : ℝ≥0∞ := ENNReal.ofReal ((Real.exp (-(abs (z 0 - θ))) / 2) * (Real.exp (-(abs (z 1 - θ))) / 2) * (Real.exp (-(abs (z 2 - θ))) / 2)); let risk (T : (Fin 3 → ℝ) → ℝ) : ℝ≥0∞ := ⨆ θ : ℝ, (∫⁻ z, ENNReal.ofReal ((T z - θ) ^ 2) * density θ z ∂MeasureTheory.volume); 0 ≤ answer ∧ ENNReal.ofReal answer = sInf {r : ℝ≥0∞ | ∃ T : (Fin 3 → ℝ) → ℝ, Measurable T ∧ r = risk T}",
+  "source": "4d5537d85fe822eb60b337bf54dd54ed479087d74b17a1a24fbbb34465c9cba5",
+  "digest": "6ce2af18f4de9d35bd455cc8190c73599bb00c105f71c99908d8f8fadae5b4a9",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let torusDist : ℝ → ℝ → ℝ := fun a b => min (|a - b|) (12 - |a - b|); let board : Set (ℝ × ℝ) := Set.Ico 0 12 ×ˢ Set.Ico 0 12; let p : ℝ := (MeasureTheory.volume {x : Fin 5 → ℝ × ℝ | (∀ i : Fin 5, x i ∈ board) ∧ ∀ i j : Fin 5, i ≠ j → (torusDist (x i).1 (x j).1) ^ 2 + (torusDist (x i).2 (x j).2) ^ 2 ≥ 4}).toReal / (12 : ℝ) ^ 10; answer = ((Int.floor (p * (10 : ℝ) ^ 42 + 1 / 2) : ℤ) : ℝ) / (10 : ℝ) ^ 42",
+  "source": "7a00031fbe6a6c3affd4967301fe661d5d5f490372c041b68020962a9289d4af",
+  "digest": "3a3033a0e0b1b678df1dd54c59ed6c8a98ac3cabc8812bd5de1438227899b196",
+  "status": "approved"
+}

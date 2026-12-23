@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let U : Set (ℝ × ℝ) := Set.Icc (0 : ℝ) (1 : ℝ) ×ˢ Set.Icc (0 : ℝ) (1 : ℝ); let m : MeasureTheory.Measure (ℝ × ℝ) := MeasureTheory.volume.restrict U; let μ : MeasureTheory.Measure (((ℝ × ℝ) × (ℝ × ℝ)) × (ℝ × ℝ)) := (m.prod m).prod m; let f : (((ℝ × ℝ) × (ℝ × ℝ)) × (ℝ × ℝ)) → ℝ := fun p => (let A := p.1.1; let B := p.1.2; let C := p.2; let d := (B.1 - A.1) * (C.2 - A.2) - (B.2 - A.2) * (C.1 - A.1); let area := |d| / 2; let a2 := (B.1 - C.1) ^ 2 + (B.2 - C.2) ^ 2; let b2 := (A.1 - C.1) ^ 2 + (A.2 - C.2) ^ 2; let c2 := (A.1 - B.1) ^ 2 + (A.2 - B.2) ^ 2; if (d ≠ 0 ∧ a2 ≠ 0 ∧ b2 ≠ 0 ∧ c2 ≠ 0) then 16 * area ^ 3 / (Real.pi * a2 * b2 * c2) else 0); MeasureTheory.Integrable f μ ∧ (answer = ∫ p, f p ∂μ)",
+  "source": "97bd6a471f74707334c168e8b72a69b604fe50570e104186fadd38b646d0a647",
+  "digest": "5214dc734643fbd4e0d4b4658a1fd63ed9964da33f4c0eec6f5401a0cd8af2b7",
+  "status": "approved"
+}

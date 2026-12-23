@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "∃ a : ℕ → ℕ, a 0 = 3 ∧ (∀ k : ℕ, 0 < a (k + 1) ∧ Nat.factorial (a (k + 1)) ≤ (a k) ^ (a k) ∧ ∀ m : ℕ, 0 < m → Nat.factorial m ≤ (a k) ^ (a k) → m ≤ a (k + 1)) ∧ (∀ k : ℕ, k < answer → a k ≤ (10 : ℕ) ^ ((10 : ℕ) ^ 9)) ∧ (10 : ℕ) ^ ((10 : ℕ) ^ 9) < a answer",
+  "source": "859fe3ba6875f3760fc48177d6deb01e1dc346f6961347bfc171b3ae960ffcc0",
+  "digest": "b8faa35133b7cbe2c42dfa7ee7c351bed8283192c904d3d3b72a741f67a73366",
+  "status": "approved"
+}

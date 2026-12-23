@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let μ : MeasureTheory.Measure (Fin 8 → ℝ) := MeasureTheory.Measure.pi (fun _ : Fin 8 => ProbabilityTheory.gaussianReal (0 : ℝ) 1); let m : (Fin 8 → ℝ) → ℝ := fun x => Finset.univ.sup' Finset.univ_nonempty x; MeasureTheory.Integrable m μ ∧ answer = ∫ x, m x ∂μ",
+  "source": "39f0252393212802138b8f3d605885b53a8482aff9499b5da9d68f11fd24dfab",
+  "digest": "a2ed8d09498a439e1e3e47316480755c8d0f547771e60332ea2f2d354812f968",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = (let cells : Finset (Fin 3 × Fin 34) := Finset.univ; let adjacent : (Fin 3 × Fin 34) → (Fin 3 × Fin 34) → Prop := fun a b => ((a.1 = b.1 ∧ (a.2.val + 1 = b.2.val ∨ b.2.val + 1 = a.2.val)) ∨ (a.2 = b.2 ∧ (a.1.val + 1 = b.1.val ∨ b.1.val + 1 = a.1.val))); let placements : Finset (Finset (Fin 3 × Fin 34)) := cells.powerset.filter (fun d => d.card = 2 ∧ (∃ a ∈ d, ∃ b ∈ d, a ≠ b ∧ adjacent a b)); (placements.powerset.filter (fun T => (T.card * 2 = cells.card) ∧ (T.biUnion (fun d => d) = cells))).card)",
+  "source": "e89caa2da27ec41009509bb757906ab4841d24bb0481ea2da535d6d1ca3a5c6a",
+  "digest": "a197a726f8aa5b847aa449ec630c8e1bfdcf69fb256865a06ead253694991f35",
+  "status": "approved"
+}

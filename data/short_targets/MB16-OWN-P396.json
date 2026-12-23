@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let N := {n : ℕ // 2 ≤ n}; let P : N → ℝ := fun n => ((Finset.univ.filter fun M : Matrix (Fin 4) (Fin 4) (Fin n.val) => Matrix.det (fun i j => ((M i j).val : ℚ) + 1) = 0).card : ℝ) / (n.val : ℝ) ^ 16; let f : N → ℝ := fun n => (n.val : ℝ) ^ 4 * P n; ∃ c : ℝ, Filter.Tendsto (fun n : N => f n / Real.log (n.val : ℝ)) Filter.atTop (nhds c) ∧ Filter.Tendsto (fun n : N => f n - c * Real.log (n.val : ℝ)) Filter.atTop (nhds answer)",
+  "source": "9a4a26ba6823020ac8d6bde715eeeca0aee9a78f3935517618ed2d3a48a8739c",
+  "digest": "1171792e558ad469c8b8e31f8123d359ac29384045c313d7890f2e22d7043ed5",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let n : ℕ := 517452395; let m : ℕ := 2 * n; let h : (Fin m → Bool) → ℕ → ℤ := fun f k => ∑ i ∈ Finset.univ.filter (fun i : Fin m => i.val < k), if f i = true then 1 else -1; let valid : Finset (Fin m → Bool) := Finset.univ.filter (fun f => (Finset.univ.filter (fun i : Fin m => f i = true)).card = n ∧ (Finset.univ.filter (fun i : Fin m => f i = false)).card = n ∧ h f m = 0 ∧ ∀ k : Fin (m + 1), 0 ≤ h f k.val); let ret := fun f : Fin m → Bool => Finset.univ.filter (fun k : Fin (m + 1) => k.val ≠ 0 ∧ h f k.val = 0); let good := valid.filter (fun f => (ret f).card = 3); 0 < valid.card ∧ answer = (good.card : ℝ) / (valid.card : ℝ)",
+  "source": "847552309cfe40a6ee271fd3220335003d7f904286c20d34d3446d68c16604a3",
+  "digest": "1e90cd2c8ad12221177ecc2061ac3263ff6c60a0fd6f8986fb6aadeba6d7d777",
+  "status": "approved"
+}

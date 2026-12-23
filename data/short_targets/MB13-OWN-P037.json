@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let f : ℝ → ℝ := fun y => Real.sqrt (1 + Real.rpow (1 + y ^ 2) (-2 : ℝ)) - 1; MeasureTheory.IntegrableOn f (Set.Ioi (0 : ℝ)) ∧ answer = ∫ y in Set.Ioi (0 : ℝ), f y",
+  "source": "6af93260d6fb6e5813ad43aee842bd8a11883dedaaa1efa1f6aa6589dafa9d1a",
+  "digest": "6e419834f2abf41cdde6c1f8b36b6c0db054be69e3718f435caec10944c1b140",
+  "status": "approved"
+}

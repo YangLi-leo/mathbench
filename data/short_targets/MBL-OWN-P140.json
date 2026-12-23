@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let rec run : List ℕ → Bool → List ℕ → ℕ → ℕ → Bool → Bool := fun deck current pile cara dan last => match deck with | [] => cond last (decide (cara + pile.length > dan)) (decide (cara > dan + pile.length)) | x :: xs => if x ∈ pile then cond current (run xs current [] (cara + pile.length + 1) dan true) (run xs current [] cara (dan + pile.length + 1) false) else run xs (Bool.not current) (x :: pile) cara dan last; let valid (d : Fin 15 → Fin 5) : Bool := decide (∀ i : Fin 5, (Finset.univ.filter fun k : Fin 15 => d k = i).card = 3); let decks : Finset (Fin 15 → Fin 5) := Finset.univ.filter fun d => valid d = true; let good : Finset (Fin 15 → Fin 5) := decks.filter fun d => run (List.ofFn fun k : Fin 15 => (d k).val + 1) true [] 0 0 false = true; answer = ((good.card : ℝ) / (decks.card : ℝ)) ∧ (0 : ℝ) < (decks.card : ℝ)",
+  "source": "3ff084a28719dad079b57c15d1b47ef8e11bdef581a89443666ac263e1b6b8d6",
+  "digest": "31c4b879508a07f101b6fcd82190c512848e441474f8b012171b22f3e15aa0be",
+  "status": "approved"
+}

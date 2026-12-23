@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "∃ k : ℕ, 57 = 5 * k + answer ∧ answer < 5",
+  "source": "81f0ccf37311a828cc900c7f5dca9603d7f0f277a80f7f6e6dd46ef390ff6f65",
+  "digest": "93fcc99fac34e66ee410b1ff21a918e450e60d1f5c2906317fb6880575fd4880",
+  "status": "approved"
+}

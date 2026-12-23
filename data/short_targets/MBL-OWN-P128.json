@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = ∑ k ∈ Finset.range 16, (7575328825591701 / (10 ^ k))",
+  "source": "c57d48101bf52edc478dfd0bce748cfb73aa6011de4881ea55de4fef9fe7c056",
+  "digest": "4296ac85ce661373406f04a5c82d8094490031d4535d92d3fa78e6ed1af47e00",
+  "status": "approved"
+}

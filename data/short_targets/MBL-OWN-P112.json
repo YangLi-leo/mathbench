@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = ∑ i ∈ Finset.Icc 1 297449, ∑ j ∈ Finset.Icc 1 297449, Nat.gcd i j",
+  "source": "3bbbee8af405b966a9bb2c9ba054c8c6678c7ac44ed16277249617e4c34b64d9",
+  "digest": "8d83cf0b92f7b85250a787c1275912d01ce59cfbadcc4bfac391dd0df912fb23",
+  "status": "approved"
+}

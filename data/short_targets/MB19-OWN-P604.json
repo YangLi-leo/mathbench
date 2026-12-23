@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let sinc : ℝ → ℝ := fun t => if t = 0 then 1 else Real.sin t / t; MeasureTheory.IntegrableOn (fun x : ℝ => ∏ k ∈ Finset.range 71, sinc (x / (2 * (k : ℝ) + 1))) (Set.Ioi (0 : ℝ)) ∧ answer = ∫ x in Set.Ioi (0 : ℝ), ∏ k ∈ Finset.range 71, sinc (x / (2 * (k : ℝ) + 1))",
+  "source": "b7b9db1cad0bc0f4a5d76f0da8d5fd6343db2223889cf9fce21e9fb65f2641f1",
+  "digest": "27223ff9dd639a273068d713ca0a1147e06afe9d34a2ab79168f271f0ade4158",
+  "status": "approved"
+}

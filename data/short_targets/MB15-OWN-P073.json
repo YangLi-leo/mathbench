@@ -1,0 +1,7 @@
+{
+  "type": "ℚ",
+  "predicate": "let d : Equiv.Perm (Fin 9) → Equiv.Perm (Fin 9) → ℚ := fun a b => ∑ x : Fin 9, ∑ y : Fin 9, if x < y ∧ (((a x < a y) ∧ ¬ (b x < b y)) ∨ (¬ (a x < a y) ∧ (b x < b y))) then (1 : ℚ) else 0; let n : ℚ := (Fintype.card (Equiv.Perm (Fin 9)) : ℚ) ^ 3; n ≠ 0 ∧ answer = (∑ p : Equiv.Perm (Fin 9), ∑ q : Equiv.Perm (Fin 9), ∑ r : Equiv.Perm (Fin 9), (Finset.univ : Finset (Equiv.Perm (Fin 9))).inf' Finset.univ_nonempty (fun s : Equiv.Perm (Fin 9) => d p s + d q s + d r s)) / n",
+  "source": "3d2cc999e2bd7344c68536419cd2bb0c3a27cc7eaf1394049ae5f41c7ac68cb6",
+  "digest": "51e23b20982e5c669ea16b5c4d3cddfb077f1f89e3635ac148174cf492b561cd",
+  "status": "approved"
+}

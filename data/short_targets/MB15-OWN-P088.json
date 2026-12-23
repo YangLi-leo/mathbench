@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "answer = ∑' n : ℕ, let eq : (Fin (n + 1) → Fin 4 → Fin 2) → ℕ → Prop := fun r m => ∀ i j : Fin 4, (Finset.univ.filter (fun t : Fin (n + 1) => t.val < m ∧ r t i = 0)).card = (Finset.univ.filter (fun t : Fin (n + 1) => t.val < m ∧ r t j = 0)).card; let S : Finset (Fin (n + 1) → Fin 4 → Fin 2) := Finset.univ.filter (fun r => eq r (n + 1) ∧ ∀ k : Fin n, ¬ eq r (k.val + 1)); (S.card : ℝ) / (6 : ℝ) ^ (4 * (n + 1))",
+  "source": "14ddf974d4a3d7df274f002aa954b461cb46688141d875f8cf19832f376ce293",
+  "digest": "c812777bac7ac9e958bb29d663ded54ba6669c578e4819762204bb23a7c0fa89",
+  "status": "approved"
+}

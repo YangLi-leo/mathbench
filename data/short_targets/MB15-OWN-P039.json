@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let S : Set (ℝ × ℝ) := {p | p.2 = p.1 ^ 2 + Real.sin p.1 + Real.sin (Real.sqrt 2 * p.1) + Real.sin (Real.sqrt 3 * p.1) ∧ p.2 = (1 + (42 : ℝ) ^ (-18 : ℤ)) * p.1 ^ 2}; Set.Finite S ∧ answer = Nat.card S",
+  "source": "3289477ed07de9edd1f7f69bcd135e6c2736adbc553a01d0256a87d1169e7f2c",
+  "digest": "1a5e5d87970c80f61bf39b1714aef74d9e734a81e7bdd983ab726a60095a05d2",
+  "status": "approved"
+}

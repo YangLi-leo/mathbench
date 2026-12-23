@@ -1,0 +1,7 @@
+{
+  "type": "ℤ",
+  "predicate": "let r : ℝ := Real.sqrt (2483219637106679287122 : ℝ); ∀ n : ℤ, |(answer : ℝ) - r| ≤ |(n : ℝ) - r|",
+  "source": "4d5fa096130b90967206f543ecff935e4b229e1802fc22593be674e533d4e7ae",
+  "digest": "3341958323e4e1f94cf3d314c3ceef82b95eaa61219631bd66c9ba814ca28ea8",
+  "status": "approved"
+}

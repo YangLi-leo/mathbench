@@ -1,0 +1,7 @@
+{
+  "type": "ℚ",
+  "predicate": "let names : List (List ℕ) := [[122,101,114,111],[111,110,101],[116,119,111],[116,104,114,101,101],[102,111,117,114],[102,105,118,101],[115,105,120],[115,101,118,101,110],[101,105,103,104,116],[110,105,110,101]]; let name (d : Fin 10) : List ℕ := names[d.val]; let letters (a : Fin 21 → Fin 10) : List ℕ := (List.ofFn a).flatMap name; let value (l : List ℕ) : ℕ := l.foldl (fun n b => 256 * n + b) 0; let score (a : Fin 21 → Fin 10) : ℕ := value ((letters a).mergeSort (fun x y => y ≤ x)); let sumLabel (a : Fin 21 → Fin 10) : ℕ := ∑ i, (a i).val; let good (p : (Fin 21 → Fin 10) × (Fin 21 → Fin 10)) : Prop := sumLabel p.1 > sumLabel p.2; let win (p : (Fin 21 → Fin 10) × (Fin 21 → Fin 10)) : Prop := score p.1 > score p.2; let A := {p : (Fin 21 → Fin 10) × (Fin 21 → Fin 10) // good p}; let B := {p : (Fin 21 → Fin 10) × (Fin 21 → Fin 10) // good p ∧ win p}; 0 < Fintype.card A ∧ answer = (Fintype.card B : ℚ) / (Fintype.card A : ℚ)",
+  "source": "6649a390ae1339e67477e4f37c1db9f76988e2e5f70658e44384f7810a1ccfbb",
+  "digest": "77b7b4074d824c8fdda9465e8288fcf3b4fdd0f82c3cd236fe1eaed318f3211e",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let valid (μ : Measure ℝ) : Prop := IsProbabilityMeasure μ ∧ (∀ᵐ p ∂μ, p ∈ Set.Icc (0 : ℝ) 1) ∧ (∫ p, p ∂μ) = (47 : ℝ) / 77 ∧ (∫ p, p ^ 2 ∂μ) = (269 : ℝ) / 539 ∧ Integrable (fun p : ℝ => p) μ ∧ Integrable (fun p : ℝ => p ^ 2) μ ∧ Integrable (fun p : ℝ => p ^ 3) μ ∧ Integrable (fun p : ℝ => p ^ 4) μ; ∃ μ : Measure ℝ, valid μ ∧ 0 < (∫ p, p ^ 3 ∂μ) ∧ answer = ((∫ p, p ^ 4 ∂μ) / (∫ p, p ^ 3 ∂μ)) ∧ ∀ ν : Measure ℝ, valid ν → 0 < (∫ p, p ^ 3 ∂ν) → ((∫ p, p ^ 4 ∂ν) / (∫ p, p ^ 3 ∂ν)) ≤ answer",
+  "source": "095ed310a862a433e7c7085f9bd73310cd9908b53c61803b60f61a66618ea820",
+  "digest": "9af9de3100762776461ea48ad08af9bfd46ba5f4000d6f9fdbc9770f3d7ace97",
+  "status": "approved"
+}

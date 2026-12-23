@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let P : (Fin 3 → Fin 3 → ℕ) → Prop := fun M => (∀ i j : Fin 3, 0 < M i j) ∧ (∃ s : ℕ, (∀ i : Fin 3, ∑ j : Fin 3, M i j = s) ∧ (∀ j : Fin 3, ∑ i : Fin 3, M i j = s)) ∧ (∀ i : Fin 3, M i 0 = M i 1); let f : {M : Fin 3 → Fin 3 → ℕ // P M} → ℝ := fun M => (1 : ℝ) / ∏ i : Fin 3, ∏ j : Fin 3, (M.1 i j : ℝ); Summable f ∧ answer = ∑' M : {M : Fin 3 → Fin 3 → ℕ // P M}, f M",
+  "source": "a726f19a504b34abaa8e94c2cd114b4193345cc9af3fcc845c65470d250e15b8",
+  "digest": "5ffa868cf6cd6c2b484656f645eba4fa994592973a5c59f1338967221bc4614a",
+  "status": "approved"
+}

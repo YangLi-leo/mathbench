@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "answer = (3 : ℝ) * (4 : ℝ)",
+  "source": "6002ee95cb0e80b7c6a17976d1df113f2e03bacca5f7358f81531696adb7d69d",
+  "digest": "df4807fd6d823474f9fb6d9b323e81e47bb7156a5191adb4408ef9854abfc998",
+  "status": "approved"
+}

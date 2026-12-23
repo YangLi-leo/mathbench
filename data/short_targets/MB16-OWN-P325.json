@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "∃! p : ℝ × ℝ × ℝ, let a := p.1; let b := p.2.1; let c := p.2.2; let q : Polynomial ℝ := Polynomial.C a * Polynomial.X ^ 2 + Polynomial.C b * Polynomial.X + Polynomial.C c; let P : Polynomial ℝ := Polynomial.X ^ 5 + 4 * Polynomial.X ^ 2 + 3 * q ^ 3 - 18 * q - 18 * Polynomial.X; (1 / 5 < a ∧ a < 2 / 9 ∧ a ≠ 0) ∧ (∃ r1 r2 r3 : ℝ, r1 ≠ r2 ∧ r1 ≠ r3 ∧ r2 ≠ r3 ∧ P = Polynomial.C (3 * a ^ 3) * (Polynomial.X - Polynomial.C r1) ^ 2 * (Polynomial.X - Polynomial.C r2) ^ 2 * (Polynomial.X - Polynomial.C r3) ^ 2) ∧ answer = c",
+  "source": "81518ad3544007b6fd2e069d4181bbc63532d8a84224bd08a6b7d26d44d3e0cc",
+  "digest": "be2c0234337f90748b30f7882ca340b397ba7f83257f6c5b23cd80b9b9bbd310",
+  "status": "approved"
+}

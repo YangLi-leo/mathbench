@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let N : ℕ := 1127600533740; let gap : ℕ → ℕ := fun j => if j % 5 = 0 then 3 else if j % 5 = 1 then 25 else if j % 5 = 2 then 30 else if j % 5 = 3 then 2 else 8; let pos : Fin N → ℕ := fun i => ∑ j ∈ Finset.range i.val, gap j; let cross : ℕ → (Fin N → Fin N) → Fin N → Prop := fun k p i => ((i.val < k ∧ k ≤ (p i).val) ∨ (k ≤ i.val ∧ (p i).val < k)); let matching : (Fin N → Fin N) → Prop := fun p => ∀ i, p (p i) = i ∧ p i ≠ i; let count : ℕ → (Fin N → Fin N) → ℕ := fun k p => (Finset.univ.filter (fun i : Fin N => i < p i ∧ cross k p i)).card; let cost : (Fin N → Fin N) → ℕ := fun p => ∑ i : Fin N, if i < p i then Int.natAbs ((pos i : ℤ) - (pos (p i) : ℤ)) else 0; ∃ p : Fin N → Fin N, matching p ∧ count 563800266870 p = 388936420 ∧ count 563827858264 p = 367019960 ∧ cost p = answer ∧ ∀ q : Fin N → Fin N, matching q → count 563800266870 q = 388936420 → count 563827858264 q = 367019960 → cost p ≤ cost q",
+  "source": "0f1fade21cfdd23a2a82aa13aed195517d9a2bea4713ef8279fc4ad5d318572b",
+  "digest": "d06303466ac20972cc6f535ff496871e3df97ae7364aa1b2211a9e0c9607ef44",
+  "status": "approved"
+}

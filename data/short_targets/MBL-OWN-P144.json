@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "∃ F : ℝ → ℝ, ContinuousOn F (Set.Icc 0 1) ∧ (∀ x ∈ Set.Icc (0 : ℝ) 1, F x ∈ Set.Icc 0 1) ∧ F 0 = 0 ∧ F 1 = 1 ∧ (∀ x ∈ Set.Icc (0 : ℝ) 1, F (x / 2) = (1 / 4 : ℝ) * F x ∧ F ((1 + x) / 2) = 1 / 4 + (3 / 4 : ℝ) * F x) ∧ (∀ t : ℝ, 1 < t → F t = 1) ∧ IntervalIntegrable (fun x : ℝ => F x * F (x + (3 / 7 : ℝ))) MeasureTheory.volume 0 1 ∧ answer = ∫ x in (0 : ℝ)..1, F x * F (x + (3 / 7 : ℝ))",
+  "source": "81f347bf2da0320478658c665e339718a7dbaedef992cb7cf4f76cf2aaeeb192",
+  "digest": "831ca46843c3a656dc5d300409b6f7debed822bb56d12d0dfebc098dc2f61739",
+  "status": "approved"
+}

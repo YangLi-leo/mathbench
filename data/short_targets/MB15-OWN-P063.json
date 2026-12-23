@@ -1,0 +1,7 @@
+{
+  "type": "ℚ",
+  "predicate": "let P : (Fin 14 → Fin 6) → Polynomial ℤ := fun a => ∑ i : Fin 14, Polynomial.C (((a i).val + 1 : ℕ) : ℤ) * Polynomial.X ^ (i : ℕ); answer = (((Set.ncard {a : Fin 14 → Fin 6 | ∃ f g : Polynomial ℤ, 1 ≤ f.natDegree ∧ 1 ≤ g.natDegree ∧ P a = f * g} : ℕ) : ℚ) / (6 : ℚ) ^ 14)",
+  "source": "e56d038f747ec72cc4f620a0bd7c4dd00d3dc4bca83f3d5c7334965f33ca4b66",
+  "digest": "234f335af42cad30d501de6ca71234331e37e11b8b4b3121bc054b24d7e9e95f",
+  "status": "approved"
+}

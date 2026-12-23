@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "∃ a : ℕ → ℤ, a 0 = 1 ∧ a 1 = 1 ∧ a 2 = 1 ∧ a 3 = 1 ∧ (∀ n : ℕ, a (n + 4) * a n = a (n + 3) * a (n + 1) + a (n + 2) ^ 2) ∧ Tendsto (fun X : ℝ => (Set.ncard {p : ℕ | (p : ℝ) ≤ X ∧ Nat.Prime p ∧ (∃ n : ℕ, (p : ℤ) ∣ a n) ∧ (∃ m : ℕ, 1 ≤ m ∧ (p : ℤ) ∣ ((2 : ℤ) ^ m + 1))} : ℝ) / (Set.ncard {p : ℕ | (p : ℝ) ≤ X ∧ Nat.Prime p} : ℝ)) atTop (nhds answer)",
+  "source": "a02a8061ebc9f1ca393983099280f66da7308a35c33b4f83b0e43c39223615c5",
+  "digest": "e4c72e445be0b8af9c008c5bba235e46d3eed5a4edb7edae4b7e1f280636bad4",
+  "status": "approved"
+}

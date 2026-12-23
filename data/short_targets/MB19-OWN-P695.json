@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let ρ : MeasureTheory.Measure ℝ := (2 : ℝ≥0∞)⁻¹ • MeasureTheory.volume.restrict (Set.Icc (-1 : ℝ) (1 : ℝ)); let μ : MeasureTheory.Measure (Fin 2 → Fin 3 → ℝ) := MeasureTheory.Measure.pi (fun _ : Fin 2 => MeasureTheory.Measure.pi (fun _ : Fin 3 => ρ)); let ν : MeasureTheory.Measure ((Fin 2 → Fin 3 → ℝ) × (Fin 2 → Fin 3 → ℝ)) := μ.prod μ; answer = (ν {p : (Fin 2 → Fin 3 → ℝ) × (Fin 2 → Fin 3 → ℝ) | let A := p.1; let B := p.2; let M : Fin 3 → Fin 3 → ℝ := fun i j => if i = 0 then A 0 j * B 0 j else if i = 1 then A 1 j * B 1 j else 1; abs (∑ σ : Equiv.Perm (Fin 3), M 0 (σ 0) * M 1 (σ 1) * M 2 (σ 2)) > abs (Matrix.det M)}).toReal",
+  "source": "45c2d3a201bb6d767ca64d6cedc032b989a359b278d3397a97591ab77be8d18f",
+  "digest": "9c0101cd7c9357490f3556fa802d8dde8d9a7019fec8e5c7ac4b27c6f5b0d4f1",
+  "status": "approved"
+}

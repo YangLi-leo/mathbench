@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let f : ℕ → ℝ := fun n => Real.cosh (Real.pi * ((n + 1 : ℕ) : ℝ)) / Real.sinh (Real.pi * ((n + 1 : ℕ) : ℝ)) / (((n + 1 : ℕ) : ℝ) ^ 5); Summable f ∧ (∀ n : ℕ, Real.sinh (Real.pi * ((n + 1 : ℕ) : ℝ)) ≠ 0 ∧ (((n + 1 : ℕ) : ℝ) ^ 5) ≠ 0) ∧ answer = ∑' n : ℕ, f n",
+  "source": "394ee89ece936fb7c017c4113ad07b1b671b4b34ed60ddb8f0aa61225c67cb52",
+  "digest": "42993b25d83df3bd13d87f8901b2318afb944c58e2f6391345130735641526a2",
+  "status": "approved"
+}

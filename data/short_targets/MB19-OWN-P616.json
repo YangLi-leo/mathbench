@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let P : Polynomial ℝ := Polynomial.X ^ 12 - 12 * Polynomial.X ^ 10 - 172 * Polynomial.X ^ 9 - 594 * Polynomial.X ^ 8 + 252 * Polynomial.X ^ 7 + 1284 * Polynomial.X ^ 6 - 12420 * Polynomial.X ^ 5 - 45207 * Polynomial.X ^ 4 - 58324 * Polynomial.X ^ 3 - 39312 * Polynomial.X ^ 2 - 19752 * Polynomial.X - 380; answer = ∑ r ∈ P.roots.toFinset, r",
+  "source": "e1c921725dc10df2ac3da5722cfea8a766bf7270fb8e187b94ba37fa4807031b",
+  "digest": "4ddcefdb3275db300209da9491c68919f5c611d83199c7da51dddb7d866a116f",
+  "status": "approved"
+}

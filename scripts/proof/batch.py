@@ -13,6 +13,9 @@ def main(argv=None):
     parser.add_argument("items", nargs="+")
     parser.add_argument("--no-reference", required=True, action="store_true")
     parser.add_argument("--model", required=True)
+    harness.add_session_options(parser)
+    parser.add_argument("--pause-after-final", action="store_true",
+                        help="Stop this item after one final review, even on GAP or invalid report")
     parser.add_argument("--checker", help="Independent final checker model")
     parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
     args = parser.parse_args(argv)
@@ -21,15 +24,17 @@ def main(argv=None):
     db = {item["id"]: item for item in harness.load_items()}
     if any(i not in db for i in args.items):
         parser.error("Unknown item")
-    if any(db[i]["type"] == "formal_proof" for i in args.items):
-        ok, reason = harness.leanenv.available()
-        if not ok:
-            parser.error(reason)
+    ok, reason = harness.leanenv.available()
+    if not ok:
+        parser.error(reason)
     folder = harness.ROOT / "runs" / "proof" / args.batch
     folder.mkdir(parents=True, exist_ok=False)
     for index, item in enumerate(args.items, 1):
         name = f"{args.batch}_{index}_{item}"
         options = [item, name, "--no-reference", "--model", args.model]
+        options.extend(["--solver-session", args.solver_session, "--reviewer-session", args.reviewer_session])
+        if args.pause_after_final:
+            options.append("--pause-after-final")
         if args.checker:
             options.extend(["--checker", args.checker])
         if args.effort:

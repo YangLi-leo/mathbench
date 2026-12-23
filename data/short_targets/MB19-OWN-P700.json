@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let q : {N : ℕ // 1 ≤ N} → ℝ := fun N => let m : ℕ → ℕ → ℕ := fun x y => x * y / 2 ^ N.1; ((((Finset.univ : Finset (Fin 7 → Fin (2 ^ N.1))).filter (fun v : Fin 7 → Fin (2 ^ N.1) => m (m (m (m (m (m (v 0).val (v 1).val) (v 2).val) (v 3).val) (v 4).val) (v 5).val) (v 6).val = m (m (m (v 0).val (v 1).val) (v 2).val) (m (v 3).val (m (v 4).val (m (v 5).val (v 6).val))))).card : ℝ) / (((2 ^ N.1) ^ 7 : ℕ) : ℝ)); Filter.Tendsto q Filter.atTop (nhds answer)",
+  "source": "27f0da26d5c8416db2d4bd788b4f1e66d36a6e90b020e442e2abf59bfba76c73",
+  "digest": "747bb2058828db6e6bdf94bd26c3d5cb614b8e4b3544451650f5d968038a2ee7",
+  "status": "approved"
+}

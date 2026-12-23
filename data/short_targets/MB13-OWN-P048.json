@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let S : Set ℝ := {a | ∃ r : ℝ, ∃ c : ℝ × ℝ, ∃ θ : ℝ, 0 < r ∧ (∀ k : Fin 41, ∀ j : Fin 93, 2 * Real.tan (Real.pi / 93) * (((c.1 + r * Real.cos (θ + 2 * Real.pi * (k.val : ℝ) / 41)) * Real.cos ((2 * (j.val : ℝ) + 1) * Real.pi / 93)) + ((c.2 + r * Real.sin (θ + 2 * Real.pi * (k.val : ℝ) / 41)) * Real.sin ((2 * (j.val : ℝ) + 1) * Real.pi / 93))) ≤ 1) ∧ a = (41 / 2 : ℝ) * r ^ 2 * Real.sin (2 * Real.pi / 41)}; IsGreatest S answer",
+  "source": "892f2dc0bb1ddb9a60473bb0f6dd41bed4acb01925a6b41df5e7cef94d92a94f",
+  "digest": "7d140dc433a691c06f9a385f5747888029955749b6099c4fec3e47d72e63fc6a",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let S : ℕ → ℚ := fun N => ∑ n ∈ Finset.Icc 1 N, (((n : ℚ) - 1) / (n : ℚ)) ^ (n ^ 2); let q : ℕ → ℕ := fun N => (S N).den; Filter.Tendsto (fun N : ℕ => Real.log (q (N + 1) : ℝ) / ((N + 1 : ℝ) ^ 3)) Filter.atTop (nhds answer)",
+  "source": "3a9aa3e3dd877076d59038b2893729af70a2e5a411401519a265d6dc206a0207",
+  "digest": "27300505a943db8da7d55ad35d837853f88854e917997f1a2b541fd1e76c6a21",
+  "status": "approved"
+}

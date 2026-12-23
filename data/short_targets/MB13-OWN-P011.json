@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let t : Polynomial (ZMod 3) := Polynomial.X; let base3 : ℕ → Polynomial (ZMod 3) := fun m => ∑ i ∈ Finset.range (Nat.digits 3 m).length, Polynomial.monomial i (((Nat.digits 3 m).getD i 0 : ℕ) : ZMod 3); answer = (Finset.univ.filter fun p : Fin (3 ^ 79) × Fin (3 ^ 79) => let x := base3 p.1.val; let y := base3 p.2.val; let poly := x + x ^ 2 + x ^ 3 * y + base3 27143092780091448562478132246067526915 * x ^ 3 + base3 11977505477436387265762189581992037160 * x ^ 2 * y + base3 43675432908093250772180307013681322350 * x * y + base3 41202294085988187774643920725599523476 * x * y ^ 2 + base3 48696888542182079980900227609198428129 * x ^ 2 * y ^ 2 + base3 10528227457237242979599980419228533119 * x * y ^ 3 + base3 14278069250449550046802267896891784184 * y ^ 2 + base3 7977561288326122460686928277232414502 * y ^ 3; (poly % (t ^ 79 + t ^ 26 + 2)) = 0).card",
+  "source": "8813f5950c6403ce5848e14836854df18a6bfdc7e6fb07d0789372d5659ceb5b",
+  "digest": "2006e27633da2806e536e075b5fde3d62a7e13a349f32e1a3ccd7c10853dec99",
+  "status": "approved"
+}

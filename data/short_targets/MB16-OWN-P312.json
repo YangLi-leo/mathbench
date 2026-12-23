@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "(let V : Type := ℤ × ℤ; let Adj : V → V → Prop := fun v w => w = (v.1 + 1, v.2) ∨ w = (v.1 - 1, v.2) ∨ w = (v.1, v.2 + 1) ∨ w = (v.1, v.2 - 1); let Box : ℕ → Set V := fun n => {v | - (n : ℤ) ≤ v.1 ∧ v.1 ≤ (n : ℤ) ∧ - (n : ℤ) ≤ v.2 ∧ v.2 ≤ (n : ℤ)}; let Recurrent : ℕ → (V → ℕ) → Prop := fun n h => ∀ U : Set V, U.Nonempty → U ⊆ Box n → ∃ v ∈ U, (Set.ncard {w | w ∈ U ∧ Adj v w} : ℤ) < (h v : ℤ); let Config : ℕ → Set (V → ℕ) := fun n => {h | (∀ v ∈ Box n, 1 ≤ h v ∧ h v ≤ 4) ∧ (∀ v, v ∉ Box n → h v = 1) ∧ Recurrent n h}; let Event : ℕ → Set (V → ℕ) := fun n => {h | h ∈ Config n ∧ h (0, 0) = 2 ∧ h (3, 1) = 2}; let prob : ℕ → ℝ := fun n => (Set.ncard (Event n) : ℝ) / (Set.ncard (Config n) : ℝ); (∀ n, Set.Finite (Config n) ∧ Set.Finite (Event n) ∧ 0 < (Set.ncard (Config n) : ℝ)) ∧ Filter.Tendsto prob Filter.atTop (nhds answer))",
+  "source": "0e9ce61ef2eb90786cc0c89792c355e38c87777e115155c94eb30053dc8a98a3",
+  "digest": "3048df33ad0af4f05b9b9f8bcbb876bdd3725fae47d28fb51e86804557427957",
+  "status": "approved"
+}

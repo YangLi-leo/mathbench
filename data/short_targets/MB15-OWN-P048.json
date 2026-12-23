@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "answer = ∫ a in Set.Ioo (0 : ℝ) 1, ∫ b in Set.Ioo (0 : ℝ) 1, ∫ c in Set.Ioo (0 : ℝ) 1, ∫ t in (0 : ℝ)..(2 * Real.pi), Real.sqrt ((a * Real.sin t) ^ 2 + (b ^ 2 + c ^ 2) * (Real.cos t) ^ 2)",
+  "source": "e6fc7daf702ecb771ab19eecccff16765f26c1cf39e1a496a5187c27739c4ef5",
+  "digest": "9030e63e4351e0a045fd1e7106464d3fbccd696fd08ad1ac8e1dc450cb27b837",
+  "status": "approved"
+}

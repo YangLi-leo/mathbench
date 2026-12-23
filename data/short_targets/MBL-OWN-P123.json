@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = Set.ncard {x : ℤ | 0 ≤ x ∧ x < (1687999375232 : ℤ) ∧ (1687999375232 : ℤ) ∣ (x * x - 1)}",
+  "source": "ce8d992b5c0c81279f8afe97c3e888052df8a911fc1a7aed9591cac9f6941e30",
+  "digest": "5efeb395501d4258284612cc498ee891710aaae7d3c41fdf2572d0b5fe4391c8",
+  "status": "approved"
+}

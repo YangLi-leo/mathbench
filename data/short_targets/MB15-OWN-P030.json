@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let μ : MeasureTheory.Measure ℝ := MeasureTheory.Measure.withDensity MeasureTheory.volume (fun x : ℝ => ENNReal.ofReal (Real.exp (-(x ^ 2) / 2) / Real.sqrt (2 * Real.pi))); ∀ ℓ : ℝ, answer = (MeasureTheory.Measure.pi (fun _ : Fin 4 => μ) {x : Fin 4 → ℝ | ∃ a b c d : ℝ, List.Perm [ℓ + x 0, ℓ + x 1, ℓ + x 2, ℓ + x 3] [a, b, c, d] ∧ a ≤ b ∧ b ≤ c ∧ c ≤ d ∧ |(b + c) / 2 - ℓ| < |((ℓ + x 0) + (ℓ + x 1) + (ℓ + x 2) + (ℓ + x 3)) / 4 - ℓ|}).toReal",
+  "source": "76c28c48883280107cd9f702630d75d824470a82b3d2eaa9f09bf9b383e30dfc",
+  "digest": "e774c0588f2e8e3a9ef4723216ff69a72dfbcb3d14117181e031f44b98afd957",
+  "status": "approved"
+}

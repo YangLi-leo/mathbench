@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "∃ p1 p2 p4 : ℝ, 0 ≤ p1 ∧ 0 ≤ p2 ∧ 0 ≤ p4 ∧ p1 + p2 + p4 = 1 ∧ p1 + 2 * p2 + 4 * p4 ≠ 0 ∧ p1 / (p1 + 2 * p2 + 4 * p4) = (1 : ℝ) / 71 ∧ (2 * p2) / (p1 + 2 * p2 + 4 * p4) = (6 : ℝ) / 71 ∧ (4 * p4) / (p1 + 2 * p2 + 4 * p4) = (64 : ℝ) / 71 ∧ answer = 100 * p2",
+  "source": "673c4bf3d495fb7d2f3c800f298256a81674f7de6cb83530f0673963233bffa2",
+  "digest": "fab4185a6fdbcdb20b53fce281377bea6dd7bf97ba7dd5deda075ccc36fc262c",
+  "status": "approved"
+}

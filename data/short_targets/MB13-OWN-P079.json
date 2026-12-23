@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let T : Set (ℝ × ℝ × ℝ) := {x | 0 ≤ x.1 ∧ 0 ≤ x.2.1 ∧ 0 ≤ x.2.2 ∧ x.1 + x.2.1 + x.2.2 ≤ 1}; let c : ℝ × ℝ × ℝ := (1 / 4, 1 / 4, 1 / 4); let D : Set (Fin 4 → (ℝ × ℝ × ℝ)) := Set.pi Set.univ (fun _ : Fin 4 => T); let E : Set (Fin 4 → (ℝ × ℝ × ℝ)) := {x | c ∈ convexHull ℝ (Set.range x)}; MeasurableSet D ∧ MeasurableSet E ∧ 0 < ((volume.restrict D) Set.univ).toReal ∧ answer = (((volume.restrict D) E) / ((volume.restrict D) Set.univ)).toReal",
+  "source": "46d93e1435b1f62039d883f61046d243e4fd4322fce9456061875cd629dc4d36",
+  "digest": "992f6a5e69fd16eb367e2ee5302265da9821ee7e76a894a76f8f84b3c0e9f146",
+  "status": "approved"
+}

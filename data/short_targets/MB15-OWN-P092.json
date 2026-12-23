@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let E := EuclideanSpace ℝ (Fin 3); let V : ℝ≥0∞ := volume (Metric.closedBall (0 : E) 1); let μ : Measure E := V⁻¹ • volume.restrict (Metric.closedBall (0 : E) 1); let T : (Fin 5 → E) → Set E := fun x => convexHull ℝ {x 0, x 1, x 2}; let S : (Fin 5 → E) → Set E := fun x => {y | ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a + b = 1 ∧ y = a • (x 3) + b • (x 4)}; let D : (Fin 5 → E) → ℝ := fun x => sInf {r : ℝ | ∃ u ∈ T x, ∃ v ∈ S x, r = dist u v}; V ≠ 0 ∧ V ≠ ⊤ ∧ Integrable D (Measure.pi (fun _ : Fin 5 => μ)) ∧ answer = ∫ x : Fin 5 → E, D x ∂(Measure.pi (fun _ : Fin 5 => μ))",
+  "source": "ece1e9ff484a36125e516248a1de125b2e698f62755f195da9cdb98e7f61296f",
+  "digest": "f86aceb2bfeade21f7c60244413f52a361f6db27e1efe11da13d107697e38d52",
+  "status": "approved"
+}

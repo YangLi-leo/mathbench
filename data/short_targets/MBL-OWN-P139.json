@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "∃ f : ℝ → ℝ, Continuous f ∧ Function.Periodic f (1 : ℝ) ∧ (∀ x : ℝ, f x + (2 / 7 : ℝ) * f (2 * x) = 3 * Real.cos (2 * Real.pi * x) + 1 * Real.cos (4 * Real.pi * x)) ∧ IntervalIntegrable (fun x : ℝ => (f x) ^ 2) volume 0 1 ∧ answer = ∫ x in (0 : ℝ)..1, (f x) ^ 2",
+  "source": "bc1ad09df40dae2accb9db497031ca04e0d04ff02a44250a7f397e8d0b8dc52c",
+  "digest": "f817a8c2a60d57be64a1855ed58b09f58fc372fa40ab7167c5b6d693957f24a5",
+  "status": "approved"
+}

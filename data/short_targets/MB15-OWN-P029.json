@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = Fintype.card {f : Equiv.Perm (Fin 6 × Fin 7) // ∀ s : Fin 6 × Fin 7, s ≠ f s ∧ (s.1 = (f s).1 ∨ s.2 = (f s).2 ∨ ((s.1.val : ℤ) + (s.2.val : ℤ) = ((f s).1.val : ℤ) + ((f s).2.val : ℤ)) ∨ ((s.1.val : ℤ) - (s.2.val : ℤ) = ((f s).1.val : ℤ) - ((f s).2.val : ℤ)))}",
+  "source": "83c1223598e405a67daab761a278adb80c9617698f5d61199c41342e9c8eaaa4",
+  "digest": "26017bcbc33e61e2912ec680f34179cdafdc3d788db23f0314dc9fc173480e08",
+  "status": "approved"
+}

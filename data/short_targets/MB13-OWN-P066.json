@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let D : Set (ℝ × ℝ) := {z | z.1 ^ 2 + z.2 ^ 2 ≤ 1}; let μ : Measure (ℝ × ℝ) := Measure.restrict volume D; let area (a b c : ℝ × ℝ) : ℝ := |(b.1 - a.1) * (c.2 - a.2) - (c.1 - a.1) * (b.2 - a.2)| / 2; 0 < (μ Set.univ).toReal ∧ answer = ((μ.prod (μ.prod μ)) {t | area t.1 t.2.1 t.2.2 ≥ Real.pi / 3}).toReal / ((μ Set.univ).toReal ^ 3)",
+  "source": "fc2361eacd11ef2c44a76e57dc24e1648b8d491413e49a8de27719add22e6a85",
+  "digest": "4e6cce1d7798abaacd308f0934c8aca1c124f9fc1f859dc3a9df5e8431a628c2",
+  "status": "approved"
+}

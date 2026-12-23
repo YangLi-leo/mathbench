@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "(let f : ℝ × (ℝ × ℝ) → ℝ := fun p => Real.log (p.1 * p.2.1 * p.2.2) / (1 + p.1 + p.2.1 + p.2.2 + p.1 * p.2.1 * p.2.2); let s : Set (ℝ × (ℝ × ℝ)) := Set.Icc (0 : ℝ) 1 ×ˢ (Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1); (∀ p ∈ s, 1 + p.1 + p.2.1 + p.2.2 + p.1 * p.2.1 * p.2.2 ≠ 0) ∧ MeasureTheory.Integrable f (MeasureTheory.volume.restrict s) ∧ (∫ x in Set.Icc (0 : ℝ) 1, ∫ y in Set.Icc (0 : ℝ) 1, ∫ z in Set.Icc (0 : ℝ) 1, f (x, (y, z))) = answer)",
+  "source": "099bf6528e75abd5067e0c20abb1bd16ca905c83848d492a0fc64766992b58a3",
+  "digest": "6d67606ab8253a2a3f65dfdfa1c6705d276efd28936d99827ee15a0b5c835892",
+  "status": "approved"
+}

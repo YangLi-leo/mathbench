@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let w : Fin 5 → ℕ := ![11, 7, 10, 6, 5]; let p : Fin 5 → Fin 5 := ![4, 0, 1, 2, 3]; let N : ℕ → Fin 5 → ℕ := fun m i => 2 ^ (m * w i); let R : ℕ → ℕ := fun m => sInf {n : ℕ | ∃ v : Fin n → ∀ i : Fin 5, (Fin (N m (p i)) × Fin (N m i) → Complex), ∀ b : ∀ i : Fin 5, Fin (N m (p i)) × Fin (N m i), (∑ r : Fin n, ∏ i : Fin 5, v r i (b i)) = if ∃ a : ∀ i : Fin 5, Fin (N m i), ∀ i : Fin 5, b i = (a (p i), a i) then 1 else 0}; Filter.Tendsto (fun m : {n : ℕ // 1 ≤ n} => (m.1 : ℝ)⁻¹ * Real.logb 2 (R m.1 : ℝ)) Filter.atTop (nhds answer)",
+  "source": "82a5171678ed2366dacafda4a0b55a71b95c161e21e729c244dbfe06d12c0705",
+  "digest": "b861b6c8191e9080c9e51c41d2f2abf0e58bcd30965d530c8f78f4a8af3752b4",
+  "status": "approved"
+}

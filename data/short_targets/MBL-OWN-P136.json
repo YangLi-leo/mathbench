@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let s : Set ℝ := Set.Icc (0 : ℝ) 1; let P : (ℝ → ℝ) → Prop := fun u => ContinuousOn u s ∧ IntegrableOn u s volume ∧ IntegrableOn (fun x => |u x|) s volume ∧ IntegrableOn (fun x => x * u x) s volume ∧ IntegrableOn (deriv u) s volume ∧ IntegrableOn (fun x => (deriv u x) ^ 2) s volume ∧ (∀ x ∈ s, u x = u 0 + ∫ t in (0 : ℝ)..x, deriv u t) ∧ u 0 = 0 ∧ u 1 = 0 ∧ (∫ x in s, u x) = (-13 : ℝ) / 24 ∧ (∫ x in s, |u x|) = (97 : ℝ) / 120 ∧ (∫ x in s, x * u x) = (1 : ℝ) / 24; ∃ u : ℝ → ℝ, P u ∧ (∫ x in s, (deriv u x) ^ 2) = answer ∧ ∀ v : ℝ → ℝ, P v → answer ≤ (∫ x in s, (deriv v x) ^ 2)",
+  "source": "7d77580906fa12bad6219120cb4943a7ee5f9d5afad9dd05f281bc1740357b33",
+  "digest": "4a4b7be5c2d21d2c7b80f08519c9e50a1e9adce5b0c618850b3d5c068cb9ef1a",
+  "status": "approved"
+}

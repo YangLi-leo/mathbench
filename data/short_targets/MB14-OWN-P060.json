@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let Λ : Set (Fin 8 → ℝ) := {x | ((∀ i : Fin 8, ∃ n : ℤ, x i = (n : ℝ)) ∨ (∀ i : Fin 8, ∃ n : ℤ, x i = (n : ℝ) + (1 / 2 : ℝ))) ∧ ∃ k : ℤ, (∑ i : Fin 8, x i) = 2 * (k : ℝ)}; let f : {x // x ∈ Λ} → ℝ := fun v => Real.exp (-Real.pi * Real.sqrt 42 * (∑ i : Fin 8, (v.1 i) ^ 2)); Summable f ∧ answer = ∑' v, f v",
+  "source": "edaafc6aa3e3cc14a1ee0d1f94545cc372696ada609bc4e07ba652986eadc3d3",
+  "digest": "c9c7ff9b80d1035ce6da07dbf2964a5d655100b72fefe59f5877ad3a85f27fcb",
+  "status": "approved"
+}

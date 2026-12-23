@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let E := EuclideanSpace ℝ (Fin 2); let H : Set E := {p | ∃ m n : ℤ, p 0 = (m : ℝ) ∧ p 1 = (n : ℝ) ∧ (m : ℝ) ^ 2 + (n : ℝ) ^ 2 ≤ 13}; let seg : E → E → Set E := fun a b => {p | ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ p = (1 - t) • a + t • b}; let network : Finset (E × E) → Set E := fun A => ⋃ e ∈ A, seg e.1 e.2; let roadLength : Finset (E × E) → ℝ := fun A => ∑ e ∈ A, dist e.1 e.2; Set.ncard H = 45 ∧ IsLeast {ℓ : ℝ | ∃ A : Finset (E × E), H ⊆ network A ∧ IsConnected (network A) ∧ ℓ = roadLength A} answer",
+  "source": "37df8b78e64fbdd804c30d37cc07dddee0963db460c9a362baff18385cfc32a6",
+  "digest": "bd2f5be58743c898db10740959181ddb7ed8f2d6aec79d2cf443bf5b78d71fe4",
+  "status": "approved"
+}

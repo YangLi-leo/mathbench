@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "answer = ∑' n : {n : ℕ // 2 ≤ n}, ∑ k ∈ Finset.Ico 1 n.1, (1 : ℝ) / ((Nat.choose n.1 k : ℝ) * (Nat.choose (n.1 + 1) k : ℝ) * (Nat.choose (n.1 + 1) (k + 1) : ℝ))",
+  "source": "5e88326f3c96fb49461ccdd51e56ffe32cd047a1935bed4181f11dcea1b47b22",
+  "digest": "503ac196dfe8df1bf36d3333db8d157761cd1d71cdd844bdbdf7ca6e4f5f3419",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let P : Polynomial ℂ := Polynomial.X ^ ((42 : ℕ) ^ (42 : ℕ)) + Polynomial.C (3 : ℂ) * Polynomial.X ^ (3 : ℕ) - Polynomial.C (3 : ℂ) * Polynomial.X ^ (2 : ℕ) + Polynomial.X + Polynomial.C (1 : ℂ); answer = (P.roots.filter (fun z : ℂ => ‖z‖ < (1 : ℝ))).card",
+  "source": "2e12294aea092d4a94c5f956be1ecc338d9fab7602b5cd5de738b42c9238e4c6",
+  "digest": "73e545ac81be2c8c3cb9940b4753cb0944117616b404142dfd0eee53327e4c6f",
+  "status": "approved"
+}

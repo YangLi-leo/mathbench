@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let T : ℕ := Nat.pred (Nat.factorial 42); let c : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else 3 * x + 1; let hits : ℕ → Prop := fun n => ∃ k : ℕ, Nat.iterate c k n = T; ∃ n : ℕ, 0 < n ∧ hits n ∧ (∀ m : ℕ, 0 < m → hits m → n ≤ m) ∧ Nat.iterate c answer n = T ∧ ∀ k : ℕ, k < answer → Nat.iterate c k n ≠ T",
+  "source": "3ee349a5a86b1394a8db2a2a81745423159c8526c6134a136693acc228135639",
+  "digest": "e2e8686b6be5017ee763d24b74d03321835f3eca54ccc1b72aef5d8c1b01f0e9",
+  "status": "approved"
+}

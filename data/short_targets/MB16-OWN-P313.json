@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let E := EuclideanSpace ℝ (Fin 3); let cube : Set E := {x | ∀ i : Fin 3, x i ∈ Set.Icc (0 : ℝ) 1}; let μ : MeasureTheory.Measure E := MeasureTheory.volume.restrict cube; let line : E → E → Set E := fun a b => {x | ∃ t : ℝ, x = a + t • (b - a)}; let δ : E × E × E × E → ℝ := fun p => let p1 := p.1; let p2 := p.2.1; let p3 := p.2.2.1; let p4 := p.2.2.2; sInf ((fun z : E × E => ‖z.1 - z.2‖) '' ((line p1 p2) ×ˢ (line p3 p4))); let ν : MeasureTheory.Measure (E × E × E × E) := μ.prod (μ.prod (μ.prod μ)); MeasureTheory.Integrable δ ν ∧ answer = ∫ p, δ p ∂ν",
+  "source": "cbb016bce62487bcf4360ad3c329207a1d732deea673e14e67a0f3b11a20b214",
+  "digest": "165487396e80596a0c1d092dbbe8a0bf866377b8b51fe7d5f8822e714fadb128",
+  "status": "approved"
+}

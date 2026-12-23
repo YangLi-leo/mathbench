@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let b : ℕ → ℕ := fun n => Finset.card (((Finset.range (42 * n + 1)).product (Finset.range (42 * n + 1))).filter (fun pq => Nat.Prime pq.1 ∧ Nat.Prime pq.2 ∧ pq.1 ≤ pq.2 ∧ pq.1 + pq.2 = 42 * n)); ∃ α : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → 2 ≤ N → |(∑ n ∈ Finset.Icc 1 N, (((2 : ℕ) ^ (Nat.primeFactors n).card * b n : ℕ) : ℝ)) - (N : ℝ)^2 * (α / Real.log (N : ℝ) + answer / (Real.log (N : ℝ))^2)| ≤ ε * ((N : ℝ)^2 / (Real.log (N : ℝ))^2)",
+  "source": "53c69a44034857c984bd990aaaa9c51aab02a847947f863e1332f9e3f1d51e0b",
+  "digest": "e9cdb6c950e7d7e97f766ea3ed554acc4beed4f6499eb028fb53790a4b2c2683",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let count : ℕ → ℕ → ℕ := fun n m => ∑ a ∈ Finset.Icc 1 n, ∑ c ∈ Finset.Icc 1 n, ∑ e ∈ Finset.Icc 1 n, ∑ b ∈ Finset.Icc 1 m, ∑ d ∈ Finset.Icc 1 m, ∑ f ∈ Finset.Icc 1 m, if a * c * e = b * d * f then 1 else 0; let p : ℕ → ℝ := fun n => (count n (42 * n) : ℝ) / ((n : ℝ) ^ 3 * (42 * (n : ℝ)) ^ 3); let q : ℕ → ℝ := fun n => (count n n : ℝ) / (n : ℝ) ^ 6; Filter.Tendsto (fun n : ℕ => p (n + 1) / q (n + 1)) Filter.atTop (nhds answer)",
+  "source": "1ffd962c01b400274eda2f5eb9c9d08cee4b571173c02aea0dd50800939b9c89",
+  "digest": "3e9a5ae0bd9ee98fb3213c0cca959f32b244e336b887c8170b26786b22fab59f",
+  "status": "approved"
+}

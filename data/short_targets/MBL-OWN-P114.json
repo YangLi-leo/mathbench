@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "∃ S : Finset ℕ, (∀ n ∈ S, 1 ≤ n ∧ n ≤ 4654173771477142295) ∧ (∀ n ∈ S, 2 * n ∉ S) ∧ S.card = answer ∧ ∀ T : Finset ℕ, ((∀ n ∈ T, 1 ≤ n ∧ n ≤ 4654173771477142295) ∧ (∀ n ∈ T, 2 * n ∉ T)) → T.card ≤ S.card",
+  "source": "8ee1c9ef93d8976c6c535f97f21aae7b5e712774e2df43c40dbd539e2d206cca",
+  "digest": "54744f8ad73d4e1557b21c2c8a85e1d69762c51dc7a64daac69a16308db8ace1",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℝ",
+  "predicate": "let C : Set (Fin 6 → ℝ) := Set.Icc (0 : Fin 6 → ℝ) (1 : Fin 6 → ℝ); let μ : MeasureTheory.Measure (Fin 6 → ℝ) := MeasureTheory.volume.restrict C; MeasureTheory.Integrable (fun p : (Fin 6 → ℝ) × (Fin 6 → ℝ) => Real.sqrt (∑ i : Fin 6, (p.1 i - p.2 i) ^ 2)) (μ.prod μ) ∧ answer = ∫ p : (Fin 6 → ℝ) × (Fin 6 → ℝ), Real.sqrt (∑ i : Fin 6, (p.1 i - p.2 i) ^ 2) ∂(μ.prod μ)",
+  "source": "2e7225d8c7ebb6af837e306a5678b1ffd80e3518368cf183e5e4b819c163a00e",
+  "digest": "887e4064d80c555f27455432af8538965b4006ecb51d22ffbcb19ae239094627",
+  "status": "approved"
+}

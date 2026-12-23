@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "answer = Fintype.card (AddSubgroup (ZMod 3355495 × ZMod 63754405))",
+  "source": "a9d55c5ed1acf4f2da8cda5d5d1ce29c1d356b9a38c89cd7f0d2ed77ea8a0e7c",
+  "digest": "73ee5f7c2506b381640c6644b9f66b5c2e5d19d7520b8f923c1e62c752857c10",
+  "status": "approved"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "ℕ",
+  "predicate": "let n : ℕ := 4 * ∑ i ∈ Finset.range 63, 4 ^ i; let A : Matrix (Fin n × Fin n) (Fin n × Fin n) (ZMod 2) := fun c d => if c = d ∨ (d.2 = c.2 ∧ d.1.val = c.1.val + 1) ∨ (d.2 = c.2 ∧ c.1.val = d.1.val + 1) ∨ (d.1 = c.1 ∧ d.2.val = c.2.val + 1) ∨ (d.1 = c.1 ∧ c.2.val = d.2.val + 1) then 1 else 0; Module.finrank (ZMod 2) (LinearMap.ker (Matrix.toLin' A)) = answer",
+  "source": "a901e8f2c818dcafb9878eef811a5890e33297bca1999fbb4ca9d896fb00ea16",
+  "digest": "273243a61e295c1fc520125b3a86af06ef9c0932b446e9e7c4a08cda6f7e0ae8",
+  "status": "approved"
+}
