@@ -1,0 +1,120 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "480f99b6eb5770b9387495d8e992cdf13051d510b9d01b59500a290a641225cf",
+  "problem_sha256": "479b82c4930575c335ee81cfb00874829f21860c45bcd5cdbe70df694652bde7",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The coordinate model is the prescribed unit-edge square antiprism.",
+        "status": "PASS",
+        "evidence": "The square circumradius is 1/sqrt(2), the upper square has side 1, h^2=1/2, and each cross-edge has squared length (1-1/sqrt(2))+1/2=1. Thus all sixteen edges have length 1.",
+        "issue": ""
+      },
+      {
+        "claim": "The surface-area normalization and face areas are correct.",
+        "status": "PASS",
+        "evidence": "The two squares have total area 2 and the eight equilateral triangles have total area 8(sqrt(3)/4)=2sqrt(3), so S=2+2sqrt(3) and S^3=8(10+6sqrt(3)). Ordered triples therefore have total measure S^3.",
+        "issue": ""
+      },
+      {
+        "claim": "For generic planes, K=4 exactly when one vertex is separated from the other seven.",
+        "status": "PASS",
+        "evidence": "If u vertices lie on the smaller side and induce e edges, then K=4u-2e. For u=1 this gives K=4; for u=2 or 3 it gives K>=6. For u=4, K=4 would require e=6, a K4. The graph is C8^2 and has no K4: the neighbors of any vertex induce P4, which contains no triangle. Complementation handles u>4.",
+        "issue": ""
+      },
+      {
+        "claim": "The probability decomposition (8N+2)/S^3 has the correct factors.",
+        "status": "PASS",
+        "evidence": "The eight generic isolated-vertex events are disjoint and symmetric, giving 8N. Each square-face plane has ordered-triple measure 1 and K=4, giving the additional 2; triangular-face planes have K=3. Hence P=(8N+2)/S^3=(N+1/4)/(10+6sqrt(3)).",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The sector-density calculation and polynomial P in (10)-(11) are exhaustive and algebraically correct.",
+        "status": "PASS",
+        "evidence": "I enumerated all C(5,3)=10 distinct-sector terms and all 5*4=20 ordered double-sector terms using the listed rays and C=(1,1,sqrt(3)/2,sqrt(3)/2,sqrt(3)/2). Exact symbolic cancellation after substituting U=T+(X-Y)/sqrt(2) gives density minus P/(64X^4Y^4T^4U^4)=0.",
+        "issue": ""
+      },
+      {
+        "claim": "The reduction to F-integrals and the ten orbit coefficients in (13)-(15) are correct.",
+        "status": "PASS",
+        "evidence": "On X>=Y, the substitution T=1+a, U=1+a+d, Y=1+z, X=1+sqrt(2)d+z has Jacobian sqrt(2) and integrates to F_{beta,alpha}(sqrt(2)d)F_{gamma,delta}(d). Exact grouping of the 20 monomials of P gives the ten size-two symmetry orbits and precisely the coefficients in (15).",
+        "issue": ""
+      },
+      {
+        "claim": "The partial-fraction expressions R0,R1,R2 in (17) are correct.",
+        "status": "PASS",
+        "evidence": "An independent exact partial-fraction computation of every F_{p,q} in (15), followed by collection of the rational, log(1+d), and log(1+sqrt(2)d) parts, gives zero symbolic difference from each of R0, R1, and R2.",
+        "issue": ""
+      },
+      {
+        "claim": "The stated antiderivative limits yield the exact N in (21).",
+        "status": "PASS",
+        "evidence": "The B1 formulas differentiate to log(1+bd)/(d+a) in each branch, and integration by parts gives a termwise antiderivative of G. Independent 60-digit quadrature gives (sqrt(2)/64)integral_0^infinity G(d)dd = 1.2831366156411474750101080124712785245..., matching (21). Exact expansion of (sqrt(2)/64)(H(infinity)-H(0+)) also gives (21) with zero difference.",
+        "issue": ""
+      },
+      {
+        "claim": "A separate whole-experiment computation is consistent with the claimed probability.",
+        "status": "PASS",
+        "evidence": "A face-area-weighted Monte Carlo simulation of 20,000,000 ordered surface triples, counting crossed polyhedron edges for generic planes and applying the common-face convention, found 1,504,412 cases with K=4. The estimate 0.0752206 has standard error about 0.00005898, consistent with 0.07518211537456434250.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "All positive-measure nongeneric cases are included.",
+        "status": "PASS",
+        "evidence": "The only such planes are the ten face planes. The two square faces contribute 2 to the unnormalized K=4 measure; the eight triangular faces contribute only to K=3. This matches the convention in the question.",
+        "issue": ""
+      },
+      {
+        "claim": "Other degeneracies do not omit positive-measure cases.",
+        "status": "PASS",
+        "evidence": "Incidences with a fixed vertex or edge impose codimension-at-least-one conditions on the triple. If a plane through three surface points is supporting, those points must lie in a common face, which is already handled. Collinearity and planes through vertices or edges have measure zero.",
+        "issue": ""
+      },
+      {
+        "claim": "The five-sector integration covers every triple whose plane isolates B0.",
+        "status": "PASS",
+        "evidence": "If B0 alone lies on one side, every face not incident to B0 has all its vertices strictly on the other side, so the plane meets only faces incident to B0. Splitting the incident square into two triangles gives exactly the five sectors used; sector boundaries have area zero.",
+        "issue": ""
+      },
+      {
+        "claim": "The domain D and determinant sign choices are fully justified.",
+        "status": "PASS",
+        "evidence": "X,Y,T,U>1 are exactly the strict inequalities at the five neighbors of B0. They imply Z=X+Y>2 and make the remaining two vertex values U+Z/sqrt(2) and T+Z/sqrt(2) greater than 1. Exact factorization of all relevant determinant numerators gives nonpositive values for positive X,Y,T,U, justifying the sign removal.",
+        "issue": ""
+      },
+      {
+        "claim": "The unbounded integral and monomial splitting are legitimate.",
+        "status": "PASS",
+        "evidence": "Every numerator monomial has total degree 7 and the denominator degree 16, so the integrand is O(R^-9) on a three-dimensional radial shell of volume O(R^2). The coefficients of P are positive, so Tonelli's theorem permits the monomial and orbit splitting.",
+        "issue": ""
+      },
+      {
+        "claim": "The logarithmic integration covers all branches and produces finite limits.",
+        "status": "PASS",
+        "evidence": "The cases a=0, ab=1, 0<ab<1, and ab>1 cover every logarithmic term in (17); all arguments are real for d>0. For n>=2 the remaining integrand is rational and is evaluated elementarily by partial fractions. The reconstructed antiderivative tends finite limits at both endpoints, and their difference reproduces the exact N.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The final numerator includes the required square-face correction.",
+        "status": "PASS",
+        "evidence": "Equation (21) gives N with constant term -669/64. The final expression uses -653/64, which equals -669/64+1/4, and divides by 10+6sqrt(3). Thus it is exactly (N+1/4)/(10+6sqrt(3)), not N/(10+6sqrt(3)).",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted conclusion is an exact closed form for the original target.",
+        "status": "PASS",
+        "evidence": "The final expression contains only rational numbers, sqrt(2), sqrt(3), sqrt(6), pi, logarithms, and the real dilogarithm Li_2(-1-sqrt(2)). It evaluates to 0.075182115374564342495640971989..., agreeing with the independently recomputed integral and simulation.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

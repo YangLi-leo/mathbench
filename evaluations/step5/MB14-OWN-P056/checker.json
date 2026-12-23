@@ -1,0 +1,216 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "caf5b92a0783d45213725f8d2636a048b8901556f0a53d753b0b9c7adda88413",
+  "problem_sha256": "0e139d6ccfeeeb0723a069f9feb8f1a4ef15622c2c99e108ef7e12d4f16f0f21",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity is the maximum product of hole areas, not a minimum painting time or merely a feasible score.",
+        "status": "PASS",
+        "evidence": "The original explicitly asks for the maximum possible score as an exact integer; the submission optimizes the product of w_i h_i and proves a matching upper bound and construction.",
+        "issue": ""
+      },
+      {
+        "claim": "The brush and timing model used in the proof matches the original.",
+        "status": "PASS",
+        "evidence": "An 81 by 81 brush has center-to-edge radius 40. The proof uses T=10H+7R_rel+100m, includes the first press, and enforces the 60000 ms limit; its construction takes 59999 ms.",
+        "issue": ""
+      },
+      {
+        "claim": "The frame and separation constraints are unchanged.",
+        "status": "PASS",
+        "evidence": "The proof uses rectangular annuli with a positive rectangular hole and equal side thickness. A center-rectangle gap of 82 expands by 40 on each side to a pixel-coordinate gap of 2, exactly the required one-empty-pixel separation.",
+        "issue": ""
+      },
+      {
+        "claim": "The submission covers arbitrary starting position, multiple frames, and the infinite canvas.",
+        "status": "PASS",
+        "evidence": "The lower bound is global and permits interleaved routes; the construction uses free translation and explicitly places all frames at finite coordinates on the infinite canvas.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The closed form for F(L) was independently recomputed.",
+        "status": "PASS",
+        "evidence": "A separate min-plus decomposition dynamic program for every L=82 through 4244 produced exactly the submitted formula for F(L), independent of the Karamata argument.",
+        "issue": ""
+      },
+      {
+        "claim": "The decisive finite maximization was independently recomputed with exact arithmetic.",
+        "status": "PASS",
+        "evidence": "A separate C++ implementation using 192-bit integers enumerated 6150787 feasible ordered dimension pairs, obtained 26344 distinct costs and 7774 Pareto items, and exhausted the unbounded knapsack through cost 60574. It returned best_cost 60573 and the same submitted integer.",
+        "issue": ""
+      },
+      {
+        "claim": "The boundary-path MST lemma was checked against direct counterexample search.",
+        "status": "PASS",
+        "evidence": "For 1200 random boundary sets on rectangles whose sides are at least 82 and whose boundary gaps are at most 81, direct Kruskal computation gave W=P-d_max in every case; the submitted component-count proof establishes the general identity.",
+        "issue": ""
+      },
+      {
+        "claim": "The proposed multiset has the stated transformed cost and score.",
+        "status": "PASS",
+        "evidence": "Direct evaluation gives D(28,40)=3995, D(40,40)=4195, D(28,41)=4009, and D(29,40)=4015. Their weighted sum is 60573, and 1120^9*1600^3*1148^2*1160 factors as 2^70*5^16*7^11*29*41^2, agreeing with the submitted decimal.",
+        "issue": ""
+      },
+      {
+        "claim": "The explicit construction satisfies separation and the time limit.",
+        "status": "PASS",
+        "evidence": "Checking every pair of the stated center rectangles gives minimum coordinate gap 82, hence outer-pixel gap 2. The fifteen frame routes cost 51963 ms and fourteen released connectors cost 8036 ms, totaling 59999 ms.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "Frame geometry is axis-aligned and parameterized without loss.",
+        "status": "PASS",
+        "evidence": "Every brush footprint has horizontal and vertical edges, so a rectangular outer boundary and rectangular hole of a valid pixel component are axis-aligned. Equal thickness t then gives outer rectangle [1-t,w+t] by [1-t,h+t] for a hole with w by h pixels.",
+        "issue": ""
+      },
+      {
+        "claim": "Every frame has thickness at least 81.",
+        "status": "PASS",
+        "evidence": "To paint hole-adjacent pixel (0,y), the center must have x in [-40,40]. Avoiding hole pixel (1,y) forces x+40<1, hence x=-40; the brush then reaches x=-80, so the left thickness is at least 81.",
+        "issue": ""
+      },
+      {
+        "claim": "For thickness 81, all held centers lie on the boundary of R.",
+        "status": "PASS",
+        "evidence": "Keeping the whole footprint inside the outer rectangle puts the center in R=[-40,w+41] by [-40,h+41]. Avoiding the hole forces at least one coordinate to be an interval endpoint. Conversely, each point of the boundary of R has its footprint inside the ring and outside the hole.",
+        "issue": ""
+      },
+      {
+        "claim": "Normalization to thickness 81 does not increase time and preserves each hole area.",
+        "status": "PASS",
+        "evidence": "Coordinate-wise clamping to R is 1-Lipschitz in Manhattan distance, so held lengths do not grow; released connectors can be replaced by shortest Manhattan paths. Every pixel of the thickness-81 subframe covered originally remains covered after clamping, while clamped footprints cannot enter the hole or leave that subframe.",
+        "issue": ""
+      },
+      {
+        "claim": "Held movement and presses can be charged to individual frames in a valid route.",
+        "status": "PASS",
+        "evidence": "A held episode that traveled between separated frames would leave a connected 81-by-81 brush trail, either joining the frames or creating a non-frame region. Thus valid held episodes belong to one frame, giving sum H_i<=H and sum m_i<=m.",
+        "issue": ""
+      },
+      {
+        "claim": "Center rectangles of different normalized frames are separated by at least 82 in one coordinate.",
+        "status": "PASS",
+        "evidence": "The pixel rule implies the outer rectangles have coordinate gap at least 2. Insetting each outer rectangle by the brush radius 40 increases that gap by 80, giving center-rectangle gap at least 82.",
+        "issue": ""
+      },
+      {
+        "claim": "All four center-rectangle corners are visited, and every held-union gap has length at most 81.",
+        "status": "PASS",
+        "evidence": "Each outer corner pixel has a unique possible center, namely the corresponding corner of R. If a side gap had length at least 82, an outer-row or outer-column pixel near its midpoint would be more than 40 from every held center on that side and could not be painted.",
+        "issue": ""
+      },
+      {
+        "claim": "The per-frame held-movement and press inequalities are valid.",
+        "status": "PASS",
+        "evidence": "The held trajectory must trace all of U_i, so H_i>=P_i-Delta_i. For kappa_i>=1, the complement has kappa_i gaps and U_i has kappa_i components, requiring at least kappa_i held episodes; for kappa_i=0 the asserted bound m_i>=0 is trivial.",
+        "issue": ""
+      },
+      {
+        "claim": "The concavity and majorization computation of F is applicable.",
+        "status": "PASS",
+        "evidence": "c(d)=min(10d,7d+100) is concave on [0,81]. For L>=82, the sorted vector with r-1 parts 81 and final part u majorizes every admissible decomposition padded with zeros, so Karamata gives the minimum 667(r-1)+c(u), with c(81)=667.",
+        "issue": ""
+      },
+      {
+        "claim": "The inequality Q_i<=10(P_i-Delta_i)+sum c(d_ij) covers all boundary traces.",
+        "status": "PASS",
+        "evidence": "Partition each side into held arcs and gaps, then split held arcs into pieces of length at most 81. Minimality of F and c(e)<=10e for e<=81 give the stated bound after summing the four sides; gaps do not cross corners because corners are visited.",
+        "issue": ""
+      },
+      {
+        "claim": "The boundary-path lemma W=P-d is proved under its stated hypotheses.",
+        "status": "PASS",
+        "evidence": "For t<d<=81, a Manhattan edge cannot join opposite sides, whose separation is at least 82. Same-side and adjacent-side endpoints are already connected by boundary-gap edges, so G_t and B_t have equal component counts. The integer layer-cake identity then gives sum_j g_j-d=P-d.",
+        "issue": ""
+      },
+      {
+        "claim": "The sets S_i can always be chosen with the required properties.",
+        "status": "PASS",
+        "evidence": "When U_i is not the full boundary, include every gap endpoint and subdivide each held arc at spacing at most 81. When U_i is full, subdivide the whole boundary similarly. All chosen points are visited and all consecutive boundary gaps are at most 81.",
+        "issue": ""
+      },
+      {
+        "claim": "Shortcutting the first-visit list handles arbitrary route interleaving.",
+        "status": "PASS",
+        "evidence": "Listing all S_i points in order of first visit and replacing each intervening route segment by a Manhattan shortest path cannot increase total length by the triangle inequality. No reordering or non-interleaving assumption is used.",
+        "issue": ""
+      },
+      {
+        "claim": "The block estimate sum_T tau(T)>=P_i-81b_i is valid.",
+        "status": "PASS",
+        "evidence": "The boundary cycle connects the b_i block components. Adding b_i-1 boundary edges of length at most 81 yields a spanning tree, so sum_T tau(T)+81(b_i-1)>=P_i-81 by the boundary-path lemma.",
+        "issue": ""
+      },
+      {
+        "claim": "The global movement lower bound includes all inter-frame connectors.",
+        "status": "PASS",
+        "evidence": "Within each block, shortcut length is at least its MST weight. Each of the B-1 between-block connectors joins different frames and has length at least 82. Combining the block estimate gives L>=sum_i(P_i-81)+82(n-1), since B>=n.",
+        "issue": ""
+      },
+      {
+        "claim": "The conversion from movement to time yields the stated global D bound.",
+        "status": "PASS",
+        "evidence": "Using T=7L+3H+100m, H>=sum(P_i-Delta_i), m>=sum kappa_i, and Q_i<=10P_i-3Delta_i+100kappa_i gives T>=sum_i D(w_i,h_i)-574, where D=Q+7. Thus T<=60000 implies sum D<=60574.",
+        "issue": ""
+      },
+      {
+        "claim": "The one-frame lower bound is attainable, including press and corner requirements.",
+        "status": "PASS",
+        "evidence": "For one frame the global bound gives T>=Q-567. Omitting one length-81 portal, initially pressing at its endpoint, traversing short parts held and long parts released with a press at each long-part endpoint, visits every corner and leaves only gaps of length at most 81. Its cost is exactly 100+Q-c(81)=Q-567.",
+        "issue": ""
+      },
+      {
+        "claim": "The finite dimension search omits no feasible frame.",
+        "status": "PASS",
+        "evidence": "Since c(d)>=7d, F(L)>=7L and D(w,h)>=14(w+h)+2275. Together with D<=60574 this gives w+h<=4164, hence 1<=w,h<=4163, exactly the enumerated range.",
+        "issue": ""
+      },
+      {
+        "claim": "The knapsack relaxation and dominance rules preserve an upper bound.",
+        "status": "PASS",
+        "evidence": "Every feasible painting gives a multiset with total D-cost at most 60574 and product value equal to its score. Keeping the largest value at an exact cost and deleting higher-cost items with no larger value cannot hurt a <=-budget product. Ascending-cost unbounded updates enumerate all repetitions of retained items.",
+        "issue": ""
+      },
+      {
+        "claim": "The construction's portal decompositions and connectors are valid for every assigned size.",
+        "status": "PASS",
+        "evidence": "All widths are at most 40, so each portal side has an optimal decomposition (w,81). The specified A-to-B and B-to-next-A connectors both have length 82. The pairwise gap case analysis covers A/A, B/B, and A/B rectangles, and expansion by 40 gives the required pixel separation.",
+        "issue": ""
+      },
+      {
+        "claim": "Potential omitted cases do not affect the maximum.",
+        "status": "PASS",
+        "evidence": "Thickness greater than 81 is handled by normalization; kappa=0 is handled trivially in the press bound and by boundary subdivision; invalid paintings score zero; and a painting with no frames cannot exceed the exhibited positive-score construction.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted FINAL ANSWER has the requested exact-integer format.",
+        "status": "PASS",
+        "evidence": "It is a single base-10 integer without approximation, units, or auxiliary output in the answer line.",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted conclusion equals the independently certified maximum.",
+        "status": "PASS",
+        "evidence": "The independent exhaustive exact-integer knapsack computation returned the same value, and the explicit separated construction attains it in 59999 ms, making the upper bound tight.",
+        "issue": ""
+      },
+      {
+        "claim": "There is no changed task or missing deliverable.",
+        "status": "PASS",
+        "evidence": "The proof establishes the exact maximum product under the original constraints and provides both an upper bound and an attaining painting; the question grounding is MATCH.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

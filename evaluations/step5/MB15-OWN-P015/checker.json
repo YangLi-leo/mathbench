@@ -1,0 +1,162 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "46bbb3c42a7a393ec929a7f0dd8d1a8b603efb811b49111298d0089b72dcfbda",
+  "problem_sha256": "916824efa7bba6d8aa93abfdb00fc6e16d69ab14adb88795357a8917a31eafe7",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity is c_{42}, not A_n, a finite-n area, or the coefficient of δ^{42} without rescaling.",
+        "status": "PASS",
+        "evidence": "The original expansion explicitly ends with c_{42}/n^{42}+O(n^{-44}) and asks to find c_{42}. The submission keeps track of δ=2π/n and uses c_{42}=(2π)^{43}K.",
+        "issue": ""
+      },
+      {
+        "claim": "The geometric assumptions are recovered independently.",
+        "status": "PASS",
+        "evidence": "The problem removes all rotated copies of the entire curve y=e^x, defines R_n as the connected component containing the origin, and sets A_n to its area. The submission uses exactly these curves and identifies that component for all sufficiently large n.",
+        "issue": ""
+      },
+      {
+        "claim": "Restricting the proof to sufficiently small positive δ is legitimate.",
+        "status": "PASS",
+        "evidence": "Only the limit n→∞ is relevant to c_{42}. Along integer n, δ=2π/n becomes arbitrarily small, so proving the formulas for sufficiently large n suffices; finitely many n≥4 do not affect an asymptotic coefficient.",
+        "issue": ""
+      },
+      {
+        "claim": "The deliverable and required asymptotic order match.",
+        "status": "PASS",
+        "evidence": "The submission proves A_n=2πR(x(δ²)) is analytic in δ², truncates after δ^{42}, and obtains O(δ^{44})=O(n^{-44}), then supplies an exact expression for c_{42}.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The decisive coefficient was recomputed independently with exact formal-series arithmetic.",
+        "status": "PASS",
+        "evidence": "A separately implemented calculation over Q(b), truncated modulo x^{22}, solved M=b(1-e^{2M}H), explicitly composed Φ with T, and evaluated K=(1/21)[x^{20}]R'(x)D(x)^{-21}. The difference between this K and -bP(2b)/(2^{42}C(1+2b)^{39}) is exactly zero in Q(b).",
+        "issue": ""
+      },
+      {
+        "claim": "The normalization coefficients and the final rescaling were checked exactly.",
+        "status": "PASS",
+        "evidence": "The independent series calculation gives R(0)=b(b+1)/2, [y]R(x(y))=b(2b+1)/24, and [y²]R(x(y))=b(4b³+54b²+33b+6)/(1440(2b+1)). Multiplication by (2π)^{2j+1} reproduces the submitted c0, c2, and c4. It also verifies c_{42}=(2π)^{43}K and the final substitution w=2b.",
+        "issue": ""
+      },
+      {
+        "claim": "A direct geometric computation tested the arc selection, orientation, and area formula independently of the series algebra.",
+        "status": "PASS",
+        "evidence": "Solving z(u)=e^{iδ}z(v) directly and evaluating A_n=nJ for n=100,200,400,800,1600 gave n²(A_n-c0) converging to 8.162617540722... and n⁴(A_n-c0-c2/n²) converging to 47.245131826713..., matching the submitted c2 and c4 exactly.",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted closed form was checked against the independently extracted coefficient at high precision.",
+        "status": "PASS",
+        "evidence": "A 100-digit evaluation of the independently computed series coefficient and of the submitted LambertW(2) expression agreed to all displayed digits; the exact Q(b) identity above confirms that this is not merely numerical agreement.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "The unique minimum of F(t)=t²+e^{2t} and the parameter b are justified.",
+        "status": "PASS",
+        "evidence": "F''(t)=2+4e^{2t}>0, so F' has exactly one zero. With w=LambertW(2) and b=w/2, w e^w=2 implies b e^{2b}=1 and e^{-2b}=b; hence t0=-b and F(t0)=b(1+b).",
+        "issue": ""
+      },
+      {
+        "claim": "The adjacent-curve intersection equations are algebraically correct.",
+        "status": "PASS",
+        "evidence": "Equality of radii gives qSC=-mh. The identity (z(u)-z(v))/(z(u)+z(v))=i tan(δ/2) then gives tan(δ/2)=e^m(hC-mS)/(m²+qC²), exactly as used.",
+        "issue": ""
+      },
+      {
+        "claim": "The implicit solution M(x) exists and is unique near zero.",
+        "status": "PASS",
+        "evidence": "For M-b+b e^{2M}H(x)=0, the derivative with respect to M at (0,0) is 1+2b≠0. The analytic implicit-function theorem therefore applies.",
+        "issue": ""
+      },
+      {
+        "claim": "The inverse x=x(δ²), its branch, and the inequalities u<t0<v are justified.",
+        "status": "PASS",
+        "evidence": "D(0)=4/b≠0, so y=xD(x) has an analytic inverse with x'(0)=b/4. The positive square-root branch is valid because e^mB/G>0 near x=0. Since h=O(δ) and M=O(δ²), u=m-h and v=m+h straddle t0 for small δ>0.",
+        "issue": ""
+      },
+      {
+        "claim": "The selected arc has angular length exactly δ.",
+        "status": "PASS",
+        "evidence": "φ'(t)=e^t(t-1)/F(t)<0 near t0, so the arc oriented from v to u has increasing argument. The intersection gives φ(u)-φ(v)≡δ mod 2π; for sufficiently small δ the left side is near zero, hence equals δ.",
+        "issue": ""
+      },
+      {
+        "claim": "The rotated arcs form a simple closed radial graph containing the origin.",
+        "status": "PASS",
+        "evidence": "The n angular intervals have length δ and nδ=2π, so they tile the circle and meet only at consecutive endpoints. Strict monotonicity of φ on each arc makes each arc a radial graph; their union is therefore a positive radial graph and a simple closed curve.",
+        "issue": ""
+      },
+      {
+        "claim": "The interior of that curve is exactly R_n, with no omitted removed points.",
+        "status": "PASS",
+        "evidence": "Let ρ²=F(u)=F(v). Strict convexity gives F(t)<ρ² on (u,v), while monotonicity on either side of t0 gives F(t)>ρ² outside [u,v]. Thus Sδ lies in |z|≤ρ, its interior lies in |z|<ρ, and any removed point not on Sδ has radius >ρ. The Jordan curve theorem then identifies the interior as the component containing the origin.",
+        "issue": ""
+      },
+      {
+        "claim": "Green’s theorem is applied with the correct orientation and factor.",
+        "status": "PASS",
+        "evidence": "For z=t+ie^t, x dy-y dx=(t-1)e^t dt. Along the counterclockwise arc from v to u, J=(1/2)∫_u^v(1-t)e^t dt=e^m((2-m)S-hC)=e^m hN. Rotational symmetry gives A_n=nJ.",
+        "issue": ""
+      },
+      {
+        "claim": "The area is analytic in δ² and has the stated remainder.",
+        "status": "PASS",
+        "evidence": "Using √T=h e^mB/G and δ=2√T Φ(T), one obtains J/δ=NG/(2BΦ)=R(x). Hence A_n=2πR(x(y)) with y=δ²=xD(x). Since R and D are analytic and D(0)≠0, truncation after y^{21} leaves O(y^{22})=O(n^{-44}).",
+        "issue": ""
+      },
+      {
+        "claim": "Lagrange inversion is applicable and is applied at the correct index.",
+        "status": "PASS",
+        "evidence": "For y=xD(x), [y^j]R(x(y))=(1/j)[x^{j-1}]R'(x)D(x)^{-j}. The n^{-42} term corresponds to j=21, giving K=(1/21)[x^{20}]R'D^{-21} and c_{42}=(2π)^{43}K.",
+        "issue": ""
+      },
+      {
+        "claim": "The exact finite computation has sufficient truncation and legitimate inversions.",
+        "status": "PASS",
+        "evidence": "The recurrence M_j=-(b/(1+2b))[x^j](e^{2M_{<j}}H) follows by isolating the M_j term. The stated exponential and inverse recurrences are exact. B(0)=1+b, G(0)=b(1+b), Φ(0)=1, and D(0)=4/b are nonzero, and degree 20 suffices for R'D^{-21}.",
+        "issue": ""
+      },
+      {
+        "claim": "No additional cases are needed for the asymptotic coefficient.",
+        "status": "PASS",
+        "evidence": "The proof establishes the region and area formula for every sufficiently large integer n. Behavior at finitely many smaller n≥4 cannot change c_{42}, and the analytic expansion supplies all even powers through the required order.",
+        "issue": ""
+      },
+      {
+        "claim": "The displayed polynomial and denominator are well-defined and match the exact computation.",
+        "status": "PASS",
+        "evidence": "P has degree 60 with 61 listed integer coefficients, C is a positive integer, and w+1>0 at w=LambertW(2). The exact formal-series recomputation equals the submitted rational function identically in b, so every listed coefficient and the denominator agree.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted conclusion is for the original target c_{42}, with the correct n-scaling.",
+        "status": "PASS",
+        "evidence": "The proof distinguishes K=[y^{21}]R(x(y)) from c_{42} and multiplies by (2π)^{43}; this is precisely the conversion from the δ^{42} coefficient to the n^{-42} coefficient.",
+        "issue": ""
+      },
+      {
+        "claim": "The final exact expression agrees with the independently verified coefficient.",
+        "status": "PASS",
+        "evidence": "The exact Q(b) comparison gives K=-bP(2b)/(2^{42}C(1+2b)^{39}) with zero difference. Substituting w=2b yields the submitted expression -π^{43}wP(w)/(C(w+1)^{39}) without any additional factor.",
+        "issue": ""
+      },
+      {
+        "claim": "The answer format satisfies the original request.",
+        "status": "PASS",
+        "evidence": "The original problem asks only for c_{42} and prescribes no particular format. An exact closed form in LambertW(2), supported by a derivation of the full asymptotic structure, is a complete response.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

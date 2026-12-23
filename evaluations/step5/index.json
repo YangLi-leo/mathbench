@@ -1,0 +1,202 @@
+[
+  {
+    "index": 1,
+    "item": "MB13-OWN-P005",
+    "draft": 3,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 7,
+    "events": 200
+  },
+  {
+    "index": 2,
+    "item": "MB14-T4S-P017",
+    "draft": 1,
+    "checker": "GAP",
+    "outcome": "PASS",
+    "segments": 2,
+    "events": 89,
+    "note": "Adjudicated PASS after recompiling the same Lean submission. Original checker GAP retained."
+  },
+  {
+    "index": 3,
+    "item": "MB13-OWN-P077",
+    "draft": 1,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 2,
+    "events": 95
+  },
+  {
+    "index": 4,
+    "item": "MB13-OWN-P064",
+    "draft": 1,
+    "checker": "GAP",
+    "outcome": "GAP",
+    "segments": 2,
+    "events": 135
+  },
+  {
+    "index": 5,
+    "item": "MB13-OWN-P065",
+    "draft": 2,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 2,
+    "events": 287
+  },
+  {
+    "index": 6,
+    "item": "MB13-OWN-P016",
+    "draft": 3,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 2,
+    "events": 257
+  },
+  {
+    "index": 7,
+    "item": "MB13-OWN-P047",
+    "draft": 2,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 2,
+    "events": 146
+  },
+  {
+    "index": 8,
+    "item": "MB15-OWN-P019",
+    "draft": 2,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 2,
+    "events": 225
+  },
+  {
+    "index": 9,
+    "item": "MB15-OWN-P015",
+    "draft": 3,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 2,
+    "events": 263
+  },
+  {
+    "index": 10,
+    "item": "MB13-OWN-P073",
+    "draft": 1,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 2,
+    "events": 129
+  },
+  {
+    "index": 14,
+    "item": "MB15-OWN-P016",
+    "draft": 1,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 3,
+    "events": 161
+  },
+  {
+    "index": 15,
+    "item": "MB15-OWN-P017",
+    "draft": 3,
+    "checker": "GAP",
+    "outcome": "GAP",
+    "segments": 3,
+    "events": 996
+  },
+  {
+    "index": 16,
+    "item": "MB14-OWN-P004",
+    "draft": 2,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 2,
+    "events": 223
+  },
+  {
+    "index": 17,
+    "item": "MB14-OWN-P056",
+    "draft": 12,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 4,
+    "events": 1268
+  },
+  {
+    "index": 18,
+    "item": "MB15-T4S-P066",
+    "draft": 3,
+    "checker": "ACCEPT",
+    "outcome": "PASS",
+    "segments": 3,
+    "events": 282
+  },
+  {
+    "index": 19,
+    "item": "MB14-OWN-P050",
+    "draft": 7,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 3,
+    "events": 804
+  },
+  {
+    "index": 20,
+    "item": "MB13-OWN-P083",
+    "draft": 11,
+    "checker": "GAP",
+    "outcome": "GAP",
+    "segments": 4,
+    "events": 2299
+  },
+  {
+    "index": 21,
+    "item": "MB15-OWN-P010",
+    "draft": 20,
+    "checker": "GAP",
+    "outcome": "GAP",
+    "segments": 5,
+    "events": 1846
+  },
+  {
+    "index": 23,
+    "item": "MB13-OWN-P036",
+    "draft": 4,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 2,
+    "events": 780
+  },
+  {
+    "index": 24,
+    "item": "MB13-OWN-P043",
+    "draft": 3,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 3,
+    "events": 915,
+    "note": "Historical ACCEPT. The submitted final expression has an unmatched closing parenthesis. Preserved verbatim."
+  },
+  {
+    "index": 26,
+    "item": "MB14-OWN-P052",
+    "draft": 1,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 1,
+    "events": 401
+  },
+  {
+    "index": 27,
+    "item": "MB13-OWN-P009",
+    "draft": 1,
+    "checker": "ACCEPT",
+    "outcome": "ACCEPT",
+    "segments": 1,
+    "events": 285
+  }
+]

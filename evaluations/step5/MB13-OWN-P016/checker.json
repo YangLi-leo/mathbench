@@ -1,0 +1,120 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "d6bbf5d5d03c3db1393d6f7ea1efc33eafbe8949ae206c16bd0ba3504ddbe167",
+  "problem_sha256": "364cb369648b8557fa08001dc53e926ed8a30e27051e5ad7ab4edf840ac92401",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity is expected boundary surface area, not volume or the area of the swept parametrized surface with multiplicities.",
+        "status": "PASS",
+        "evidence": "The original definition of A includes exposed planar pieces and excludes interior faces. The submission accordingly subtracts overlapped swept-area contributions and interior portions of end faces in equation (3).",
+        "issue": ""
+      },
+      {
+        "claim": "The random-variable assumptions and probability normalization are correct.",
+        "status": "PASS",
+        "evidence": "L and U have density 1 on [0,1], α has density 1/π, and β has density 1/(2π). Independence gives density 1/(2π²) for (U,α,β), and E[L²]=∫0^1 l²dl=1/3, yielding the prefactor 1/(6π²) in equation (1).",
+        "issue": ""
+      },
+      {
+        "claim": "Dilation by L and the unit-radius coordinate reduction preserve the requested area.",
+        "status": "PASS",
+        "evidence": "Scaling every length by L maps the unit construction with parameters (U,α,β) to the construction with radius L and axis through UL; surface area therefore scales by L². Rigid motions and reflection likewise preserve area, so the choice of coordinates and sector side is immaterial.",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted deliverable has the requested exact closed-form format.",
+        "status": "PASS",
+        "evidence": "The conclusion is a rational polynomial in π, (81π²+264π−416)/576, rather than a numerical approximation or an unevaluated integral.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The boundary-area formula (2)–(3) can be independently recovered from fixed-height cross-sections.",
+        "status": "PASS",
+        "evidence": "At height y, a slice interval containing u gives two sector-disks of radii R=b−u and S=u−ℓ. For β>π their angular overlap has measure 2t. The larger-radius arc remains exposed for angular measure β, the smaller for 2π−β, giving βJ−2tK; the two end faces retain total area α−4M. At y=0 the two planar disks have union area β[u²+(1−u)²]/2−tm0². For β<π the corresponding areas are βJ and α. This reproduces equations (2) and (3).",
+        "issue": ""
+      },
+      {
+        "claim": "The decisive integral J* was recomputed from the three boundary components.",
+        "status": "PASS",
+        "evidence": "For the original radius, ∫0^1∫0^π j0 dαdu=π/3. For the rotated radius, ∫0^1 jα du=1/2−cosα/2+(max(cosα,0))²/3, whose α-integral is 7π/12. For the arc, integrating |cosθ−u| over u and then α gives 7π²/16−7/4. Their sum is 11π/12+7π²/16−7/4, exactly equation (4).",
+        "issue": ""
+      },
+      {
+        "claim": "The corrections M* and K* were independently checked through the fixed-slice u-integrals and the two α-regimes.",
+        "status": "PASS",
+        "evidence": "For ℓ≥0, the u-integrals are (b−ℓ)²/4 and (b−ℓ)²(σL+σR)/8. For ℓ<0 with v=−ℓ, they are (b²+2bv−v²)/4 and (b−v)(b+3v)σL/8+(b+v)²σR/8. Substitution of y=sinθ for α≤π/2 and the split at y=sin(π−α) for α>π/2 gives the submitted M1,M2,K1,K2. Moreover M1(x)+M2(x)=1/3, so M*=π/6. With G(x)=−x²/8−x cotx/8+(1/6+π/8)x, one has G′=K1+K2, G(0+)=−1/8 and G(π/2)=π²/32+π/12, hence K*=π²/32+π/12+1/8.",
+        "issue": ""
+      },
+      {
+        "claim": "The β-integration and final algebraic assembly are correct.",
+        "status": "PASS",
+        "evidence": "Integrating equations (2)–(3) gives 2πα+2π²J−(π²/2)m0²−4πM−π²K. Since ∫0^1 m0²du=1/12, substitution of J*, M* and K* yields I=27π⁴/32+11π³/4−13π²/3. Division by 6π² gives 9π²/64+11π/24−13/18=(81π²+264π−416)/576.",
+        "issue": ""
+      },
+      {
+        "claim": "A separate direct numerical quadrature agrees with the exact result.",
+        "status": "PASS",
+        "evidence": "Using the slice-endpoint definitions of J, M and K directly, with adaptive y-quadrature and 64-point Gauss–Legendre quadrature in u and in each of the α-intervals [0,π/2], [π/2,π], gave I≈124.6879576 and E[A]≈2.105588575. The exact values are I=124.6878956927 and E[A]=2.1055875296, a discrepancy of about 1.0×10^-6 attributable to quadrature error.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "Both slice geometries for α are covered, including the transition at π/2.",
+        "status": "PASS",
+        "evidence": "For 0<α≤π/2, xL=y cotα≥0 and the slice is nonempty only for y≤sinα. For π/2<α<π, xL=max(−√(1−y²),−y cot(π−α)), with the endpoint change at y=sin(π−α). The proof integrates these regimes separately in equations (8)–(11); the apparent endpoint singularities have finite limits.",
+        "issue": ""
+      },
+      {
+        "claim": "All positions of u relative to a slice are handled, and ties do not leave a gap.",
+        "status": "PASS",
+        "evidence": "When u is outside [xL,xR], the rotated slice is a single annular sector and both endpoints remain boundary, so no overlap correction applies. When u is inside, R,S>0 determine m and the exposed arcs and end-face losses. The tie R=S occurs only on a null set in the (y,u) integration; the combined arc measure is still 2π and the end-face loss is 4m, so the integral is unaffected by the arbitrary choice of σ*.",
+        "issue": ""
+      },
+      {
+        "claim": "The β-ranges and exceptional parameter values do not omit positive-probability cases.",
+        "status": "PASS",
+        "evidence": "The formulas cover 0<β<π and π<β<2π. The values β=π,2π, β=0, α=0,π and u=0,1 have probability zero. Possible area discontinuities there are harmless because the area is bounded on the full parameter domain.",
+        "issue": ""
+      },
+      {
+        "claim": "Exposed planar boundary pieces and possible additional boundary faces are accounted for.",
+        "status": "PASS",
+        "evidence": "The y=0 cross-section lies in the supporting plane y=0, so its rotated disk-union is boundary and its overlap is subtracted exactly once. The top slice is a point whose rotation has zero area. At every other height, boundary pieces can only come from slice endpoints or the two end angles; intermediate sector positions with φ strictly between 0 and β are interior wherever their preimage is interior to S.",
+        "issue": ""
+      },
+      {
+        "claim": "The exchanges of integration and use of Tonelli are justified.",
+        "status": "PASS",
+        "evidence": "On the unit sector, |x−u|≤2 and |∂T|=2+α≤2+π, so 0≤J≤2(2+π). The corrections in equation (3) are nonpositive and the actual area is nonnegative, giving a uniform finite bound for a. The M and K integrands are nonnegative, so Tonelli applies to their u-integrals; boundedness then justifies the remaining Fubini steps.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted conclusion equals the independently recomputed exact expectation.",
+        "status": "PASS",
+        "evidence": "The recomputation gives E[A]=9π²/64+11π/24−13/18. Bringing this to denominator 576 gives exactly (81π²+264π−416)/576, matching the submission character for character mathematically.",
+        "issue": ""
+      },
+      {
+        "claim": "The result has the correct scaling and a consistent numerical magnitude.",
+        "status": "PASS",
+        "evidence": "The factor E[L²]=1/3 is included, as required for an area. The resulting value is approximately 2.1055875296; omitting the L-integration would incorrectly multiply it by 3.",
+        "issue": ""
+      },
+      {
+        "claim": "The answer addresses the original target and format without changing the task.",
+        "status": "PASS",
+        "evidence": "It is an exact closed form for E[A], the expected total boundary area of V under the stated independent uniform parameters, with no substitution of volume, swept-area multiplicity, or a conditional expectation.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

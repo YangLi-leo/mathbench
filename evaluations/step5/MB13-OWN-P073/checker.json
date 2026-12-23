@@ -1,0 +1,126 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "07a5e8be46f499fdd9bcd37a92cb3fc13d8c980b532dddbf7d691f19fd274ab7",
+  "problem_sha256": "15d3933d29b6c9e15614b863d611214836d99f913211e3c3c9b427572efba0c4",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested deliverable is the exact integer W itself, not merely the count vector or a symbolic formula.",
+        "status": "PASS",
+        "evidence": "The original task clause explicitly says 'find the exact integer W' after defining all eight N_epsilon and all eight weights.",
+        "issue": ""
+      },
+      {
+        "claim": "The domain, trace, bracket map, polynomial, and all eight epsilon cases are fixed by the original problem.",
+        "status": "PASS",
+        "evidence": "The original data specify K = F_2[t]/(t^191+t^9+1), Tr(z) = sum_{j=0}^{190} z^{2^j}, [A] as the binary-basis image of A, the four exponents and coefficients of f, and epsilon in {0,1}^3. The submission uses these same definitions without changing the field or trace.",
+        "issue": ""
+      },
+      {
+        "claim": "There are no missing units, tolerances, or additional constraints; W is a dimensionless exact integer.",
+        "status": "PASS",
+        "evidence": "The problem asks for an exact integer formed from integer counts and integer weights. The submission uses exact integer arithmetic and no approximation or modular substitution.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The quotient is a field and t has order M = 2^191-1.",
+        "status": "PASS",
+        "evidence": "Exact arithmetic gave M = 383*7068569257*39940132241*87274497124602996457*332584516519201, with all five factors prime. Modular binary-polynomial exponentiation gave t^M = 1 and t^(M/p) != 1 for every listed p. Thus t has order M; its M distinct nonzero powers exhaust all nonzero elements of the degree-191 quotient, proving the quotient is a field.",
+        "issue": ""
+      },
+      {
+        "claim": "The exponent reduction and the distribution identity f(x)=g(x^d) are valid.",
+        "status": "PASS",
+        "evidence": "All four supplied identities e_i = d(2^{r_i}+2^{s_i}) - k_i M checked exactly, and gcd(d,M)=1. Hence x -> x^d permutes K^*, fixes 0, and preserves the required distribution. All exponents are positive, so the zero case also satisfies f(0)=g(0)=0.",
+        "issue": ""
+      },
+      {
+        "claim": "The quadratic-form matrices were recomputed independently and match the submitted construction.",
+        "status": "PASS",
+        "evidence": "Direct Frobenius summation gave Tr(1)=1 and Tr(t^i)=0 for every 1<=i<=190. I then formed each Q_u by evaluating it on basis vectors and sums of pairs of basis vectors, exhaustively over all 191 choose 2 pairs and all eight u. The resulting linear and polar matrices matched the submitted L_i construction for every u.",
+        "issue": ""
+      },
+      {
+        "claim": "The decisive Gauss-sum table is correct.",
+        "status": "PASS",
+        "evidence": "An independent symplectic-quotient computation found, in order u=000,001,...,111, S_u = (q,-T,T,0,-T,T,0,0), where q=2^191 and T=2^96. The ranks were 0 for u=000 and 190 otherwise; the radical tests and Arf signs were exactly those in submission table (3). The Gauss-sum routine was also checked against exhaustive summation on 1000 random quadratic forms of dimensions 1 through 10.",
+        "issue": ""
+      },
+      {
+        "claim": "The inverse character transform, counts, and final weighted arithmetic are correct.",
+        "status": "PASS",
+        "evidence": "Exact 8-by-8 Walsh inversion gave N_000=N_001=N_100=2^188; N_010=N_011=N_110=2^188-2^94; N_101=2^188+2^95; N_111=2^188+2^94. These are nonnegative and sum to 2^191. The weight coefficients recomputed as sum c_epsilon = 51333320313012185040238021 and -c_010-c_011-c_110+2c_101+c_111 = 8462336792432951763577535. Direct weighted summation with the recomputed counts gives exactly the submitted final decimal.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "The hidden ring-to-field hypothesis is resolved rather than assumed.",
+        "status": "PASS",
+        "evidence": "The proof does not separately assume irreducibility. It proves t has order q-1 in the quotient; the resulting q-1 distinct nonzero elements, together with 0, exhaust the q-element quotient, so every nonzero element is invertible.",
+        "issue": ""
+      },
+      {
+        "claim": "Character orthogonality covers every u and every epsilon.",
+        "status": "PASS",
+        "evidence": "The characters of the finite group F_2^3 satisfy sum_u (-1)^{u·(epsilon+delta)} = 8 when epsilon=delta and 0 otherwise. Therefore formula (1) is an exact inversion over all eight epsilon, with no omitted character.",
+        "issue": ""
+      },
+      {
+        "claim": "Every term of g contributes a quadratic form, including the zero character.",
+        "status": "PASS",
+        "evidence": "Each a_i is 2^{r_i}+2^{s_i} with r_i != s_i, so y^{a_i} = y^{2^{r_i}}y^{2^{s_i}} is quadratic over F_2 after expanding in the basis. The four coefficients alpha_u,[A]alpha_u,[B]alpha_u,[C]alpha_u were included for each of the eight u. For u=000 the form is identically zero and S_000=q.",
+        "issue": ""
+      },
+      {
+        "claim": "The trace and polar-matrix formulas have the stated scope.",
+        "status": "PASS",
+        "evidence": "Trace invariance under Frobenius gives Tr(c x^{2^r}y^{2^s}) = Tr(y c^{2^{191-s}}x^{2^{r-s}}), and the analogous identity with r and s exchanged. This proves the submitted expression for H_ij. The diagonal terms reduce to the stated linear coefficients because y_i^2=y_i over F_2.",
+        "issue": ""
+      },
+      {
+        "claim": "The quadratic Gauss-sum formula handles all radical and nonradical cases.",
+        "status": "PASS",
+        "evidence": "If Q is nonzero on the radical R, summation over R cancels. If Q|R=0, Q descends to the nondegenerate quotient of dimension r, whose Gauss sum has magnitude 2^{r/2}; multiplication by |R|=2^{n-r} gives 2^{n-r/2}, with sign determined by the Arf invariant. The rank-190 cases and the rank-zero case are both covered.",
+        "issue": ""
+      },
+      {
+        "claim": "The submitted elimination recurrence is correct and terminating.",
+        "status": "PASS",
+        "evidence": "The stated substitution yields Q=uv+Q' with c'=c+l_p l_q, l'_k=l_k+l_p b_k+l_q a_k+a_k b_k, and H'_{kl}=H_{kl}+a_k b_l+a_l b_k. Summing over u,v gives factor 2 because sum_{u,v}(-1)^{uv+Q'}=2(-1)^{Q'}. Each pivot removes two variables; the no-pivot branch correctly distinguishes zero and nonzero remaining linear forms. The update identity was also checked by exhaustive evaluation on random small forms.",
+        "issue": ""
+      },
+      {
+        "claim": "No numerical or exhaustive-search gap remains.",
+        "status": "PASS",
+        "evidence": "A,B,C,U,V all have bit length at most 191, so their supplied binary expansions are valid basis representatives. The field checks, matrix construction, radical tests, ranks, Arf computations, all eight character sums, all eight counts, and the final weighted sum were performed with exact integer/XOR arithmetic; the actual 191-dimensional computation is exhaustive, not a partial search.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted FINAL ANSWER equals the independently recomputed exact W.",
+        "status": "PASS",
+        "evidence": "Independent exact evaluation of 2^188*51333320313012185040238021 + 2^94*8462336792432951763577535 gives 20139029626248071081317620196884470026452658688025474881260383314309747776595951616, identical to the submission.",
+        "issue": ""
+      },
+      {
+        "claim": "The conclusion has the format requested by the original problem.",
+        "status": "PASS",
+        "evidence": "The submission ends with a bare exact integer for W, with no approximation, modular residue, alternative normalization, or substituted quantity.",
+        "issue": ""
+      },
+      {
+        "claim": "There is no changed task or parameter mismatch between the original problem and the submission.",
+        "status": "PASS",
+        "evidence": "The field polynomial, trace, four exponents, A,B,C,U,V, epsilon ordering, and all eight weights in the proof are the original ones, and the proved object is precisely the requested weighted count W.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

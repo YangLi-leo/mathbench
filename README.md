@@ -4,6 +4,10 @@
 
 ## Overview
 
+[Architecture and diagrams](architecture.md) · [Contributing and repository rules](CONTRIBUTING.md) · [Step-5 review traces](evaluations/step5/README.md)
+
+The solver writes a natural-language proof. After review, a formalizer proves the fixed Lean goal and a fresh checker audits the submission. The architecture guide shows the revision paths and links to the separate direct-model evaluation workspace. Those records describe runs outside the proof harness.
+
 This independent project provides two tools for working with mathematical problems. The **proof harness** runs a solver, checks each draft and routes formal proofs through Lean 4. **Question Lab** helps authors design and review new problems, including questions whose answers are unknown.
 
 The initial collection contains **450 short-answer problems and 250 formal proof problems** from [MathBench](https://mathbench.ai/). You can inspect the collection offline, run an evaluation against a model API, or use the authoring tools separately.

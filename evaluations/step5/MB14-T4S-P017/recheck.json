@@ -1,0 +1,18 @@
+{
+  "source_sha256": "99ec5c52b4915a208e30c80e6a645a1e4909e4de286cf8485d5b1ae79d00873e",
+  "score": 1,
+  "verdict": "pass",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checks": {
+    "final_block": true,
+    "no_forbidden": true,
+    "compiles": true,
+    "no_sorry": true,
+    "standard_axioms": true
+  },
+  "theorem": "beta_product_moments_factorial"
+}

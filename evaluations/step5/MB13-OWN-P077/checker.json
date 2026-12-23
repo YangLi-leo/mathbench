@@ -1,0 +1,150 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "87fa87cd0b77cc3649d76e7ae90435494ed14c3d10702d3056c67a9ee3bee6b6",
+  "problem_sha256": "50f50b8ed082c83c9cb22d9df954f94412fc39020ac4e8e9e92101bacfad0d50",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested quantity is u_N after exactly N iterations, not the whole orbit or the transformed coordinates.",
+        "status": "PASS",
+        "evidence": "The original problem asks to compute u_N for N = 10^18, and the submission's final step computes u_N from A_N and B_N.",
+        "issue": ""
+      },
+      {
+        "claim": "The modulus and initial state agree with the original problem.",
+        "status": "PASS",
+        "evidence": "Both use p = 2^61 - 1 and (u_0, v_0) = (1, -1), with -1 interpreted as p-1 modulo p.",
+        "issue": ""
+      },
+      {
+        "claim": "The required representative convention is respected.",
+        "status": "PASS",
+        "evidence": "The problem requires the unique representative in {0, ..., p-1}; the submitted integer 788912485259966760 lies in that interval.",
+        "issue": ""
+      },
+      {
+        "claim": "The original problem supplies a target and all necessary iteration rules.",
+        "status": "PASS",
+        "evidence": "The polynomials defining T, the prime modulus, initial point, iteration count, and output convention are all explicitly specified.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The affine change of variables and both transformed recurrence identities are exact.",
+        "status": "PASS",
+        "evidence": "Independent symbolic substitution gives A(T(u,v)) - (A^3-3AB+3) = 0 and B(T(u,v)) - (B^3-3AB+3) = 0 over the integers. The inverse formulas also simplify exactly to u and v.",
+        "issue": ""
+      },
+      {
+        "claim": "Direct iteration agrees with the transformed recurrence and has no off-by-one error.",
+        "status": "PASS",
+        "evidence": "Direct evaluation gives T(1,-1) = (7,-1), hence A_1 = 7 and B_1 = 5; the transformed formulas give the same values. Direct iteration through k = 7 also agreed with the transformed recurrence modulo p.",
+        "issue": ""
+      },
+      {
+        "claim": "The exponent reduction m = 3^N mod (p^6-1) is computed correctly.",
+        "status": "PASS",
+        "evidence": "An independent square-and-multiply modular exponentiation reproduced m = 86859266847543400124261940408627079879179736530995589205575067303094744061487722464349481410252819630522368001.",
+        "issue": ""
+      },
+      {
+        "claim": "An independent linear-recurrence matrix computation reproduces the decisive power sums and final residue.",
+        "status": "PASS",
+        "evidence": "For s_n = alpha^n+beta^n+gamma^n, the recurrence is s_{n+3}=s_{n+2}+s_{n+1}+s_n with (s_0,s_1,s_2)=(3,1,3). Exponentiating the companion matrix modulo p independently gave s_m = 1004559460955638491 and s_{2m} = 466203729283499399, hence B = 1220206436651310220 and u_N = 788912485259966760.",
+        "issue": ""
+      },
+      {
+        "claim": "The quotient-ring computation and all printed intermediate values are reproducible.",
+        "status": "PASS",
+        "evidence": "Independent polynomial multiplication modulo X^3-X^2-X-1 gave q = [2195427765209229976, 608362610434116062, 1779709533654100752], trace(q) = 1004559460955638491, and trace(q^2) = 466203729283499399, matching every printed value.",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "The affine coordinate change is invertible modulo p.",
+        "status": "PASS",
+        "evidence": "Its linear part has determinant 2-1 = 1, and the stated inverse u = 2A-B-2, v = B-A+1 was checked by exact substitution.",
+        "issue": ""
+      },
+      {
+        "claim": "The map T induces the claimed cubic recurrence in A and B.",
+        "status": "PASS",
+        "evidence": "Exact expansion of the two supplied polynomials after substituting the inverse affine formulas yields A' = A^3-3AB+3 and B' = B^3-3AB+3.",
+        "issue": ""
+      },
+      {
+        "claim": "The transformed initial values are correct.",
+        "status": "PASS",
+        "evidence": "A_0 = 1+(-1)+1 = 1 and B_0 = 1+2(-1) = -1 modulo p.",
+        "issue": ""
+      },
+      {
+        "claim": "The root power-sum induction is valid.",
+        "status": "PASS",
+        "evidence": "The elementary symmetric functions of the roots of X^3-X^2-X-1 are (1,-1,1). Cubing three quantities with sum A, pairwise sum B, and product 1 gives new sum A^3-3AB+3 and pairwise sum B^3-3AB+3, so induction gives the stated formulas for alpha^{3^k}, beta^{3^k}, gamma^{3^k}.",
+        "issue": ""
+      },
+      {
+        "claim": "The formula recovering B_N from power sums is valid.",
+        "status": "PASS",
+        "evidence": "Expanding s_M^2 gives s_{2M}+2[(alpha beta)^M+(alpha gamma)^M+(beta gamma)^M], so B_N = (s_M^2-s_{2M})/2. Division by 2 is valid because p is odd.",
+        "issue": ""
+      },
+      {
+        "claim": "The trace formula in the quotient ring does not assume that r splits over F_p.",
+        "status": "PASS",
+        "evidence": "For q = a+b theta+c theta^2, the field trace equals the sum of evaluations at all roots. Newton sums give sum alpha_i = 1 and sum alpha_i^2 = 3, hence trace(q) = 3a+b+3c. The same argument applies whether r is irreducible or reducible.",
+        "issue": ""
+      },
+      {
+        "claim": "The period p^6-1 is valid for every possible factorization of r.",
+        "status": "PASS",
+        "evidence": "The discriminant is -44, so r is squarefree because p is neither 2 nor 11. Each nonzero root has degree d in {1,2,3} over F_p, hence lies in F_{p^d}; since d divides 6, p^d-1 divides p^6-1. Thus every root, and therefore theta in R, satisfies exponent p^6-1 equal to 1.",
+        "issue": ""
+      },
+      {
+        "claim": "The polynomial multiplication and binary exponentiation code implement the stated ring arithmetic correctly.",
+        "status": "PASS",
+        "evidence": "The reductions theta^3 = theta^2+theta+1 and theta^4 = 2theta^2+2theta+1 give exactly the three coefficient formulas used in mul. Binary exponentiation therefore computes theta^m, and (p+1)/2 is the inverse of 2 modulo p.",
+        "issue": ""
+      },
+      {
+        "claim": "The exact computation yields the claimed A_N and B_N.",
+        "status": "PASS",
+        "evidence": "The independently reproduced traces give A_N = s_M = 1004559460955638491 and B_N = (A_N^2-s_{2M})/2 = 1220206436651310220 modulo p.",
+        "issue": ""
+      },
+      {
+        "claim": "The final conversion to u_N and choice of representative are correct.",
+        "status": "PASS",
+        "evidence": "Using u = 2A-B-2 gives 2(1004559460955638491)-1220206436651310220-2 = 788912485259966760, which is already between 0 and p-1.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted numerical conclusion equals the independently recomputed value of the requested quantity.",
+        "status": "PASS",
+        "evidence": "Both the companion-matrix power-sum computation and the quotient-ring computation give u_N = 788912485259966760.",
+        "issue": ""
+      },
+      {
+        "claim": "The answer has the exact format requested by the original problem.",
+        "status": "PASS",
+        "evidence": "It is a single integer satisfying 0 <= 788912485259966760 < 2305843009213693951 = p, so it is the unique required representative.",
+        "issue": ""
+      },
+      {
+        "claim": "The submission does not change the task, assumptions, or constraints.",
+        "status": "PASS",
+        "evidence": "It uses the same T, modulus p, initial point (1,-1), iteration count N = 10^18, and final target u_N; the auxiliary coordinates are only used to compute that target.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}

@@ -1,0 +1,156 @@
+{
+  "protocol": "review-v2",
+  "stage": "final",
+  "verdict": "ACCEPT",
+  "draft_sha256": "30e9e4967b356f694ef200e14df52308982c492487f26959a3e28808a877154c",
+  "problem_sha256": "188b3f06ef186c4925e7374d7ff91c0ceb13c651d70e0b0280a0dbd3e55e3d72",
+  "checks": {
+    "scope": [
+      {
+        "claim": "The requested statistic is the conditional mean of the logarithm of distance, not the logarithm of a conditional mean distance.",
+        "status": "PASS",
+        "evidence": "The original asks for E[ln|PQ| | A]. The submission defines I_ij by integrating log|P_i(x)-P_j(y)| and forms N/D; it does not integrate distance and then take a logarithm.",
+        "issue": ""
+      },
+      {
+        "claim": "The sampling law is independent uniform arc length on the whole boundary.",
+        "status": "PASS",
+        "evidence": "The proof uses arc element L_i dx, multiplies independent edge-pair measures by L_iL_j, includes both orders through a factor 2 for i<j, and treats every same-edge square separately.",
+        "issue": ""
+      },
+      {
+        "claim": "The event allows boundary contact and always includes same-edge pairs.",
+        "status": "PASS",
+        "evidence": "Same-edge pairs contribute their full parameter squares to D, while distinct-edge degeneracies are correctly isolated as measure-zero sets. This matches the closed-segment and boundary-allowed rules.",
+        "issue": ""
+      },
+      {
+        "claim": "The original problem supplies a complete, well-posed exact target.",
+        "status": "PASS",
+        "evidence": "All vertices, the probability measure, event A, and the logarithm convention are specified. The logarithmic singularity at P=Q is integrable, and the conditioning event has positive probability.",
+        "issue": ""
+      }
+    ],
+    "verification": [
+      {
+        "claim": "The edge data and basic polygon geometry are correct.",
+        "status": "PASS",
+        "evidence": "Recomputation gives squared edge lengths (8,10,29,13,41,17,26,53,5), sum 202, signed area 42, and no nonadjacent proper edge crossings.",
+        "issue": ""
+      },
+      {
+        "claim": "The visibility criterion is valid for this nonconvex simple polygon.",
+        "status": "PASS",
+        "evidence": "For generic boundary points, the Jordan-curve argument shows that a segment is contained exactly when it has no proper transverse boundary crossing and its midpoint is inside. Vertex, tangency, and overlap cases lie on finitely many parameter curves and have two-dimensional measure zero.",
+        "issue": ""
+      },
+      {
+        "claim": "The complete visibility-domain table is correct.",
+        "status": "PASS",
+        "evidence": "An independent exact rational cell decomposition enumerated all vertex-collinearity curves for all 36 unordered edge pairs. Exact proper-crossing and point-in-polygon tests on every open cell reproduced the 8 full, 12 empty, and 16 partial domains with no mismatches.",
+        "issue": ""
+      },
+      {
+        "claim": "All partial-domain areas and the denominator D are correct.",
+        "status": "PASS",
+        "evidence": "Exact symbolic integration of the listed rational graph bounds gives every entry of the area table. Substitution into D=202+2 sum sqrt(n_i n_j)a_ij gives D=854.0329531022206477079246985013866...",
+        "issue": ""
+      },
+      {
+        "claim": "The same-edge integral and the N,D scaling are correct.",
+        "status": "PASS",
+        "evidence": "Direct integration gives integral_0^L integral_0^L log|s-t| ds dt=L^2(log L-3/2). Hence the same-edge numerator is -303+(1/2)sum n_i log n_i, and the arc-length weights imply E[ln|PQ||A]=N/D because the common L^2 cancels.",
+        "issue": ""
+      },
+      {
+        "claim": "Green's identity and boundary formula (1) have the correct factors and signs.",
+        "status": "PASS",
+        "evidence": "For f(R)=R^0 log(R)/2-1/4, div_r(rf)=log R. Since M^{-1}r=H/J, conversion of the flux integral gives (1/(4J)) times the displayed closed-boundary integral of (log(r_x^2+r_y^2)-1)(H_x dy-H_y dx).",
+        "issue": ""
+      },
+      {
+        "claim": "The adjacent-edge formula and the full-square integral formulas are correct.",
+        "status": "PASS",
+        "evidence": "The adjacent-edge difference vector fills the parallelogram 0,U,-V,U-V, and the divergence theorem gives formula (2), including the -1 term. Independent evaluation of all full-domain formulas agrees with direct two-dimensional quadrature.",
+        "issue": ""
+      },
+      {
+        "claim": "Independent recomputation of all nonzero logarithmic integrals reproduces N and the conditional ratio.",
+        "status": "PASS",
+        "evidence": "Direct quadrature over independently reconstructed visibility domains gives N=1001.5415298630402858... and N/D=1.1727200059728422297..., matching the submission. All 24 nonzero distinct-edge integrals also agree with the corresponding final-expression brackets.",
+        "issue": ""
+      },
+      {
+        "claim": "The displayed final exact expression evaluates to the independently computed ratio.",
+        "status": "PASS",
+        "evidence": "High-precision evaluation of every numerator bracket, the same-edge base term, and the denominator gives N=1001.5415298630402858326601813248553... and D=854.0329531022206477079246985013866..., hence 1.1727200059728422297096947353038953...",
+        "issue": ""
+      }
+    ],
+    "coverage": [
+      {
+        "claim": "Every unordered edge pair and both point orderings are covered.",
+        "status": "PASS",
+        "evidence": "There are C(9,2)=36 distinct-edge pairs; 8 full+12 empty+16 partial=36. The factor 2 handles the two orders, and the nine same-edge squares are handled separately.",
+        "issue": ""
+      },
+      {
+        "claim": "No hidden convexity or general-position assumption is used.",
+        "status": "PASS",
+        "evidence": "The proof computes nonconvex visibility domains explicitly. All edge directions are pairwise nonparallel, and the remaining degeneracies are proven to be null sets rather than silently discarded.",
+        "issue": ""
+      },
+      {
+        "claim": "Singularities and boundary cases do not invalidate Fubini or Green's theorem.",
+        "status": "PASS",
+        "evidence": "Near a shared endpoint, R is comparable to s+t and log R is integrable in two dimensions; excision boundary terms vanish because R log R tends to 0. The event has positive probability since the same-edge contribution to D is 202>0.",
+        "issue": ""
+      },
+      {
+        "claim": "The exact integration procedure covers every partial domain and required pole case.",
+        "status": "PASS",
+        "evidence": "Each partial boundary consists of horizontal, vertical, or rational-graph pieces. Formula (1) reduces the integrals to rational multiples of logarithms of quadratics, and the supplied partial-fraction rules cover simple poles, higher poles, coincident roots, and conjugate complex roots. All 16 partial rows appear in the final expression and were independently evaluated.",
+        "issue": ""
+      },
+      {
+        "claim": "The branch and pole hypotheses in the special-function evaluations are consistent.",
+        "status": "PASS",
+        "evidence": "The graph denominators have no poles on their listed open integration intervals, and the distance quadratics are positive there. Principal-branch dilogarithms with real parts give real values matching direct real integration.",
+        "issue": ""
+      },
+      {
+        "claim": "The detailed (2,7) endpoint calculation is internally consistent.",
+        "status": "PASS",
+        "evidence": "The displayed r,H,J and four quadratics recompute correctly. The evaluated S/96 equals 1.127392743040074966..., matching direct integration, and its numerator coefficient sqrt(1537)/48 is correct.",
+        "issue": ""
+      }
+    ],
+    "answer": [
+      {
+        "claim": "The submitted conclusion is the requested conditional expectation.",
+        "status": "PASS",
+        "evidence": "The final expression is N/D with D=L^2 Pr(A) and N=L^2 E[1_A ln|PQ|]. Thus it is exactly E[ln|PQ||A], not a probability, an unnormalized integral, or a logarithm of a mean.",
+        "issue": ""
+      },
+      {
+        "claim": "The final numerator and denominator contain the correct terms and arc-length weights.",
+        "status": "PASS",
+        "evidence": "The same-edge base -303+(1/2)sum n_i log n_i is correct. Every distinct-edge coefficient is 2 sqrt(n_i n_j), except the (2,7) term written as sqrt(1537)S/48, which is algebraically identical. The denominator contains all 24 nonzero distinct-edge contributions plus 202.",
+        "issue": ""
+      },
+      {
+        "claim": "The exact form and numerical value are consistent with the original constraints.",
+        "status": "PASS",
+        "evidence": "The result is a real exact combination of rational numbers, logarithms, arctangents, and dilogarithms. Boundary contact and same-edge pairs are included, and the natural logarithm of Euclidean distance is used throughout.",
+        "issue": ""
+      },
+      {
+        "claim": "No task change or answer-format mismatch remains.",
+        "status": "PASS",
+        "evidence": "The submission supplies an exact value for the original conditional expectation. Numerical evaluation is used only as a check; the displayed final expression is exact.",
+        "issue": ""
+      }
+    ]
+  },
+  "pending_gaps": {}
+}
