@@ -17,6 +17,7 @@ flowchart TB
     Client["api.py"]
     Lean["leanenv.py and grade.py"]
     Runner["runner.py"]
+    Cloud["tra.py"]
   end
   subgraph Proof["scripts/proof/"]
     Batch["batch.py"] -->|one item| Run["harness.py"]
@@ -27,6 +28,10 @@ flowchart TB
     Run -->|usage| Stats["runstats.py"]
   end
   Items --> Store
+  Store -->|statement only| Cloud
+  Cloud -->|one Session per item| TRA["TRA CLI"]
+  TRA -->|response| Cloud
+  Cloud -->|collected submission via mb.py grade| Lean
   Store -->|task| Run
   Client -->|model replies| Run
   Runner -->|Lean tool schemas| Run
@@ -40,6 +45,7 @@ flowchart TB
 ```
 
 - [store.py](mathbench/store.py) loads items. [prompt.py](mathbench/prompt.py) assembles the statement and common instructions. [api.py](mathbench/api.py) configures model clients and handles provider protocols. [runner.py](mathbench/runner.py) also supports general agent runs. The proof harness owns its own role loop.
+- [tra.py](mathbench/tra.py) pins a published Agent version for a batch. Each item has one Session and one original question. Resume reads existing Sessions. The local grader owns verdicts. [Run and recovery guide](README.md#run-with-a-tra-cloud-agent).
 - [batch.py](scripts/proof/batch.py) starts ordered no-reference runs. [harness.py](scripts/proof/harness.py) allocates a per-item directory, starts a worker, dispatches model calls and records outcomes. [checkpoints.py](scripts/proof/checkpoints.py) monitors progress and delivers eligible hints. [runstats.py](scripts/proof/runstats.py) accounts for roles, tools, grading and routing.
 - [Question Lab](question_lab/README.md) has its own designer, author, reviewer and optional research checks. A candidate needs a separate decision to enter the item bank. Running the solver never publishes a candidate.
 - [Tests](tests/) exercise the harness, review rules, API transport and math tools. The [direct_model_eval/ workspace](https://github.com/shaojunao/mathbench/tree/02597f54e7368354cf656eaf3d5cf72b32d8c63b/direct_model_eval) lives on the separate `direct-model-eval-baseline` branch. Its reports document direct model runs. They do not imply a harness review. This branch stores a separate [historical Step-5 export](evaluations/step5/README.md).

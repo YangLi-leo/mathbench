@@ -15,6 +15,7 @@ The initial collection contains **450 short-answer problems and 250 formal proof
 | Goal | Entry point | Output |
 | --- | --- | --- |
 | Browse problems, prepare agent handoffs, grade or revise submissions | [General CLI](mb.py) | Item prompts and local run records |
+| Run selected items with a published cloud Agent | [TRA channel](#run-with-a-tra-cloud-agent) | Session events, usage and submissions for local grading |
 | Solve and review a single problem | [Proof harness](scripts/proof/harness.py) | Drafts, review checklists and a verdict |
 | Evaluate an ordered list of problems | [Batch runner](scripts/proof/batch.py) | Per-item directories and a JSONL summary |
 | Design and review new questions | [Question Lab](question_lab/README.md) | Public questions and private design records |
@@ -32,6 +33,44 @@ python -m venv .venv
 ```
 
 The collection is included. The optional `sync` command contacts the upstream site and may download baseline results for local use. Lean is only required for local formal verification.
+
+## Run with a TRA cloud Agent
+
+Preview exactly what the runner will submit. This command works offline without TRA or a model key and writes no files.
+
+```sh
+python mb.py run --channel tra --ids MB16-T4S-P347 --dry-run
+```
+
+Each initial message contains only the item's statement labels and text, in order. Common instructions, short-answer targets, references and role assignments stay out of the message. Review the Agent's own instructions separately. This is a custom evaluation protocol. Record the Agent version when comparing results.
+
+For a live run, install the `tra` CLI with support for blocked computers, sign in with `tra auth login` and check `tra auth status --format json`. You need a Workspace with compute access. Review your own Agent Markdown file with `tra apply solver.md --dry-run`. It defines the model, tools and instructions. You can also use a leader with previously published sub-agents.
+
+The following command publishes the Agent, pins its returned version for this batch and starts one Session per explicit ID. Each Session requests one computer with general internet access blocked. The Engine control host stays reachable. The runner needs connectivity. Model and compute usage may incur charges.
+
+```sh
+python mb.py run --channel tra --agent solver.md --ids MB15-T4S-P072 MB16-T4S-P347 --parallel 2 --run-id trial
+```
+
+- Use `--environment-id` for a ready environment revision. For personal models, use repeatable `--vault-id` and, if needed, `--providers '{"moonshotai":{"credential_id":"<id>"}}'`. Pass IDs only. Keep credentials in TRA.
+- The runner takes the last Agent message after a completed turn. For file output, set `--response-path /workspace/response.md` or, for formal items only, `--response-path /workspace/solution.lean`. Configure the Agent to write that file. File access can wake a paused computer and incur charges.
+- Match the existing grader's input. A short answer needs a proof and a final `FINAL ANSWER:` line. A Lean submission needs the theorem declaration and proof, without repeating the item header. Use a final fenced Lean block in Markdown. The runner wraps a raw `.lean` file in that fence.
+- `--parallel` bounds outstanding Sessions in this batch (default 1). Watch one with `tra sessions connect <session-id>`. Ctrl+C and `--max-seconds` (default six hours, checked between operations) stop local observation. Cloud work can continue.
+
+Collect an interrupted run with the original Workspace and item bank. Recovery only checks recorded Sessions. It never republishes the Agent, starts another Session or resends a question.
+
+```sh
+python mb.py run --channel tra --run-id trial --resume
+```
+
+An unconfirmed submission stops the launch queue. Check `tra sessions:events list --session-id <id>` or `tra sessions list` if no ID was recorded. Check which items actually started before starting a separate run for outstanding items. A terminal error or missing response leaves the item ungraded and returns a nonzero exit code. The report only counts collected submissions. Compare its count with `manifest.json` before drawing conclusions.
+
+Inspect `runs/trial/tra/<item-id>/` for local submission state, the latest Session snapshot with usage and the public Session event list collected at idle. This feed omits private helper traces. Keep run data and `tra-lock.json` private. Review the collected files before grading. Lean grading requires a local Lean setup. Independent short-answer review can call a model.
+
+```sh
+python mb.py grade --run trial
+python mb.py report --run trial
+```
 
 ## Author a problem
 

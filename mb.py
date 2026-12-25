@@ -158,6 +158,13 @@ def cmd_show(args: argparse.Namespace) -> int:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
+    if args.channel == "tra":
+        from mathbench.tra import run
+
+        return run(args, RUNS)
+    if args.agent or args.environment_id or args.vault_id or args.providers or args.response_path:
+        raise SystemExit("TRA options require --channel tra")
+
     from mathbench import agent as agent_mod
     from mathbench import api, runner
     from mathbench.prompt import build_prompt
@@ -651,9 +658,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_show)
 
-    p = sub.add_parser("run", help="run items (api channel solves them; agent channel packs tasks)")
+    p = sub.add_parser("run", help="run via API or TRA, or pack tasks for an agent")
     _add_filter_args(p)
-    p.add_argument("--channel", choices=["api", "agent"], default="api")
+    p.add_argument("--channel", choices=["api", "agent", "tra"], default="api")
     p.add_argument("--model", help="provider/model from config.yaml (default: defaultModel)")
     p.add_argument("--run-id")
     p.add_argument("--config")
@@ -680,6 +687,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--parallel", type=int, default=1)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--dry-run", action="store_true")
+    tra = p.add_argument_group("TRA cloud runs")
+    tra.add_argument("--agent", type=Path, help="TRA Agent Markdown file to publish")
+    tra.add_argument("--environment-id", help="ready TRA environment revision")
+    tra.add_argument("--vault-id", action="append", help="TRA Vault ID (repeatable)")
+    tra.add_argument("--providers", help="TRA provider selection JSON with credential IDs")
+    tra.add_argument("--response-path", help="absolute sandbox path to a Markdown or Lean submission")
     p.set_defaults(func=cmd_run)
 
     p = sub.add_parser("agent-pack", help="(re)write task files for the agent channel")
