@@ -112,7 +112,11 @@ def _collect(run_dir: Path, item: dict, response_path: str | None) -> bool:
     folder = run_dir / "tra" / item["id"]
     state = _read(folder / "state.json")
     sid = state["session_id"]
+    if not isinstance(sid, str) or not sid.strip():
+        raise RuntimeError("Missing or invalid recorded TRA Session ID")
     session = _tra("sessions retrieve", "--session-id", sid)
+    if not isinstance(session, dict) or session.get("id") != sid:
+        raise RuntimeError(f"{sid}: missing or mismatched TRA Session ID")
     _save(folder / "session.json", session)
     if session["status"] in ("running", "rescheduling"):
         return False

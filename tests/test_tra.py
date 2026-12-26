@@ -149,6 +149,35 @@ class CloudRun(unittest.TestCase):
         self.assertEqual(self.cli("grade", "--run", "batch"), 0)
         self.assertEqual(build_report(self.run_dir)["rows"][0]["verdict"], "invalid-submission")
 
+    def test_session_identity_checked_before_saving_or_collecting(self):
+        folder = self.run_dir / "tra" / LEAN
+        original = self.tra
+        for i, invalid in enumerate(({"id": "different"}, {}, {"id": None})):
+            def wrong_session(argv, **kwargs):
+                result = original(argv, **kwargs)
+                if argv[1:3] == ["sessions", "retrieve"]:
+                    data = json.loads(result.stdout)
+                    del data["id"]
+                    result.stdout = json.dumps({**data, **invalid})
+                return result
+
+            with patch.object(self, "tra", wrong_session):
+                code = self.resume() if i else self.start("--ids", LEAN, "--response-path", "/workspace/solution.lean")
+            self.assertEqual(code, 1)
+            self.assertIn("mismatched TRA Session ID", self.output.getvalue())
+            self.assertFalse((folder / "session.json").exists())
+            self.assertNotIn("sessions:events list", self.calls)
+            self.assertNotIn("files download", self.calls)
+            self.assertEqual(load_run(self.run_dir)[1], [])
+            state = json.loads((folder / "state.json").read_text())
+            self.assertEqual(state["session_id"], "session-0")
+            self.assertEqual(state["status"], "collection_failed")
+
+        self.assertEqual(self.resume(), 0, self.output.getvalue())
+        self.assertEqual(self.calls.count("sessions create"), 1)
+        self.assertEqual(self.calls.count("files download"), 1)
+        self.assertEqual(load_run(self.run_dir)[1][0]["session_id"], "session-0")
+
     def test_terminal_error_followed_by_idle_keeps_evidence_and_stops_the_queue(self):
         self.quota = True
         self.assertEqual(self.start("--ids", LEAN, SHORT), 1)
